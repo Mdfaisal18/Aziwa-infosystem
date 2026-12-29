@@ -1,90 +1,75 @@
 import { Link } from 'react-router-dom';
 import { BrandMark } from './BrandMark';
-import { COMPANY, NAV_LINKS } from '../data/siteData';
+import { COMPANY, LEGAL_LINKS, NAV_LINKS } from '../data/siteData';
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const { registeredAddress: address, contact } = COMPANY;
 
   return (
-    <footer className="border-t border-line bg-charcoal text-white">
-      <div className="mx-auto max-w-[1280px] px-6 py-16 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          {/* Brand Column */}
-          <div className="md:col-span-5 space-y-5">
-            <Link to="/" className="inline-flex">
-              <BrandMark inverted showTagline />
-            </Link>
-            <p className="max-w-sm text-[14px] leading-relaxed text-white/70">
-              {COMPANY.legalName} develops enterprise software applications, business process
-              engineering workflows, database systems, and operational analytics designed to
-              deliver actionable information.
-            </p>
-            <p className="text-[12px] text-white/50">
-              Registered under {COMPANY.registrationAuthority} · Incorporated{' '}
-              <span className="tabular-nums">{COMPANY.incorporationDate}</span>
-            </p>
-          </div>
+    <footer className="on-dark border-t-4 border-primary bg-coal text-white">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-12 lg:py-20">
+        <div className="space-y-6 md:col-span-5">
+          <Link to="/" className="inline-flex" aria-label="AZIWA INFOSYSTEMS home">
+            <BrandMark inverted />
+          </Link>
+          <p className="max-w-[40ch] text-white/80">
+            Software products, custom applications and reporting systems for teams that run on
+            accurate information.
+          </p>
+        </div>
 
-          {/* Navigation Column */}
-          <div className="md:col-span-3 space-y-4">
-            <h2 className="font-display text-[13px] font-semibold tracking-[0.04em] text-white/90">
-              Company
-            </h2>
-            <ul className="space-y-2.5 text-[14px] text-white/70">
-              {NAV_LINKS.map((link) => (
+        <nav aria-label="Footer" className="md:col-span-4">
+          <ul className="grid grid-cols-2 gap-x-6">
+            {[...NAV_LINKS, { label: 'Contact', to: '/contact' }].map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="inline-block py-2 text-white/85 decoration-primary-bright decoration-2 underline-offset-4 transition-colors hover:text-white hover:underline"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:col-span-3">
+          <h2 className="font-semibold">Registered office</h2>
+          <address className="mt-3 leading-relaxed not-italic text-white/80">
+            {address.line1}
+            <br />
+            {address.line2}
+            <br />
+            {address.cityStatePin}
+            <br />
+            {address.country}
+          </address>
+          {contact.email && (
+            <a href={`mailto:${contact.email}`} className="mt-3 inline-block underline underline-offset-4">
+              {contact.email}
+            </a>
+          )}
+        </div>
+      </div>
+      <div className="wrap">
+        <div className="flex flex-col gap-x-8 gap-y-3 border-t border-white/15 py-6 text-[15px] md:flex-row md:items-center md:justify-between">
+          <p className="text-white/70">
+            © {new Date().getFullYear()} {COMPANY.legalName}
+          </p>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap gap-x-7">
+              {LEGAL_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="transition-colors hover:text-white"
+                    className="inline-block py-2 text-white/85 decoration-primary-bright decoration-2 underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  to="/contact"
-                  className="transition-colors hover:text-white"
-                >
-                  Contact Us
-                </Link>
-              </li>
             </ul>
-          </div>
-
-          {/* Corporate Information Column */}
-          <div className="md:col-span-4 space-y-4">
-            <h2 className="font-display text-[13px] font-semibold tracking-[0.04em] text-white/90">
-              Registered Office
-            </h2>
-            <address className="not-italic text-[14px] leading-relaxed text-white/70 space-y-1">
-              <p>{COMPANY.registeredAddress.line1}</p>
-              <p>{COMPANY.registeredAddress.line2}</p>
-              <p>{COMPANY.registeredAddress.cityStatePin}</p>
-              <p>{COMPANY.registeredAddress.country}</p>
-            </address>
-            <div className="pt-2 space-y-1 text-[13px] text-white/60">
-              <p>
-                Website:{' '}
-                <a
-                  href={COMPANY.domain}
-                  className="text-white/85 underline underline-offset-4 hover:text-white"
-                >
-                  {COMPANY.domainLabel}
-                </a>
-              </p>
-              <p>Direct contact details to be confirmed prior to launch.</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[13px] text-white/55">
-          <p>
-            © <span className="tabular-nums">{year}</span> {COMPANY.legalName}. All rights reserved.
-          </p>
-          <p>
-            {COMPANY.brandName} · {COMPANY.tagline}
-          </p>
+          </nav>
         </div>
       </div>
     </footer>

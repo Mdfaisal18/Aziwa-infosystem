@@ -7,14 +7,26 @@ interface PageMetaProps {
   path: string;
 }
 
+let renderedMeta: { title: string; description: string; url: string } | null = null;
+
+/** Build only: returns the meta of the page that was just rendered to HTML. */
+export function takeRenderedMeta() {
+  const meta = renderedMeta;
+  renderedMeta = null;
+  return meta;
+}
+
 /**
  * Updates document title, meta description, canonical URL, OpenGraph, and Twitter tags per route.
  */
 export function PageMeta({ title, description, path }: PageMetaProps) {
-  useEffect(() => {
-    const fullTitle = `${title} | ${COMPANY.brandName}`;
-    const canonicalUrl = `${COMPANY.domain}${path === '/' ? '/' : path}`;
+  const fullTitle = `${title} | ${COMPANY.brandName}`;
+  const canonicalUrl = `${COMPANY.domain}${path === '/' ? '/' : path}`;
 
+  // Effects do not run while the build renders pages to HTML.
+  if (typeof window === 'undefined') renderedMeta = { title: fullTitle, description, url: canonicalUrl };
+
+  useEffect(() => {
     document.title = fullTitle;
 
     const setMeta = (selector: string, attribute: string, value: string) => {
@@ -47,7 +59,7 @@ export function PageMeta({ title, description, path }: PageMetaProps) {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
-  }, [title, description, path]);
+  }, [fullTitle, description, canonicalUrl]);
 
   return null;
 }

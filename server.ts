@@ -137,7 +137,7 @@ app.post('/api/enquiries', (req: Request, res: Response) => {
     submittedAt,
     deliveryMode: 'smtp-pending',
     note:
-      'Your enquiry passed server validation and was recorded with the reference ID above. Live email forwarding is not yet connected in this preview environment—configure SMTP credentials during production deployment to aziwainfosys.com.',
+      'We have recorded your enquiry. Keep the reference ID above for any follow-up.',
   });
 });
 

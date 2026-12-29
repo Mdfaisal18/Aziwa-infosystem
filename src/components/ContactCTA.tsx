@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 
 interface ContactCTAProps {
   title?: string;
@@ -9,41 +8,22 @@ interface ContactCTAProps {
 }
 
 export function ContactCTA({
-  title = 'Discuss your enterprise software or data requirements',
-  description = 'Reach out to AZIWA INFOSYSTEMS to arrange a discovery conversation on products, custom development, process engineering, or system integration.',
-  primaryLabel = 'Start a Conversation',
+  title = 'Tell us what your team needs to see',
+  description = 'Describe the process, the data or the product you have in mind. We will come back with a practical first step.',
+  primaryLabel = 'Start a conversation',
   primaryTo = '/contact',
 }: ContactCTAProps) {
   return (
     <section className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-[1280px] px-6 py-20 lg:px-10 lg:py-24">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-4">
-            <p className="text-[13px] font-medium text-burgundy">
-              Business Enquiries
-            </p>
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-charcoal">
-              {title}
-            </h2>
-            <p className="text-[16px] leading-relaxed text-charcoal-muted max-w-[60ch]">
-              {description}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <Link
-              to={primaryTo}
-              className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-burgundy px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-burgundy-deep whitespace-nowrap"
-            >
-              {primaryLabel}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/products"
-              className="inline-flex items-center justify-center rounded-[4px] border border-charcoal/20 bg-white px-6 py-3 text-[15px] font-medium text-charcoal transition-colors hover:border-charcoal whitespace-nowrap"
-            >
-              Explore Products
-            </Link>
-          </div>
+      <div className="wrap grid gap-8 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
+        <div className="space-y-5 lg:col-span-8">
+          <h2 className="type-title max-w-[18ch]">{title}</h2>
+          <p className="type-lead max-w-[56ch] text-ink-muted">{description}</p>
+        </div>
+        <div className="lg:col-span-4 lg:justify-self-end">
+          <Link to={primaryTo} className="btn btn-primary">
+            {primaryLabel}
+          </Link>
         </div>
       </div>
     </section>
