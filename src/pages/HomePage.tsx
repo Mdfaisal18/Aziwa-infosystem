@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Boxes, Check, Cloud, Code2, LayoutDashboard, Plus, ReceiptText, Smartphone, Users, Workflow } from 'lucide-react';
+import { ArrowUpRight, BrainCircuit, ChartNoAxesCombined, Check, Cloud, Code2, Boxes, LayoutDashboard, Plus, ShieldCheck, Smartphone, Users, Workflow } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { Photo } from '../components/Photo';
 import { ProductScreen } from '../components/ProductScreen';
@@ -8,25 +8,39 @@ import { Reveal } from '../components/Reveal';
 import { Automation } from '../components/home/Automation';
 import { ClientProof } from '../components/home/ClientProof';
 import { Hero } from '../components/home/Hero';
-import { BENEFITS, BUSINESS_SYSTEMS, ENQUIRY_TOPICS, EXPERTISE, FAQS, PROCESS, SERVICES } from '../data/homeData';
+import { EXPERTISE, FAQS, PROCESS } from '../data/homeData';
 import { PHOTOS } from '../data/photos';
-import { COMPANY, PRODUCTS, SOLUTIONS, WHY_CHOOSE_ITEMS } from '../data/siteData';
+import { SERVICES, serviceBySlug, type ServiceItem } from '../data/services';
+import { COMPANY, enquiryLink, PRODUCTS, WHY_CHOOSE_ITEMS } from '../data/siteData';
 
 const CAPABILITIES = [
-  { label: 'ERP', icon: Boxes, to: '/solutions#erp-crm' },
-  { label: 'CRM', icon: Users, to: '/solutions#erp-crm' },
-  { label: 'Billing', icon: ReceiptText, to: '/products/retail-operations-suite' },
-  { label: 'Web applications', icon: Code2, to: '/solutions#engineering' },
-  { label: 'Mobile apps', icon: Smartphone, to: '/solutions#mobility' },
-  { label: 'Dashboards', icon: LayoutDashboard, to: '/products/analytics-reporting-platform' },
-  { label: 'Cloud and data', icon: Cloud, to: '/solutions#data-integration' },
+  { label: 'AI', icon: BrainCircuit, to: '/services/artificial-intelligence' },
+  { label: 'Cloud', icon: Cloud, to: '/services/cloud-computing' },
+  { label: 'Security', icon: ShieldCheck, to: '/services/cybersecurity' },
+  { label: 'Software', icon: Code2, to: '/services/software-development' },
+  { label: 'Web and mobile', icon: Smartphone, to: '/services/web-mobile-development' },
+  { label: 'ERP and CRM', icon: Boxes, to: '/services/enterprise-software' },
+  { label: 'Automation', icon: Workflow, to: '/services/business-process-automation' },
+  { label: 'Analytics', icon: ChartNoAxesCombined, to: '/services/data-analytics-integration' },
 ];
+
+const pick = (...slugs: string[]) => slugs.map((slug) => serviceBySlug(slug)).filter((s): s is ServiceItem => Boolean(s));
+/** The first three get large cards. Automation has its own section further down. */
+const LEAD_SERVICES = pick('artificial-intelligence', 'cloud-computing', 'cybersecurity');
+const BUILD_SERVICES = pick(
+  'software-development',
+  'web-mobile-development',
+  'enterprise-software',
+  'data-analytics-integration',
+  'digital-transformation',
+  'it-consulting-managed-services'
+);
 
 const WHY_ICONS = [LayoutDashboard, Workflow, Boxes, Users];
 
 function CapabilityBar() {
   return (
-    <nav aria-label="What we build" className="border-b border-line bg-white">
+    <nav aria-label="Main services" className="border-b border-line bg-white">
       <ul className="wrap grid grid-cols-2 gap-x-6 py-4 sm:grid-cols-4 lg:flex lg:justify-between lg:py-6">
         {CAPABILITIES.map(({ label, icon: Icon, to }) => (
           <li key={label}>
@@ -50,16 +64,17 @@ function Introduction() {
           <Photo name="codeLaptop" delay={250} sizes="240px" className="!absolute bottom-0 right-0 w-[42%] border-[6px] border-white" />
         </div>
         <Reveal className="lg:col-span-6">
-          <h2 className="type-title">A Chennai software company with a product mindset</h2>
+          <h2 className="type-title">An IT services company with a product mindset</h2>
           <div className="mt-6 max-w-[60ch] space-y-4 text-[1.0625rem] leading-relaxed text-ink-muted">
             <p>
-              {COMPANY.legalName} has been building business software since 2011. We make our own products
-              and develop custom systems for companies that depend on accurate, timely information.
+              {COMPANY.legalName} has been building business software since 2011. From Chennai, we
+              develop custom systems, maintain our own products and help companies put cloud, security and
+              AI to practical use.
             </p>
             <p>
               Our work starts with the process, not the technology. We learn how an order, a bill or a
-              request moves through your company, then build software that removes the re-typing, the
-              waiting and the guesswork.
+              request moves through your company, then choose the tools that remove the
+              re-typing, the waiting and the guesswork.
             </p>
             <p>The result is simple to describe: records go in once, and clear information comes out.</p>
           </div>
@@ -67,7 +82,7 @@ function Introduction() {
             {[
               ['2011', 'Year incorporated'],
               [String(PRODUCTS.length), 'Software products'],
-              [String(SOLUTIONS.length), 'Service areas'],
+              [String(SERVICES.length), 'Service areas'],
             ].map(([value, label]) => (
               <div key={label} className="flex flex-col-reverse justify-end">
                 <dt className="text-ink-muted">{label}</dt>
@@ -134,6 +149,9 @@ function ProductSwitcher() {
                 </div>
               );
             })}
+            <Link to="/products" className="btn btn-primary mt-8">
+              View all products
+            </Link>
           </div>
           <div className="flex min-h-[460px] items-center overflow-hidden rounded-xl bg-surface-alt p-5 sm:p-10 lg:col-span-7 lg:min-h-[600px]">
             <div key={product.slug} className="swap-in w-full">
@@ -146,34 +164,34 @@ function ProductSwitcher() {
   );
 }
 
-function BusinessSystems() {
+function LeadServices() {
   return (
-    <section className="bg-white">
+    <section className="bg-surface">
       <div className="wrap py-20 lg:py-28">
         <Reveal className="max-w-[760px]">
-          <h2 className="type-title">ERP, CRM and billing software for daily operations</h2>
+          <h2 className="type-title">AI, cloud and security, planned together</h2>
           <p className="type-lead mt-5 text-ink-muted">
-            Enterprise software should make a busy day calmer. We set up each system around your
-            departments, and connect them so a sale, a payment or a delivery is recorded only once.
+            An AI tool needs good data, the data needs a dependable home, and both need protection. We
+            treat them as one piece of work.
           </p>
         </Reveal>
         <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-7 lg:mt-14">
-          {BUSINESS_SYSTEMS.map((system, i) => (
-            <li key={system.name} className="zoom-parent group relative flex flex-col">
-              <Photo name={system.photo} delay={i * 130} sizes="(min-width: 768px) 30vw, 92vw" />
+          {LEAD_SERVICES.map((service, i) => (
+            <li key={service.slug} className="zoom-parent group relative flex flex-col">
+              <Photo name={service.photo} delay={i * 130} sizes="(min-width: 768px) 30vw, 92vw" />
               <Reveal delay={i * 130} className="flex flex-1 flex-col pt-6">
                 <h3 className="type-heading">
-                  <Link to={system.to} className="transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-primary">
-                    {system.name}
+                  <Link to={`/services/${service.slug}`} className="transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-primary">
+                    {service.label}
                     <ArrowUpRight aria-hidden="true" className="ml-1.5 inline h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 </h3>
-                <p className="mt-3 text-ink-muted lg:min-h-[4.6em]">{system.summary}</p>
+                <p className="mt-3 text-ink-muted lg:min-h-[4.6em]">{service.summary}</p>
                 <ul className="mt-5 grid gap-2 border-t border-line pt-5">
-                  {system.modules.map((module) => (
-                    <li key={module} className="flex gap-3">
+                  {service.highlights.map((item) => (
+                    <li key={item} className="flex gap-3">
                       <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2.4} />
-                      {module}
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -188,36 +206,36 @@ function BusinessSystems() {
 
 function Services() {
   return (
-    <section className="bg-surface">
+    <section className="bg-white">
       <div className="wrap grid gap-12 py-20 lg:grid-cols-12 lg:gap-14 lg:py-28">
         <div className="lg:col-span-4">
           <Reveal className="lg:sticky lg:top-32">
-            <h2 className="type-title">Development services, from first sketch to live system</h2>
+            <h2 className="type-title">Software and support for the whole business</h2>
             <p className="type-lead mt-5 text-ink-muted">
-              Bring us an idea, an ageing application or a process that no longer scales. One team covers
-              design, development and integration.
+              Bring us an idea, an ageing application or a process that no longer scales. We design it,
+              build it, connect it and look after it.
             </p>
-            <Link to="/solutions" className="btn btn-primary mt-8">
-              See all solutions
+            <Link to="/services" className="btn btn-primary mt-8">
+              See all services
             </Link>
           </Reveal>
         </div>
         <ul className="space-y-5 lg:col-span-8">
-          {SERVICES.map((service) => (
-            <li key={service.name}>
+          {BUILD_SERVICES.map((service) => (
+            <li key={service.slug}>
               <Reveal className="zoom-parent group relative grid gap-6 rounded-xl border border-line bg-white p-4 transition-[box-shadow,border-color] duration-300 hover:border-primary/50 hover:shadow-[0_24px_48px_-32px_rgb(35_31_32/0.5)] sm:grid-cols-[minmax(0,240px)_1fr] sm:items-center sm:gap-8">
                 <Photo name={service.photo} sizes="(min-width: 640px) 240px, 88vw" />
                 <div className="px-2 pb-4 sm:px-0 sm:py-3 sm:pr-6">
                   <h3 className="type-heading">
-                    <Link to={service.to} className="transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-primary">
+                    <Link to={`/services/${service.slug}`} className="transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-primary">
                       {service.name}
                     </Link>
                   </h3>
-                  <p className="mt-2.5 text-ink-muted">{service.text}</p>
+                  <p className="mt-2.5 text-ink-muted">{service.summary}</p>
                   <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] font-medium">
-                    {service.points.map((point) => (
+                    {service.highlights.slice(0, 3).map((point) => (
                       <li key={point} className="flex items-center gap-2">
-                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+                        <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" strokeWidth={2.4} />
                         {point}
                       </li>
                     ))}
@@ -303,33 +321,6 @@ function Process() {
   );
 }
 
-function Benefits() {
-  return (
-    <section className="bg-white">
-      <div className="wrap grid gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
-        <Reveal className="lg:col-span-4">
-          <h2 className="type-title">What changes for your team</h2>
-          <p className="type-lead mt-5 text-ink-muted">
-            Features matter because of what they save: time, mistakes and uncertainty.
-          </p>
-        </Reveal>
-        <dl className="lg:col-span-8">
-          {BENEFITS.map((item, i) => (
-            <Reveal
-              key={item.feature}
-              delay={i * 60}
-              className="grid gap-x-10 gap-y-2 border-t border-line py-6 last:border-b sm:grid-cols-[13rem_1fr]"
-            >
-              <dt className="text-lg font-semibold tracking-[-0.01em]">{item.feature}</dt>
-              <dd className="text-[1.0625rem] leading-relaxed text-ink-muted">{item.benefit}</dd>
-            </Reveal>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
 function Expertise() {
   const { file } = PHOTOS.serverRack;
   return (
@@ -347,10 +338,10 @@ function Expertise() {
       />
       <div className="wrap py-20 lg:py-28">
         <Reveal className="max-w-[680px]">
-          <h2 className="type-title">The skills behind the software</h2>
+          <h2 className="type-title">The skills behind every service</h2>
           <p className="type-lead mt-5 text-white/85">
             A business system is more than its screens. We cover the full stack, from the app in someone’s
-            hand to the database and cloud environment behind it.
+            hand to the data, cloud and security behind it.
           </p>
         </Reveal>
         <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -408,19 +399,19 @@ function Enquiry() {
       <div className="wrap grid items-center gap-12 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
         <Photo name="contactTalk" className="lg:col-span-5" />
         <Reveal className="lg:col-span-7">
-          <h2 className="type-title">What would you like to build?</h2>
+          <h2 className="type-title">What would you like to improve?</h2>
           <p className="type-lead mt-5 max-w-[56ch] text-ink-muted">
             Choose the closest topic and tell us a little about your business. We will read it and suggest a
             practical first step.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2.5">
-            {ENQUIRY_TOPICS.map((topic) => (
-              <li key={topic}>
+            {[...SERVICES.map(({ slug, label, name }) => ({ key: slug, label, topic: name })), { key: 'other', label: 'Something else', topic: 'General enquiry' }].map(({ key, label, topic }) => (
+              <li key={key}>
                 <Link
-                  to={`/contact?subject=${encodeURIComponent(topic === 'Something else' ? 'General enquiry' : `Enquiry: ${topic}`)}`}
+                  to={enquiryLink(topic)}
                   className="inline-flex min-h-12 items-center rounded-md border border-primary/25 bg-white px-5 font-medium transition-colors hover:border-primary hover:bg-primary hover:text-white"
                 >
-                  {topic}
+                  {label}
                 </Link>
               </li>
             ))}
@@ -441,20 +432,19 @@ export function HomePage() {
   return (
     <>
       <PageMeta
-        title="ERP, CRM, Billing and Custom Software"
-        description="AZIWA INFOSYSTEMS is a product-based IT company in Chennai building ERP, CRM, billing and custom software, web and mobile applications and business dashboards."
+        title="AI, Cloud, Cybersecurity and Software Services"
+        description="IT services company in Chennai, India: AI and machine learning, cloud, cybersecurity, software development, ERP, CRM and billing, automation and data analytics."
         path="/"
       />
       <Hero />
       <CapabilityBar />
       <Introduction />
-      <ProductSwitcher />
-      <BusinessSystems />
+      <LeadServices />
       <Services />
       <Automation />
+      <ProductSwitcher />
       <WhyChoose />
       <Process />
-      <Benefits />
       <Expertise />
       <ClientProof />
       <Faq />

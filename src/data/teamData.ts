@@ -1,47 +1,60 @@
+import type { PhotoKey } from './photos';
+
 /**
- * TEAM: replace the sample entries below with your real team.
+ * PEOPLE: add the real team here and their profile cards appear on the Team page.
  *
- * 1. Save each photo in /public/assets/team/ (portrait, about 900 x 1100 px,
- *    face centred in the upper half, plain light background works best).
- * 2. Set `photo` to '/assets/team/<file>.jpg' and fill in `name` and `role`.
- * 3. `focus` is one short line about what they look after.
+ * 1. Save each photo in /public/images/team/, for example priya.webp. Portrait format,
+ *    800 x 1000 px (4:5), with the face in the upper half and clear of the bottom third.
+ * 2. Add one entry per person, in the order they should appear:
  *
- * Add or remove people freely; 3 to 5 per group looks best.
+ *    { name: '...', role: '...', photo: '/images/team/....webp', focus: '...', linkedin: 'https://...' },
+ *
+ * `focus` (one short line about their work) and `linkedin` are optional.
+ * Publish names and photos only with each person's agreement.
  */
 export interface TeamMember {
   name: string;
   role: string;
-  focus: string;
   photo: string;
+  focus?: string;
+  linkedin?: string;
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [];
+
+/** WORK AREAS: what each team does, illustrated with stock photos of the work, not of staff. */
+export interface TeamPanel {
+  title: string;
+  role: string;
+  focus: string;
+  photo: PhotoKey;
 }
 
 export interface TeamGroup {
   title: string;
   description: string;
-  members: TeamMember[];
+  members: TeamPanel[];
 }
-
-const sample = (n: number) => `/assets/team/placeholder-${n}.svg`;
 
 export const TEAM_GROUPS: TeamGroup[] = [
   {
-    title: 'Leadership',
-    description: 'Sets direction and stays accountable for every engagement.',
+    title: 'Plan and design',
+    description: 'Understands the problem and agrees the solution before it is built.',
     members: [
-      { name: 'Full Name', role: 'Managing Director', focus: 'Company direction and client partnerships.', photo: sample(1) },
-      { name: 'Full Name', role: 'Head of Technology', focus: 'Architecture, engineering standards and security.', photo: sample(2) },
-      { name: 'Full Name', role: 'Head of Products', focus: 'Product roadmap, from first release to long-term support.', photo: sample(3) },
-      { name: 'Full Name', role: 'Head of Delivery', focus: 'Planning, scope and on-time rollout.', photo: sample(4) },
+      { title: 'Consulting', role: 'Strategy and scope', focus: 'Compares the options and writes the plan you approve.', photo: 'consultingNotes' },
+      { title: 'Process', role: 'Analysis and automation', focus: 'Maps how work moves today and what should change.', photo: 'processNotes' },
+      { title: 'Design', role: 'Interfaces and usability', focus: 'Shapes screens people understand the first time.', photo: 'wireframeWall' },
+      { title: 'Delivery', role: 'Planning and rollout', focus: 'Keeps scope, schedule and communication on track.', photo: 'processWhiteboard' },
     ],
   },
   {
-    title: 'Product and engineering',
-    description: 'Designs, builds and maintains the software you use.',
+    title: 'Build and operate',
+    description: 'Develops the software, then keeps it secure and running.',
     members: [
-      { name: 'Full Name', role: 'Lead Software Engineer', focus: 'Enterprise web applications and APIs.', photo: sample(5) },
-      { name: 'Full Name', role: 'Mobile Developer', focus: 'Android and cross-platform field apps.', photo: sample(6) },
-      { name: 'Full Name', role: 'Database Engineer', focus: 'Data modelling, migration and performance.', photo: sample(7) },
-      { name: 'Full Name', role: 'UI/UX Designer', focus: 'Screens people understand the first time.', photo: sample(8) },
+      { title: 'Software', role: 'Web, mobile and APIs', focus: 'Builds and tests applications in reviewable stages.', photo: 'customCode' },
+      { title: 'AI and data', role: 'Models, databases, reports', focus: 'Prepares the data, trains models and builds dashboards.', photo: 'analyticsScreen' },
+      { title: 'Cloud', role: 'Hosting and releases', focus: 'Sets up environments, backups and release pipelines.', photo: 'datacenterEngineer' },
+      { title: 'Security', role: 'Access and protection', focus: 'Reviews risks, permissions and incident plans.', photo: 'cyberLock' },
     ],
   },
 ];

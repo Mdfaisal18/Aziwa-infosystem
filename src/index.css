@@ -116,7 +116,7 @@
 
   .btn {
     display: inline-flex;
-    min-height: 48px;
+    min-height: 50px;
     align-items: center;
     justify-content: center;
     border-radius: 6px;
@@ -134,6 +134,27 @@
     transform: none;
     box-shadow: none;
   }
+  /* One control style for every form: the same 50px height, border and radius. */
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .field-error {
+    margin-top: 0.5rem;
+    font-size: 15px;
+    color: var(--color-primary);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231f20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 20px;
+    text-overflow: ellipsis;
+  }
+
   .btn-primary {
     background: var(--color-primary);
     color: #fff;
@@ -161,7 +182,7 @@
     min-height: 50px;
     border: 1.5px solid #8a8586;
     border-radius: 6px;
-    background: #fff;
+    background-color: #fff;
     padding: 0.75rem 0.9rem;
     font-size: 1rem;
     color: var(--color-ink);
@@ -180,7 +201,7 @@
   }
   .field[aria-invalid="true"] {
     border-color: var(--color-primary);
-    background: var(--color-primary-soft);
+    background-color: var(--color-primary-soft);
   }
 
   .text-link {
@@ -346,20 +367,18 @@
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45), 0 3em 4.6em -1.4em rgb(0 0 0 / 0.7);
   }
 
-  /* Smoked red glass. Opaque enough to read over the line work without a live blur. */
+  /* Smoked red glass. Opaque enough to read over the photograph without a live blur. */
   .glass {
     background: linear-gradient(145deg, rgb(122 28 44 / 0.95), rgb(66 14 24 / 0.95));
     color: #fff;
   }
   .fade-late {
-    animation: page-in 700ms ease-out 3300ms both;
+    animation: page-in 700ms ease-out 2100ms both;
   }
 
-  /* Hero ground: logo red falling to near-black, with a faint ruled grid */
+  /* Hero ground: logo red falling to near-black */
   .hero-ground {
     background:
-      linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 54px 54px,
-      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 54px 54px,
       radial-gradient(38rem 26rem at 100% 100%, rgb(166 0 34 / 0.5), transparent 70%),
       radial-gradient(46rem 34rem at 0 0, rgb(214 8 48 / 0.85), transparent 72%),
       linear-gradient(118deg, #b00025 0%, #a60022 14%, #6b0518 42%, #3a0a12 68%, #1c0c0f 100%);
@@ -401,46 +420,13 @@
       transform: scale(0.3);
     }
   }
-  .bead {
-    offset-rotate: 0deg;
-    animation: travel 26s linear 3.4s infinite both;
-  }
-  @keyframes travel {
-    0% {
-      offset-distance: 0%;
-      opacity: 0;
-    }
-    1%,
-    98% {
-      opacity: 1;
-    }
-    100% {
-      offset-distance: 100%;
-      opacity: 0;
-    }
-  }
-  .knot .halo {
-    opacity: 0;
-    transform: scale(0.4);
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: opacity 500ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .knot:hover .halo {
-    opacity: 1;
-    transform: none;
-    transition-duration: 120ms;
-  }
   @media (prefers-reduced-motion: reduce) {
-    .bead {
-      display: none;
-    }
     .layer {
       transform: none;
     }
   }
 
-  /* The drawing drifts gently as the hero scrolls away */
+  /* The artwork drifts gently as the hero scrolls away */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
       .drift {
@@ -479,8 +465,7 @@
     animation: float 7s ease-in-out infinite;
     animation-delay: var(--delay, 0ms);
   }
-  .is-paused .float,
-  .is-paused .bead {
+  .is-paused .float {
     animation-play-state: paused;
   }
   @keyframes float {
@@ -559,7 +544,88 @@
     text-underline-offset: 3px;
   }
 
-  /* Team line-up: one person per row is in focus, the rest stay as data. */
+  /* Team profile cards */
+  .team-cards {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 560px) {
+    .team-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* Every second column sits lower, so the group reads as people and not as a table. */
+  @media (min-width: 1024px) {
+    .team-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-bottom: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    .team-cards > li:nth-child(3n + 2) {
+      transform: translateY(2.5rem);
+    }
+  }
+  @media (min-width: 1280px) {
+    .team-cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .team-cards > li:nth-child(even) {
+      transform: translateY(2.5rem);
+    }
+  }
+  .team-card {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--color-surface-alt);
+  }
+  .team-card > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms;
+  }
+  .team-panel {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem;
+    border-radius: 6px;
+    padding: 1rem 1.15rem;
+    background: #fff;
+    color: var(--color-ink);
+    transition: background-color 250ms, color 250ms;
+  }
+  .team-more {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  @media (hover: hover) {
+    .team-card > img {
+      filter: grayscale(1);
+    }
+    .team-more {
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .team-card:hover > img,
+    .team-card:focus-within > img {
+      filter: none;
+      transform: scale(1.04);
+    }
+    .team-card:hover > .team-panel,
+    .team-card:focus-within > .team-panel {
+      background: var(--color-primary);
+      color: #fff;
+    }
+    .team-card:hover .team-more,
+    .team-card:focus-within .team-more {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  /* Team line-up: one panel per row is in focus, the rest stay narrow. */
   .lineup {
     display: flex;
     flex-direction: column;

@@ -40,6 +40,17 @@ const photos = {
   stickyFlow: { file: 'sticky-flow', ratio: [4, 3], alt: 'Sticky notes in columns showing work moving through stages', source: 'photo-1677506048148-0c914dd8197b' },
   storeTablet: { file: 'store-tablet', ratio: [4, 3], alt: 'Two store workers checking stock on a tablet', source: 'photo-1648824572347-517357c9c44e' },
   aboutDesks: { file: 'about-desks', ratio: [4, 3], alt: 'Three colleagues working at shared desks by a large window', source: 'photo-1560264418-c4445382edbc' },
+  aiRobotHand: { file: 'ai-robot-hand', ratio: [4, 3], alt: 'Robotic hands playing a keyboard', source: 'photo-1516110833967-0b5716ca1387' },
+  aiChip: { file: 'ai-chip', ratio: [4, 3], alt: 'Close view of processors on a circuit board', source: 'photo-1518770660439-4636190af475' },
+  cyberLock: { file: 'cyber-lock', ratio: [4, 3], alt: 'Padlock resting on a laptop keyboard under red and green light', source: 'photo-1614064641938-3bbee52942c7' },
+  cyberSignin: { file: 'cyber-signin', ratio: [4, 3], alt: 'Person checking a phone while working on a laptop', source: 'photo-1563986768609-322da13575f3' },
+  datacenterEngineer: { file: 'datacenter-engineer', ratio: [4, 3], alt: 'Engineer with a laptop beside server cabinets in a data centre', source: 'photo-1573164713988-8665fc963095' },
+  controlRoom: { file: 'control-room', ratio: [4, 3], alt: 'Operations team watching a wall of monitoring screens', source: 'photo-1581092795360-fd1ca04f0952' },
+  analyticsScreen: { file: 'analytics-screen', ratio: [4, 3], alt: 'Laptop showing performance charts on a dark dashboard', source: 'photo-1551288049-bebda4e38f71' },
+  automationRobots: { file: 'automation-robots', ratio: [4, 3], alt: 'Orange robotic arms working along a production line', source: 'photo-1647427060118-4911c9821b82' },
+  serverCabling: { file: 'server-cabling', ratio: [4, 3], alt: 'Network cables connected to rack-mounted equipment', source: 'photo-1520869562399-e772f042f422' },
+  consultingNotes: { file: 'consulting-notes', ratio: [4, 3], alt: 'Two people reviewing notes between their laptops', source: 'photo-1454165804606-c3d57bc86b40' },
+  engineersLaptop: { file: 'engineers-laptop', ratio: [4, 3], alt: 'Three engineers looking at a laptop beside a machine they are testing', source: 'photo-1581091226033-d5c48150dbaa' },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;

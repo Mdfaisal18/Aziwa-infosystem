@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BarChart3, Bell, FileInput, Receipt, SlidersHorizontal } from 'lucide-react';
 import { AUTOMATION } from '../../data/homeData';
 import { useInView } from '../../hooks/useInView';
@@ -67,6 +68,9 @@ export function Automation() {
             );
           })}
         </ol>
+        <Link to="/services/business-process-automation" className="btn btn-light mt-12">
+          See process automation
+        </Link>
       </div>
     </section>
   );

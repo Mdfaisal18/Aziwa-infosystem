@@ -2,47 +2,71 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://aziwainfosys.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://aziwainfosys.com/about</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services</loc>
   </url>
   <url>
     <loc>https://aziwainfosys.com/products</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://aziwainfosys.com/solutions</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://aziwainfosys.com/team</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aziwainfosys.com/contact</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/artificial-intelligence</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/cloud-computing</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/cybersecurity</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/software-development</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/web-mobile-development</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/enterprise-software</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/business-process-automation</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/it-consulting-managed-services</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/digital-transformation</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/services/data-analytics-integration</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/products/analytics-reporting-platform</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/products/retail-operations-suite</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/products/business-process-workflow-suite</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/products/mobile-field-operations-app</loc>
   </url>
   <url>
     <loc>https://aziwainfosys.com/privacy-policy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://aziwainfosys.com/terms-and-conditions</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://aziwainfosys.com/imprint</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
 </urlset>

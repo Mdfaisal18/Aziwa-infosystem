@@ -3,7 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Photo } from '../components/Photo';
 import { PageMeta } from '../components/PageMeta';
-import { COMPANY } from '../data/siteData';
+import { SERVICES } from '../data/services';
+import { COMPANY, PRODUCTS } from '../data/siteData';
+
+const GENERAL_TOPICS = ['General enquiry', 'Product walkthrough'];
+const KNOWN_TOPICS = [...SERVICES, ...PRODUCTS].map((item) => item.name).concat(GENERAL_TOPICS);
 
 interface FormState {
   name: string;
@@ -50,7 +54,7 @@ function validateForm(values: FormState): FieldErrors {
     errors.phone = 'Please enter a valid phone number or leave this field blank.';
   }
   if (!values.subject.trim() || values.subject.trim().length < 3) {
-    errors.subject = 'Please specify a subject for your enquiry.';
+    errors.subject = 'Please choose what your enquiry is about.';
   }
   if (!values.message.trim() || values.message.trim().length < 15) {
     errors.message = 'Please provide a brief message (at least 15 characters).';
@@ -79,6 +83,9 @@ export function ContactPage() {
       ...(presetEmail ? { email: presetEmail.slice(0, 160) } : {}),
     }));
   }, [searchParams]);
+
+  // A link may carry a subject that is not in the list; keep it selectable.
+  const extraTopic = form.subject && !KNOWN_TOPICS.includes(form.subject) ? form.subject : '';
 
   const { email, phone, hours } = COMPANY.contact as Record<'email' | 'phone' | 'hours', string>;
 
@@ -175,7 +182,7 @@ export function ContactPage() {
     <>
       <PageMeta
         title="Contact Us"
-        description="Contact AZIWA INFOSYSTEMS for business enquiries, product discussions, enterprise application development, and IT consulting."
+        description="Contact AZIWA INFOSYSTEMS about AI, cloud, cybersecurity, software development, enterprise software, automation or IT consulting."
         path="/contact"
       />
 
@@ -184,7 +191,7 @@ export function ContactPage() {
           <div className="lg:sticky lg:top-32 lg:col-span-5">
             <h1 className="type-hero !text-[clamp(2.4rem,4.4vw,4.1rem)]">Let’s talk about your project</h1>
             <p className="type-lead mt-6 max-w-[42ch] text-ink-muted">
-              Tell us about the product, integration or process you have in mind. The more detail you
+              Tell us about the system, service or process you have in mind. The more detail you
               share, the more useful our first reply will be.
             </p>
 
@@ -268,10 +275,10 @@ export function ContactPage() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                      <div className="space-y-2">
+                      <div className="min-w-0">
                         <label
                           htmlFor="contact-name"
-                          className="block font-medium text-ink"
+                          className="field-label"
                         >
                           Full name <span className="text-primary">*</span>
                         </label>
@@ -285,18 +292,18 @@ export function ContactPage() {
                           onChange={(e) => handleChange('name', e.target.value)}
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? 'error-name' : undefined}
-                          placeholder="Priya Raman…"
+                          placeholder="Your name…"
                           className="field"
                         />
                         {errors.name && (
-                          <p id="error-name" className="text-[15px] text-primary">{errors.name}</p>
+                          <p id="error-name" className="field-error">{errors.name}</p>
                         )}
                       </div>
 
-                      <div className="space-y-2">
+                      <div className="min-w-0">
                         <label
                           htmlFor="contact-email"
-                          className="block font-medium text-ink"
+                          className="field-label"
                         >
                           Work email <span className="text-primary">*</span>
                         </label>
@@ -315,16 +322,16 @@ export function ContactPage() {
                           className="field"
                         />
                         {errors.email && (
-                          <p id="error-email" className="text-[15px] text-primary">{errors.email}</p>
+                          <p id="error-email" className="field-error">{errors.email}</p>
                         )}
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                      <div className="space-y-2">
+                      <div className="min-w-0">
                         <label
                           htmlFor="contact-phone"
-                          className="block font-medium text-ink"
+                          className="field-label"
                         >
                           Phone number
                         </label>
@@ -337,18 +344,18 @@ export function ContactPage() {
                           onChange={(e) => handleChange('phone', e.target.value)}
                           aria-invalid={Boolean(errors.phone)}
                           aria-describedby={errors.phone ? 'error-phone' : undefined}
-                          placeholder="+91 98400 00000…"
+                          placeholder="Include your country code…"
                           className="field"
                         />
                         {errors.phone && (
-                          <p id="error-phone" className="text-[15px] text-primary">{errors.phone}</p>
+                          <p id="error-phone" className="field-error">{errors.phone}</p>
                         )}
                       </div>
 
-                      <div className="space-y-2">
+                      <div className="min-w-0">
                         <label
                           htmlFor="contact-company"
-                          className="block font-medium text-ink"
+                          className="field-label"
                         >
                           Company name
                         </label>
@@ -359,40 +366,58 @@ export function ContactPage() {
                           autoComplete="organization"
                           value={form.company}
                           onChange={(e) => handleChange('company', e.target.value)}
-                          placeholder="Company Pvt Ltd…"
+                          placeholder="Your organisation…"
                           className="field"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="min-w-0">
                       <label
                         htmlFor="contact-subject"
-                        className="block font-medium text-ink"
+                        className="field-label"
                       >
-                        Subject <span className="text-primary">*</span>
+                        What is it about? <span className="text-primary">*</span>
                       </label>
-                      <input
+                      <select
                         id="contact-subject"
                         name="subject"
-                        type="text"
                         required
                         value={form.subject}
                         onChange={(e) => handleChange('subject', e.target.value)}
                         aria-invalid={Boolean(errors.subject)}
-                          aria-describedby={errors.subject ? 'error-subject' : undefined}
-                        placeholder="Product enquiry, application build, integration…"
+                        aria-describedby={errors.subject ? 'error-subject' : undefined}
                         className="field"
-                      />
+                      >
+                        <option value="">Choose a topic</option>
+                        {extraTopic && (
+                          <option value={extraTopic}>{extraTopic}</option>
+                        )}
+                        <optgroup label="Services">
+                          {SERVICES.map((service) => (
+                            <option key={service.slug} value={service.name}>{service.name}</option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Products">
+                          {PRODUCTS.map((product) => (
+                            <option key={product.slug} value={product.name}>{product.name}</option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="Other">
+                          {GENERAL_TOPICS.map((topic) => (
+                            <option key={topic} value={topic}>{topic}</option>
+                          ))}
+                        </optgroup>
+                      </select>
                       {errors.subject && (
-                        <p id="error-subject" className="text-[15px] text-primary">{errors.subject}</p>
+                        <p id="error-subject" className="field-error">{errors.subject}</p>
                       )}
                     </div>
 
-                    <div className="space-y-2">
+                    <div className="min-w-0">
                       <label
                         htmlFor="contact-message"
-                        className="block font-medium text-ink"
+                        className="field-label"
                       >
                         Your message <span className="text-primary">*</span>
                       </label>
@@ -405,11 +430,11 @@ export function ContactPage() {
                         onChange={(e) => handleChange('message', e.target.value)}
                         aria-invalid={Boolean(errors.message)}
                           aria-describedby={errors.message ? 'error-message' : undefined}
-                        placeholder="Briefly describe your goals, scope, or questions…"
+                        placeholder="What are you trying to achieve, and what is in the way today?"
                         className="field resize-y leading-relaxed"
                       />
                       {errors.message && (
-                        <p id="error-message" className="text-[15px] text-primary">{errors.message}</p>
+                        <p id="error-message" className="field-error">{errors.message}</p>
                       )}
                     </div>
 

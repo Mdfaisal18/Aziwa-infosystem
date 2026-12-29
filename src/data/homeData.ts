@@ -5,7 +5,8 @@ export interface BusinessSystem {
   photo: PhotoKey;
   summary: string;
   modules: string[];
-  to: string;
+  /** Product page, when a ready-made product covers this system. */
+  to?: string;
 }
 
 export const BUSINESS_SYSTEMS: BusinessSystem[] = [
@@ -15,7 +16,6 @@ export const BUSINESS_SYSTEMS: BusinessSystem[] = [
     summary:
       'Run purchasing, stock, orders and finance from one system. When goods arrive or leave, every department sees the same figures.',
     modules: ['Purchasing and suppliers', 'Inventory and warehouses', 'Orders and dispatch', 'Finance integration'],
-    to: '/solutions#erp-crm',
   },
   {
     name: 'CRM software',
@@ -23,7 +23,6 @@ export const BUSINESS_SYSTEMS: BusinessSystem[] = [
     summary:
       'Keep every lead, call and follow-up in one place, so a customer never has to explain the same thing twice.',
     modules: ['Leads and pipeline', 'Contact history', 'Follow-up reminders', 'Sales reports'],
-    to: '/solutions#erp-crm',
   },
   {
     name: 'Billing software',
@@ -32,45 +31,6 @@ export const BUSINESS_SYSTEMS: BusinessSystem[] = [
       'Bill quickly at the counter and close the day without re-entering a single invoice. Stock and accounts update as you sell.',
     modules: ['Counter billing', 'Returns and discounts', 'Multi-outlet stock', 'Day-close summary'],
     to: '/products/retail-operations-suite',
-  },
-];
-
-export interface Service {
-  name: string;
-  photo: PhotoKey;
-  text: string;
-  points: string[];
-  to: string;
-}
-
-export const SERVICES: Service[] = [
-  {
-    name: 'Custom software development',
-    photo: 'customCode',
-    text: 'When no ready-made product fits, we design a system around your process, your users and the rules your business follows.',
-    points: ['Requirements and architecture', 'Client and staff portals', 'Rebuilding older systems'],
-    to: '/solutions#engineering',
-  },
-  {
-    name: 'Web application development',
-    photo: 'webWireframes',
-    text: 'Fast, responsive applications your team and customers can open in any browser, with access set by role.',
-    points: ['Interface design', 'Secure sign-in and roles', 'API integration'],
-    to: '/solutions#engineering',
-  },
-  {
-    name: 'Mobile application development',
-    photo: 'mobileDashboard',
-    text: 'Android and cross-platform apps that let people record work where it happens and send it straight to your central system.',
-    points: ['Field data and surveys', 'Backend sync', 'Rollout support'],
-    to: '/solutions#mobility',
-  },
-  {
-    name: 'Cloud, data and integration',
-    photo: 'cloudNetwork',
-    text: 'We connect the software you already use, move data out of spreadsheets and older databases, and set up cloud environments to run it.',
-    points: ['Microsoft Azure environments', 'Data migration', 'Accounting and third-party APIs'],
-    to: '/solutions#data-integration',
   },
 ];
 
@@ -125,19 +85,11 @@ export const PROCESS = [
   },
 ];
 
-export const BENEFITS = [
-  { feature: 'One shared database', benefit: 'Every department works from the same numbers, so meetings start with decisions instead of reconciling sheets.' },
-  { feature: 'Role-based access', benefit: 'People see what their job needs. Sensitive records stay with those responsible for them.' },
-  { feature: 'Live dashboards', benefit: 'Managers notice a problem while there is still time to act on it.' },
-  { feature: 'Tracked approvals', benefit: 'Every request has an owner and a history, so nothing gets lost in an inbox.' },
-  { feature: 'Modular design', benefit: 'Start with the part you need most and add outlets, users or modules later.' },
-];
-
 export const EXPERTISE = [
-  { area: 'Web and enterprise', items: ['Responsive web applications', 'Enterprise portals', 'RESTful APIs', 'Role-based access control'] },
-  { area: 'Mobile', items: ['Android applications', 'Cross-platform apps', 'Backend connectivity', 'Survey and field modules'] },
-  { area: 'Data and analytics', items: ['Database design', 'Migration and consolidation', 'Dashboards and reports', 'Survey processing'] },
-  { area: 'Cloud and delivery', items: ['Microsoft Azure', 'Release automation', 'System integration', 'Environment security'] },
+  { area: 'AI and data', items: ['Machine learning models', 'Document processing', 'Database design', 'Dashboards and reports'] },
+  { area: 'Cloud', items: ['Microsoft Azure', 'Migration planning', 'Release automation', 'Backup and recovery'] },
+  { area: 'Security', items: ['Access management', 'Security reviews', 'Encryption', 'Audit trails'] },
+  { area: 'Applications', items: ['Web and enterprise portals', 'Android and cross-platform', 'RESTful APIs', 'System integration'] },
 ];
 
 export const FAQS = [
@@ -146,32 +98,30 @@ export const FAQS = [
     a: 'Both. You can start with one of our products and have it configured for your process, or ask us to design and build a system from the ground up.',
   },
   {
-    q: 'Can your software work with the systems we already use?',
+    q: 'Do we need a lot of data before we can use AI?',
+    a: 'Not always. Document reading and assistants can work with the files you already have, while forecasting needs a reliable history. We review a sample first and tell you if a simpler solution would do the job.',
+  },
+  {
+    q: 'Can you work with the systems we already use?',
     a: 'Usually, yes. We integrate with databases, accounting software and third-party services through their APIs. We review your current systems first and tell you what is practical.',
   },
   {
-    q: 'We run on spreadsheets. Can you move our data?',
-    a: 'Yes. Data migration is part of our service. We clean and check your records, load them into the new system and ask you to verify the result before launch.',
+    q: 'How do you protect our data during a project?',
+    a: 'Access is limited to the people who need it, test and live environments are kept apart, and confidentiality is agreed in writing before you share sensitive material.',
   },
   {
     q: 'How much does a project cost, and how long does it take?',
-    a: 'It depends on the scope: how many users, screens, integrations and how much data. After a first conversation and a short discovery phase, you receive a written scope with an estimate to decide on.',
-  },
-  {
-    q: 'Do you build mobile apps as well as web applications?',
-    a: 'Yes. We build Android and cross-platform apps, often connected to a web application so office and field teams share the same data.',
+    a: 'It depends on the scope: users, screens, integrations and the amount of data. After a first conversation and a short discovery phase, you receive a written scope with an estimate to decide on.',
   },
   {
     q: 'What happens after launch?',
-    a: 'We can maintain and extend the software. The support you need and its terms are set out in a written agreement.',
+    a: 'We can maintain, monitor and extend the software. The support you need and its terms are set out in a written agreement.',
   },
   {
-    q: 'Where are you based?',
-    a: 'Our registered office is in T. Nagar, Chennai, India. The company was incorporated in 2011.',
+    q: 'Do you work with clients outside India?',
+    a: 'We are based in Chennai and welcome enquiries from other countries. Workshops, demonstrations and reviews can take place online.',
   },
 ];
-
-export const ENQUIRY_TOPICS = ['ERP software', 'CRM software', 'Billing software', 'Custom software', 'Web or mobile app', 'Business automation', 'Something else'];
 
 /**
  * Client proof. Add only verified projects and genuine, approved quotes.

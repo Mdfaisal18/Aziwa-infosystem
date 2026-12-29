@@ -59,6 +59,15 @@ for (const url of PATHS) {
 
 // Unknown URLs get the empty app shell, and the router sends the visitor to the home page.
 await write('404.html', template.replace('content="index, follow"', 'content="noindex"'));
+// The former /solutions address: the app shell loads and the router moves on to the services pages.
+await write(
+  'solutions.html',
+  replaceOnce(
+    template.replace('content="index, follow"', 'content="noindex"'),
+    /(<link rel="canonical" href=")[^"]*(")/,
+    `${SITE_URL}/services`
+  )
+);
 await write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PATHS.map(

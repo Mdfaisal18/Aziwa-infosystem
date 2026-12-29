@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { LegalPage, LegalSection, ValueOr } from '../components/LegalPage';
+import { LegalPage, LegalSection } from '../components/LegalPage';
 import { LEGAL, LEGAL_UPDATED } from '../data/legalData';
 import { COMPANY } from '../data/siteData';
 
-const privacyEmail = (
-  <ValueOr value={LEGAL.privacyEmail} missing="privacy contact email" href={`mailto:${LEGAL.privacyEmail}`} />
-);
+const privacyAddress = LEGAL.privacyEmail || COMPANY.contact.email;
+const privacyEmail = <a href={`mailto:${privacyAddress}`}>{privacyAddress}</a>;
 
 const SECTIONS: LegalSection[] = [
   {
@@ -82,7 +81,7 @@ const SECTIONS: LegalSection[] = [
         <ul>
           <li>
             <strong>Hosting.</strong> The website and enquiry records are hosted by{' '}
-            <ValueOr value={LEGAL.hostingProvider} missing="hosting provider and country" />.
+            {LEGAL.hostingProvider}.
           </li>
           <li>
             <strong>Google Fonts.</strong> Your browser loads our typeface from Google’s servers, which
@@ -106,9 +105,10 @@ const SECTIONS: LegalSection[] = [
     title: 'How long we keep it',
     body: (
       <p>
-        We keep enquiries for <ValueOr value={LEGAL.retentionPeriod} missing="retention period" /> after our
-        last contact with you, unless a contract or the law requires us to keep them longer. After that
-        we delete them.
+        {LEGAL.retentionPeriod
+          ? `We keep enquiries for ${LEGAL.retentionPeriod} after our last contact with you`
+          : 'We keep enquiries for as long as we need them to answer you and follow up'}
+        , unless a contract or the law requires us to keep them longer. After that we delete them.
       </p>
     ),
   },
@@ -149,7 +149,7 @@ const SECTIONS: LegalSection[] = [
     title: 'Questions and grievances',
     body: (
       <p>
-        Contact <ValueOr value={LEGAL.privacyContact} missing="name of privacy or grievance contact" /> at{' '}
+        Contact {LEGAL.privacyContact ? `${LEGAL.privacyContact} at ` : 'us at '}
         {privacyEmail}, or write to our registered office. Please include the reference number of your
         enquiry if you have one.
       </p>

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { LegalPage, LegalSection, ValueOr } from '../components/LegalPage';
+import { LegalPage, LegalSection } from '../components/LegalPage';
 import { LEGAL, LEGAL_UPDATED } from '../data/legalData';
 import { COMPANY } from '../data/siteData';
 
@@ -10,7 +10,7 @@ const { email, phone } = COMPANY.contact as Record<'email' | 'phone', string>;
 function Details({ rows }: { rows: [string, ReactNode][] }) {
   return (
     <dl className="mt-5 max-w-[68ch]">
-      {rows.map(([term, value]) => (
+      {rows.filter(([, value]) => value).map(([term, value]) => (
         <div key={term} className="grid gap-x-6 gap-y-1 border-t border-line py-4 last:border-b sm:grid-cols-[13rem_1fr]">
           <dt className="text-ink-muted">{term}</dt>
           <dd className="font-medium">{value}</dd>
@@ -42,7 +42,7 @@ const SECTIONS: LegalSection[] = [
               {address.country}
             </address>,
           ],
-          ['Represented by', <ValueOr key="directors" value={LEGAL.directors} missing="name of director(s)" />],
+          ['Represented by', LEGAL.directors],
         ]}
       />
     ),
@@ -53,10 +53,10 @@ const SECTIONS: LegalSection[] = [
     body: (
       <Details
         rows={[
-          ['Email', <ValueOr key="email" value={email} missing="official company email" href={`mailto:${email}`} />],
+          ['Email', email && <a key="email" href={`mailto:${email}`}>{email}</a>],
           [
             'Phone',
-            <ValueOr key="phone" value={phone} missing="official phone number" href={`tel:${phone.replace(/[^+\d]/g, '')}`} />,
+            phone && <a key="phone" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>,
           ],
           ['Contact form', <Link key="form" to="/contact">Send us a message</Link>],
         ]}
@@ -71,8 +71,8 @@ const SECTIONS: LegalSection[] = [
         rows={[
           ['Date of incorporation', COMPANY.incorporationDate],
           ['Registered with', COMPANY.registrationAuthority],
-          ['Corporate Identity Number', <ValueOr key="cin" value={LEGAL.cin} missing="CIN" />],
-          ['GST identification number', <ValueOr key="gstin" value={LEGAL.gstin} missing="GSTIN" />],
+          ['Corporate Identity Number', LEGAL.cin],
+          ['GST identification number', LEGAL.gstin],
         ]}
       />
     ),
@@ -82,7 +82,7 @@ const SECTIONS: LegalSection[] = [
     title: 'Responsible for content',
     body: (
       <p>
-        <ValueOr value={LEGAL.contentResponsible} missing="name of person responsible for content" />, at the
+        {LEGAL.contentResponsible || COMPANY.legalName}, at the
         registered office above.
       </p>
     ),

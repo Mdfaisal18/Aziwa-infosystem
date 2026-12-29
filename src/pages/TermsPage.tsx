@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LegalPage, LegalSection, ValueOr } from '../components/LegalPage';
+import { LegalPage, LegalSection } from '../components/LegalPage';
 import { LEGAL_UPDATED } from '../data/legalData';
 import { COMPANY } from '../data/siteData';
 
@@ -140,8 +140,8 @@ const SECTIONS: LegalSection[] = [
     body: (
       <p>
         Questions about these terms? Email{' '}
-        <ValueOr value={email} missing="official company email" href={`mailto:${email}`} /> or use our{' '}
-        <Link to="/contact?subject=Terms%20and%20Conditions">contact form</Link>.
+        <a href={`mailto:${email}`}>{email}</a> or use our{' '}
+        <Link to="/contact?subject=General%20enquiry">contact form</Link>.
       </p>
     ),
   },

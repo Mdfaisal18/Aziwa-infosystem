@@ -3,7 +3,7 @@ import { PageMeta } from '../components/PageMeta';
 import { ContactCTA } from '../components/ContactCTA';
 import { Photo } from '../components/Photo';
 import { ProductScreen } from '../components/ProductScreen';
-import { PRODUCTS } from '../data/siteData';
+import { enquiryLink, PRODUCTS } from '../data/siteData';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -24,7 +24,7 @@ export function ProductDetailPage() {
     );
   }
 
-  const enquiry = `/contact?subject=${encodeURIComponent(`Product enquiry: ${product.name}`)}`;
+  const enquiry = enquiryLink(product.name);
   const others = PRODUCTS.filter((p) => p.slug !== product.slug);
 
   return (

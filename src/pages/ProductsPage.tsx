@@ -4,9 +4,7 @@ import { ContactCTA } from '../components/ContactCTA';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { ProductScreen } from '../components/ProductScreen';
-import { PRODUCTS } from '../data/siteData';
-
-const STAGES = ['bg-surface-alt'];
+import { enquiryLink, PRODUCTS } from '../data/siteData';
 
 export function ProductsPage() {
   return (
@@ -25,9 +23,7 @@ export function ProductsPage() {
         {PRODUCTS.map((product, i) => (
           <article key={product.slug} className="wrap grid items-center gap-8 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16">
             <div
-              className={`flex min-h-[440px] items-center overflow-hidden rounded-xl p-5 sm:p-10 lg:col-span-7 lg:min-h-[580px] ${
-                STAGES[i % STAGES.length]
-              } ${i % 2 ? 'lg:order-2' : ''}`}
+              className={`flex min-h-[440px] items-center overflow-hidden rounded-xl p-5 sm:p-10 lg:col-span-7 lg:min-h-[580px] bg-surface-alt ${i % 2 ? 'lg:order-2' : ''}`}
             >
               <Reveal className="w-full">
                 <ProductScreen slug={product.slug} name={product.name} />
@@ -49,7 +45,7 @@ export function ProductsPage() {
                   View product
                 </Link>
                 <Link
-                  to={`/contact?subject=${encodeURIComponent(`Product enquiry: ${product.name}`)}`}
+                  to={enquiryLink(product.name)}
                   className="text-link"
                 >
                   Ask about it
@@ -65,7 +61,7 @@ export function ProductsPage() {
         title="See a product with your own workflow in mind"
         description="Tell us how your team works today and we will walk you through the closest fit."
         primaryLabel="Request a walkthrough"
-        primaryTo="/contact?subject=Product%20walkthrough"
+        primaryTo={enquiryLink('Product walkthrough')}
       />
     </>
   );

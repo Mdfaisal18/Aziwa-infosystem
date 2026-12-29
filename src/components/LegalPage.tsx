@@ -18,21 +18,6 @@ interface LegalPageProps {
   sections: LegalSection[];
 }
 
-/** Marks a legal detail the company still has to supply. */
-export function ToConfirm({ children }: { children: string }) {
-  return (
-    <mark className="box-decoration-clone bg-primary-soft px-1.5 py-0.5 text-[0.95em] font-medium text-primary-deep">
-      [To be added: {children}]
-    </mark>
-  );
-}
-
-/** Renders a value, or a clearly marked placeholder while it is empty. */
-export function ValueOr({ value, missing, href }: { value: string; missing: string; href?: string }) {
-  if (!value) return <ToConfirm>{missing}</ToConfirm>;
-  return href ? <a href={href}>{value}</a> : <>{value}</>;
-}
-
 export function LegalPage({ title, lead, description, path, updated, sections }: LegalPageProps) {
   const contents = (
     <ul>

@@ -1,6 +1,6 @@
 /**
- * Legal details that are not yet confirmed. While a value is '' the legal pages
- * show a highlighted "[To be added: ...]" marker in its place.
+ * Legal details that are not yet confirmed. While a value is '' the legal pages leave
+ * that detail out, or use the general company contact instead. Fill these in when confirmed.
  * Email and phone come from COMPANY.contact in siteData.ts.
  */
 export const LEGAL: Record<
@@ -23,7 +23,7 @@ export const LEGAL: Record<
   privacyEmail: '',
   contentResponsible: '',
   /** Name and country of the hosting company. */
-  hostingProvider: '',
+  hostingProvider: 'GitHub Pages (GitHub, Inc., USA)',
   /** For example '24 months'. */
   retentionPeriod: '',
 };

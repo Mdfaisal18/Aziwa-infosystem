@@ -1,14 +1,50 @@
+import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { COMPANY, LEGAL_LINKS, NAV_LINKS } from '../data/siteData';
+import { COMPANY, FOOTER_SERVICES, LEGAL_LINKS, NAV_LINKS, SOCIAL_LINKS } from '../data/siteData';
+
+const SOCIAL = [
+  { name: 'LinkedIn', icon: Linkedin, url: SOCIAL_LINKS.linkedin },
+  { name: 'Instagram', icon: Instagram, url: SOCIAL_LINKS.instagram },
+  { name: 'Facebook', icon: Facebook, url: SOCIAL_LINKS.facebook },
+  { name: 'YouTube', icon: Youtube, url: SOCIAL_LINKS.youtube },
+];
+
+const iconClass = 'inline-flex h-11 w-11 items-center justify-center rounded-md bg-white/10 text-white/85';
+
+const linkClass =
+  'inline-block py-1.5 text-white/85 decoration-primary-bright decoration-2 underline-offset-4 transition-colors hover:text-white hover:underline';
+
+function Column({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <nav aria-label={title}>
+      <h2 className="text-lg font-semibold">{title}</h2>
+      {children}
+    </nav>
+  );
+}
+
+function PageLinks({ links }: { links: readonly { label: string; to: string }[] }) {
+  return (
+    <ul className="mt-4 space-y-1">
+      {links.map((link) => (
+        <li key={link.to}>
+          <Link to={link.to} className={linkClass}>
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Footer() {
-  const { registeredAddress: address, contact } = COMPANY;
-
   return (
     <footer className="on-dark border-t-4 border-primary bg-coal text-white">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-12 lg:py-20">
-        <div className="space-y-6 md:col-span-5">
+      {/* Logo at the left; the four link columns sit beside it, two by two until there is room for one row. */}
+      <div className="wrap grid gap-x-10 gap-y-12 py-16 min-[480px]:grid-cols-2 md:grid-cols-3 lg:py-20 xl:grid-cols-[1.4fr_1.35fr_0.6fr_1fr_200px]">
+        <div className="space-y-6 min-[480px]:col-span-2 md:col-span-1 md:row-span-2 xl:row-span-1">
           <Link to="/" className="inline-flex" aria-label="AZIWA INFOSYSTEMS home">
             <BrandMark inverted />
           </Link>
@@ -17,60 +53,41 @@ export function Footer() {
             accurate information.
           </p>
         </div>
-
-        <nav aria-label="Footer" className="md:col-span-4">
-          <ul className="grid grid-cols-2 gap-x-6">
-            {[...NAV_LINKS, { label: 'Contact', to: '/contact' }].map((link) => (
-              <li key={link.to}>
-                <Link
-                  to={link.to}
-                  className="inline-block py-2 text-white/85 decoration-primary-bright decoration-2 underline-offset-4 transition-colors hover:text-white hover:underline"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+        <Column title="Services"><PageLinks links={FOOTER_SERVICES} /></Column>
+        <Column title="Company"><PageLinks links={NAV_LINKS} /></Column>
+        <Column title="Legal & Information"><PageLinks links={LEGAL_LINKS} /></Column>
+        <Column title="Social Media">
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {SOCIAL.map(({ name, icon: Icon, url }) => {
+              const icon = <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />;
+              return (
+                <li key={name}>
+                  {url ? (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${name} (opens in a new tab)`}
+                      className={`${iconClass} transition-colors hover:bg-primary hover:text-white`}
+                    >
+                      {icon}
+                    </a>
+                  ) : (
+                    // No official profile address yet: show the icon without a link.
+                    <span role="img" aria-label={name} className={iconClass}>
+                      {icon}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
-        </nav>
-
-        <div className="md:col-span-3">
-          <h2 className="font-semibold">Registered office</h2>
-          <address className="mt-3 leading-relaxed not-italic text-white/80">
-            {address.line1}
-            <br />
-            {address.line2}
-            <br />
-            {address.cityStatePin}
-            <br />
-            {address.country}
-          </address>
-          {contact.email && (
-            <a href={`mailto:${contact.email}`} className="mt-3 inline-block underline underline-offset-4">
-              {contact.email}
-            </a>
-          )}
-        </div>
+        </Column>
       </div>
       <div className="wrap">
-        <div className="flex flex-col gap-x-8 gap-y-3 border-t border-white/15 py-6 text-[15px] md:flex-row md:items-center md:justify-between">
-          <p className="text-white/70">
-            © {new Date().getFullYear()} {COMPANY.legalName}
-          </p>
-          <nav aria-label="Legal">
-            <ul className="flex flex-wrap gap-x-7">
-              {LEGAL_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="inline-block py-2 text-white/85 decoration-primary-bright decoration-2 underline-offset-4 transition-colors hover:text-white hover:underline"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+        <p className="border-t border-white/15 py-7 text-[15px] text-white/70">
+          © {new Date().getFullYear()} {COMPANY.legalName}
+        </p>
       </div>
     </footer>
   );
