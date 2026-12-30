@@ -1,15 +1,20 @@
-import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { BUSINESS_SYSTEMS } from '../data/homeData';
 import { Photo } from './Photo';
 import { Reveal } from './Reveal';
 
-/** What ERP, CRM and billing each cover. Shown on the enterprise software page. */
+/** Enterprise systems we develop to order. Shown on the software development page. */
 export function BusinessSystems() {
   return (
-    <section className="bg-surface">
+    <section id="enterprise-software" className="bg-surface">
       <div className="wrap py-20 lg:py-28">
-        <h2 className="type-title">Three systems, one set of records</h2>
+        <div className="max-w-[760px]">
+          <h2 className="type-title">Enterprise software, developed for your company</h2>
+          <p className="type-lead mt-5 text-ink-muted">
+            We do not sell a packaged system. We develop the parts your departments need, move your existing data and
+            connect the result to the software you keep.
+          </p>
+        </div>
         <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-7 lg:mt-14">
           {BUSINESS_SYSTEMS.map((system, i) => (
             <li key={system.name} className="flex flex-col">
@@ -25,11 +30,6 @@ export function BusinessSystems() {
                     </li>
                   ))}
                 </ul>
-                {system.to && (
-                  <Link to={system.to} className="text-link mt-4 self-start">
-                    See our billing product
-                  </Link>
-                )}
               </Reveal>
             </li>
           ))}

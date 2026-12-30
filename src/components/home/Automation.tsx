@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BarChart3, Bell, FileInput, Receipt, SlidersHorizontal } from 'lucide-react';
 import { AUTOMATION } from '../../data/homeData';
 import { useInView } from '../../hooks/useInView';
+import { SectionPhoto } from '../SectionPhoto';
 import { Reveal } from '../Reveal';
 
 const ICONS = [FileInput, SlidersHorizontal, Bell, Receipt, BarChart3];
@@ -14,7 +15,8 @@ export function Automation() {
   const steps = automated ? AUTOMATION.automated : AUTOMATION.manual;
 
   return (
-    <section className="on-dark bg-coal text-white">
+    <section className="notch on-dark relative isolate bg-coal text-white">
+      <SectionPhoto name="mobileRobot" />
       <div className="wrap py-20 lg:py-28">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -69,7 +71,7 @@ export function Automation() {
           })}
         </ol>
         <Link to="/services/business-process-automation" className="btn btn-light mt-12">
-          See process automation
+          See automation services
         </Link>
       </div>
     </section>

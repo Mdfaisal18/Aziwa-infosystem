@@ -4,10 +4,15 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Photo } from '../components/Photo';
 import { PageMeta } from '../components/PageMeta';
 import { SERVICES } from '../data/services';
-import { COMPANY, PRODUCTS } from '../data/siteData';
+import { COMPANY } from '../data/siteData';
 
-const GENERAL_TOPICS = ['General enquiry', 'Product walkthrough'];
-const KNOWN_TOPICS = [...SERVICES, ...PRODUCTS].map((item) => item.name).concat(GENERAL_TOPICS);
+const NEXT_STEPS = [
+  'We read your message and check which of our services it concerns.',
+  'We reply with questions or suggest a first conversation, online or by phone.',
+  'If we are a good match, you receive a proposal for a first step with scope and estimate.',
+];
+const GENERAL_TOPICS = ['General enquiry'];
+const KNOWN_TOPICS = SERVICES.map((item) => item.name).concat(GENERAL_TOPICS);
 
 interface FormState {
   name: string;
@@ -196,6 +201,16 @@ export function ContactPage() {
             </p>
 
             <Photo name="contactMeeting" className="mt-8 hidden !aspect-[16/9] lg:block" />
+
+            <h2 className="mt-10 text-lg font-semibold">What happens next</h2>
+            <ol className="mt-3 space-y-3 text-ink-muted">
+              {NEXT_STEPS.map((step, i) => (
+                <li key={step} className="flex gap-3">
+                  <span className="font-semibold tabular-nums text-primary">{i + 1}</span>
+                  <span className="max-w-[48ch]">{step}</span>
+                </li>
+              ))}
+            </ol>
 
             <h2 className="mt-10 text-lg font-semibold">Registered office</h2>
             <address className="mt-2 max-w-[36ch] not-italic text-ink-muted">
@@ -396,11 +411,6 @@ export function ContactPage() {
                         <optgroup label="Services">
                           {SERVICES.map((service) => (
                             <option key={service.slug} value={service.name}>{service.name}</option>
-                          ))}
-                        </optgroup>
-                        <optgroup label="Products">
-                          {PRODUCTS.map((product) => (
-                            <option key={product.slug} value={product.name}>{product.name}</option>
                           ))}
                         </optgroup>
                         <optgroup label="Other">

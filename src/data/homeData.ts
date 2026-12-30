@@ -5,32 +5,30 @@ export interface BusinessSystem {
   photo: PhotoKey;
   summary: string;
   modules: string[];
-  /** Product page, when a ready-made product covers this system. */
-  to?: string;
 }
 
+/** Systems we develop to order. They are a service, not packaged products. */
 export const BUSINESS_SYSTEMS: BusinessSystem[] = [
   {
-    name: 'ERP software',
+    name: 'ERP systems',
     photo: 'erpStockroom',
     summary:
-      'Run purchasing, stock, orders and finance from one system. When goods arrive or leave, every department sees the same figures.',
+      'We build and connect the modules your departments need, so purchasing, stock, orders and finance work from the same records.',
     modules: ['Purchasing and suppliers', 'Inventory and warehouses', 'Orders and dispatch', 'Finance integration'],
   },
   {
-    name: 'CRM software',
+    name: 'CRM systems',
     photo: 'crmMeeting',
     summary:
-      'Keep every lead, call and follow-up in one place, so a customer never has to explain the same thing twice.',
+      'We develop customer systems around the way your team sells and supports, with every lead, call and follow-up in one place.',
     modules: ['Leads and pipeline', 'Contact history', 'Follow-up reminders', 'Sales reports'],
   },
   {
-    name: 'Billing software',
+    name: 'Billing and reporting systems',
     photo: 'billingCounter',
     summary:
-      'Bill quickly at the counter and close the day without re-entering a single invoice. Stock and accounts update as you sell.',
-    modules: ['Counter billing', 'Returns and discounts', 'Multi-outlet stock', 'Day-close summary'],
-    to: '/products/retail-operations-suite',
+      'We design billing around your prices and rules, link it to stock and accounts, and report on it in clear dashboards.',
+    modules: ['Billing and invoicing', 'Stock and accounts links', 'Branch reporting', 'Management dashboards'],
   },
 ];
 
@@ -55,47 +53,103 @@ export const AUTOMATION = {
 export const PROCESS = [
   {
     name: 'Discover',
-    text: 'We talk to the people who do the work and map how information moves today.',
+    text: 'We talk to the people who do the work, map how information moves today and list what slows it down. Existing systems, data and constraints are part of the picture.',
     output: 'A process map and a list of priorities',
   },
   {
     name: 'Plan and design',
-    text: 'We agree the scope, sketch each screen and choose the architecture before any code is written.',
+    text: 'We agree the scope, sketch each screen and choose the architecture before any code is written. Priorities, budget and responsibilities are set out in writing.',
     output: 'A written scope and screen designs',
   },
   {
     name: 'Build',
-    text: 'We develop in short stages and show you working software along the way.',
+    text: 'We develop in short stages and show you working software along the way. You can comment and change priorities while adjustments are still inexpensive.',
     output: 'Regular demos you can comment on',
   },
   {
     name: 'Test',
-    text: 'We check features, access rights and data against real situations from your business.',
+    text: 'We check features, access rights, performance and data against real situations from your business, and your own team tries the system before launch.',
     output: 'A tested version your team has tried',
   },
   {
     name: 'Launch',
-    text: 'We move your data, set up the live system and show each group of users what they need.',
+    text: 'We move your data, set up the live system and show each group of users what they need. The first days are followed closely, so questions are answered quickly.',
     output: 'A live system and user guidance',
   },
   {
     name: 'Support',
-    text: 'We maintain the software and extend it as your business changes.',
+    text: 'We maintain, monitor and extend the system as your business changes. Updates, small improvements and larger additions follow an agreed scope.',
     output: 'Maintenance and planned improvements',
   },
 ];
 
 export const EXPERTISE = [
-  { area: 'AI and data', items: ['Machine learning models', 'Document processing', 'Database design', 'Dashboards and reports'] },
-  { area: 'Cloud', items: ['Microsoft Azure', 'Migration planning', 'Release automation', 'Backup and recovery'] },
-  { area: 'Security', items: ['Access management', 'Security reviews', 'Encryption', 'Audit trails'] },
-  { area: 'Applications', items: ['Web and enterprise portals', 'Android and cross-platform', 'RESTful APIs', 'System integration'] },
+  {
+    area: 'AI and data',
+    text: 'From raw records to forecasts, assistants and reports.',
+    items: ['Machine learning models', 'Generative AI and chatbots', 'Document processing', 'Database design', 'Dashboards and reports'],
+  },
+  {
+    area: 'Cloud',
+    text: 'Environments that are planned, automated and monitored.',
+    items: ['AWS, Azure and Google Cloud', 'Migration planning', 'DevOps and CI/CD pipelines', 'Infrastructure management', 'Backup and recovery'],
+  },
+  {
+    area: 'Security',
+    text: 'Protection for systems, accounts and business records.',
+    items: ['Security assessments', 'Vulnerability management', 'Network security', 'Access management', 'Encryption'],
+  },
+  {
+    area: 'Applications',
+    text: 'Software for customers, office teams and people on the move.',
+    items: ['Web and enterprise applications', 'Android and cross-platform apps', 'UI/UX design', 'REST APIs', 'System integration'],
+  },
+];
+
+/** Everyday problems and the service that addresses each one. Shown on the homepage. */
+export const CHALLENGES = [
+  {
+    title: 'Systems that do not talk to each other',
+    text: 'Orders, customers and invoices are entered several times. We connect your applications so that information is recorded once and shared.',
+    link: 'Software and integration',
+    to: '/services/software-development',
+  },
+  {
+    title: 'Routine work that takes up the day',
+    text: 'Approvals wait in inboxes and data is copied by hand. We turn repeated steps into workflows that move on by themselves.',
+    link: 'Automation',
+    to: '/services/business-process-automation',
+  },
+  {
+    title: 'Old applications and ageing servers',
+    text: 'They still work, but nobody wants to touch them. We plan a renewal in stages, so the business can keep running.',
+    link: 'Consulting and modernisation',
+    to: '/services/it-consulting-digital-transformation',
+  },
+  {
+    title: 'Doubts about security',
+    text: 'You are not sure who can reach which data or whether a backup would work. We review the risks and close the serious gaps first.',
+    link: 'Cybersecurity',
+    to: '/services/cybersecurity',
+  },
+  {
+    title: 'Interest in AI without a starting point',
+    text: 'There are many ideas and no clear first project. We help you choose one useful task and test it with your own data.',
+    link: 'AI and machine learning',
+    to: '/services/artificial-intelligence',
+  },
+  {
+    title: 'Systems that slow down as you grow',
+    text: 'More users and more locations need more capacity. We set up cloud environments that can expand and keep costs visible.',
+    link: 'Cloud computing',
+    to: '/services/cloud-computing',
+  },
 ];
 
 export const FAQS = [
   {
-    q: 'Do you sell ready-made products or build custom software?',
-    a: 'Both. You can start with one of our products and have it configured for your process, or ask us to design and build a system from the ground up.',
+    q: 'Can you develop an ERP, CRM or billing system for us?',
+    a: 'Yes, as custom enterprise software. We do not sell packaged software: we design and build the modules you need, or connect and improve the systems you already have.',
   },
   {
     q: 'Do we need a lot of data before we can use AI?',
@@ -114,6 +168,14 @@ export const FAQS = [
     a: 'It depends on the scope: users, screens, integrations and the amount of data. After a first conversation and a short discovery phase, you receive a written scope with an estimate to decide on.',
   },
   {
+    q: 'Which service should we start with?',
+    a: 'Start with the problem that costs you the most time or worry. If you are not sure which service it belongs to, describe the situation and we will suggest a first step. Many projects combine two or three services.',
+  },
+  {
+    q: 'Can we begin with a small project?',
+    a: 'Yes. A review, a trial or a first version of an application is a sensible way to get to know each other. It also gives you a result to judge before you decide on anything larger.',
+  },
+  {
     q: 'What happens after launch?',
     a: 'We can maintain, monitor and extend the software. The support you need and its terms are set out in a written agreement.',
   },
@@ -123,21 +185,11 @@ export const FAQS = [
   },
 ];
 
-/**
- * Client proof. Add only verified projects and genuine, approved quotes.
- * The homepage section appears automatically once either list has an entry.
- */
-export interface CaseStudy {
-  client: string;
-  title: string;
-  summary: string;
-  result: string;
-}
+/** Client quotes. Add only genuine, approved ones; the homepage section then appears. */
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
   company: string;
 }
-export const CASE_STUDIES: CaseStudy[] = [];
 export const TESTIMONIALS: Testimonial[] = [];

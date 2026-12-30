@@ -24,16 +24,16 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
-    id: 'products-and-services',
-    title: 'Our products and services',
+    id: 'our-services',
+    title: 'Our services',
     body: (
       <>
         <p>
-          The website gives general information about our products and services. Product screens are
-          illustrations with sample data. Features and availability may change.
+          The website gives general information about our IT services. Dashboards and system
+          messages in our artwork are illustrations with sample data. Services and availability may change.
         </p>
         <p>
-          Nothing on the website is a binding offer. Software licences, development work and support are
+          Nothing on the website is a binding offer. Consulting, development work and support are
           covered by a separate written agreement, which takes priority over these terms.
         </p>
       </>

@@ -10,7 +10,10 @@
     <loc>https://aziwainfosys.com/services</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/products</loc>
+    <loc>https://aziwainfosys.com/solutions</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/industries</loc>
   </url>
   <url>
     <loc>https://aziwainfosys.com/team</loc>
@@ -31,34 +34,34 @@
     <loc>https://aziwainfosys.com/services/software-development</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/services/web-mobile-development</loc>
-  </url>
-  <url>
-    <loc>https://aziwainfosys.com/services/enterprise-software</loc>
-  </url>
-  <url>
     <loc>https://aziwainfosys.com/services/business-process-automation</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/services/it-consulting-managed-services</loc>
+    <loc>https://aziwainfosys.com/services/it-consulting-digital-transformation</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/services/digital-transformation</loc>
+    <loc>https://aziwainfosys.com/industries/healthcare</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/services/data-analytics-integration</loc>
+    <loc>https://aziwainfosys.com/industries/education</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/products/analytics-reporting-platform</loc>
+    <loc>https://aziwainfosys.com/industries/transportation-logistics</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/products/retail-operations-suite</loc>
+    <loc>https://aziwainfosys.com/industries/manufacturing</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/products/business-process-workflow-suite</loc>
+    <loc>https://aziwainfosys.com/industries/financial-services</loc>
   </url>
   <url>
-    <loc>https://aziwainfosys.com/products/mobile-field-operations-app</loc>
+    <loc>https://aziwainfosys.com/industries/retail-ecommerce</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/industries/non-profit</loc>
+  </url>
+  <url>
+    <loc>https://aziwainfosys.com/industries/professional-services</loc>
   </url>
   <url>
     <loc>https://aziwainfosys.com/privacy-policy</loc>

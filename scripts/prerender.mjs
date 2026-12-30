@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const OUT = path.resolve('dist');
 const SSR = path.resolve('dist-ssr');
-const { render, PATHS, SITE_URL } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href);
+const { render, OLD_PATHS, PATHS, SITE_URL } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href);
 
 // The domain lives in the workflow, public/CNAME and siteData.ts: stop if they disagree.
 const cname = (await readFile(path.join(OUT, 'CNAME'), 'utf8')).trim();
@@ -53,21 +53,19 @@ for (const url of PATHS) {
     continue;
   }
   await write(`${url}.html`, html);
-  // A page that is also a folder (/products and /products/x) must work with a trailing slash too.
+  // A page that is also a folder (/services and /services/x) must work with a trailing slash too.
   if (PATHS.some((other) => other.startsWith(`${url}/`))) await write(`${url}/index.html`, html);
 }
 
 // Unknown URLs get the empty app shell, and the router sends the visitor to the home page.
 await write('404.html', template.replace('content="index, follow"', 'content="noindex"'));
-// The former /solutions address: the app shell loads and the router moves on to the services pages.
-await write(
-  'solutions.html',
-  replaceOnce(
-    template.replace('content="index, follow"', 'content="noindex"'),
-    /(<link rel="canonical" href=")[^"]*(")/,
-    `${SITE_URL}/services`
-  )
-);
+// Former addresses: the app shell loads and the router moves on to the page that replaced them.
+const shell = template.replace('content="index, follow"', 'content="noindex"');
+for (const [from, to] of Object.entries(OLD_PATHS)) {
+  const html = replaceOnce(shell, /(<link rel="canonical" href=")[^"]*(")/, `${SITE_URL}${to.split('#')[0]}`);
+  await write(`${from}.html`, html);
+  if (Object.keys(OLD_PATHS).some((other) => other.startsWith(`${from}/`))) await write(`${from}/index.html`, html);
+}
 await write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PATHS.map(

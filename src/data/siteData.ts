@@ -1,5 +1,3 @@
-import type { PhotoKey } from './photos';
-
 export const COMPANY = {
   brandName: 'AZIWA INFOSYSTEMS',
   legalName: 'Aziwa Infosystems Private Limited',
@@ -7,7 +5,7 @@ export const COMPANY = {
   domainLabel: 'aziwainfosys.com',
   tagline: 'Delivering Actionable Information',
   industry: 'Information Technology (IT)',
-  businessModel: 'IT Services and Software Products',
+  businessModel: 'IT Services and Consulting',
   incorporationDate: 'January 27, 2011',
   registrationAuthority: 'Registrar of Companies, Chennai',
   registeredAddress: {
@@ -26,18 +24,19 @@ export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
-  { label: 'Products', to: '/products' },
+  { label: 'Solutions', to: '/solutions' },
+  { label: 'Industries', to: '/industries' },
   { label: 'Team', to: '/team' },
   { label: 'Contact', to: '/contact' },
 ] as const;
 
-/** The footer lists the main services only; the Services page has them all. */
 export const FOOTER_SERVICES = [
   { label: 'AI & Machine Learning', to: '/services/artificial-intelligence' },
   { label: 'Cloud Computing', to: '/services/cloud-computing' },
   { label: 'Cybersecurity', to: '/services/cybersecurity' },
   { label: 'Software Development', to: '/services/software-development' },
-  { label: 'Automation & Digital Transformation', to: '/services/business-process-automation' },
+  { label: 'Automation', to: '/services/business-process-automation' },
+  { label: 'IT Consulting & Digital Transformation', to: '/services/it-consulting-digital-transformation' },
 ] as const;
 
 /** Official profiles only. While a value is '' the footer shows that icon without a link. */
@@ -53,126 +52,6 @@ export const LEGAL_LINKS = [
   { label: 'Terms & Conditions', to: '/terms-and-conditions' },
   { label: 'Imprint', to: '/imprint' },
 ] as const;
-
-export interface ProductItem {
-  slug: string;
-  category: string;
-  name: string;
-  summary: string;
-  overview: string;
-  photo: PhotoKey;
-  features: string[];
-  benefits: string[];
-  useCases: string[];
-}
-
-/** Product catalogue. Add an entry here and it appears across the site. */
-export const PRODUCTS: ProductItem[] = [
-  {
-    slug: 'analytics-reporting-platform',
-    photo: 'reportLaptop',
-    category: 'Analytics & BI',
-    name: 'Executive Dashboard & Analytics Platform',
-    summary:
-      'Dashboards and scheduled reports that turn daily transactions into figures management can act on.',
-    overview:
-      'One place to see how the business is running. Dashboards, scheduled reports and survey results draw on the same structured data, so management and operations review the same numbers.',
-    features: [
-      'Configurable dashboards for key figures and daily operations',
-      'Survey capture with combined response reporting',
-      'Central database queries and scheduled summary exports',
-      'Role-based views for management and operational teams',
-    ],
-    benefits: [
-      'Reduces manual spreadsheet consolidation across departments',
-      'Creates a single structured view of operational activity',
-      'Gives leadership the same figures at every review',
-    ],
-    useCases: [
-      'Periodic management performance reviews',
-      'Multi-location retail and branch reporting',
-      'Customer and field survey aggregation',
-    ],
-  },
-  {
-    slug: 'retail-operations-suite',
-    photo: 'storePayment',
-    category: 'Retail & Commerce',
-    name: 'Retail Operations & Billing Suite',
-    summary:
-      'Store billing, stock and accounting in one connected system, from the counter to the back office.',
-    overview:
-      'Connects the billing counter to the back office. Sales, stock and invoices are recorded once and flow through to accounting and management reports across every outlet.',
-    features: [
-      'Billing and transaction records for each store',
-      'Stock status by item and location',
-      'Integration with accounting and tax reporting',
-      'Standard exports for finance and audit review',
-    ],
-    benefits: [
-      'Keeps counter sales and back-office records in step',
-      'Improves visibility into stock movement and daily turnover',
-      'Reduces duplicate entry between sales and accounting',
-    ],
-    useCases: [
-      'Multi-outlet retail chains and specialty stores',
-      'Wholesale distribution counters',
-      'Online and physical stores that share stock',
-    ],
-  },
-  {
-    slug: 'business-process-workflow-suite',
-    photo: 'stickyFlow',
-    category: 'Enterprise Software',
-    name: 'Business Process Engineering Suite',
-    summary:
-      'Configurable workflows that standardise approvals, handoffs and requests between teams.',
-    overview:
-      'Turns approvals and handoffs into a tracked workflow. Every request has an owner, a stage and a history, and connects to the databases your teams already use.',
-    features: [
-      'Workflow routing with stage-by-stage approvals',
-      'Central record history and change logs for audits',
-      'API-driven integration with existing enterprise databases',
-      'Modular screens tailored to department-specific processes',
-    ],
-    benefits: [
-      'Replaces fragmented email and spreadsheet handoffs',
-      'Shows who owns each request and what is pending',
-      'Keeps records consistent across departments',
-    ],
-    useCases: [
-      'Procurement and vendor coordination pipelines',
-      'Internal service requests and exception tracking',
-      'Supply chain milestone documentation',
-    ],
-  },
-  {
-    slug: 'mobile-field-operations-app',
-    photo: 'storeTablet',
-    category: 'Mobile Solutions',
-    name: 'Mobile Field & Survey Application Framework',
-    summary:
-      'Android and cross-platform app modules for field data capture, inspections and surveys.',
-    overview:
-      'Puts data capture where the work happens. Field teams complete surveys and inspections on their phones, and the results reach your central reporting systems through an API.',
-    features: [
-      'Mobile forms for field surveys and inspections',
-      'Synchronisation with central databases through an API',
-      'Secure sign-in and role-based screens',
-      'Interfaces designed for one-handed use in the field',
-    ],
-    benefits: [
-      'Captures data where the work happens',
-      'Removes the wait for paper forms to be typed up',
-      'Connects field teams with central reporting',
-    ],
-    useCases: [
-      'Field service verification and status updates',
-      'On-site retail audits and feedback surveys',
-      'Supply chain check-ins across sites',
-    ],
-  },
-];
 
 export const CORE_VALUES = [
   {
@@ -193,6 +72,26 @@ export const CORE_VALUES = [
   },
 ];
 
+/** What clients can expect during a project, shown on the About page. */
+export const EXPECTATIONS = [
+  {
+    title: 'A written scope',
+    description: 'Goals, deliverables, responsibilities and assumptions are recorded before work begins, in language both sides understand.',
+  },
+  {
+    title: 'Regular demonstrations',
+    description: 'You see real progress at agreed intervals and can raise concerns before they become expensive.',
+  },
+  {
+    title: 'Careful handling of data',
+    description: 'Access is limited to the people who need it, and test systems are kept apart from live ones.',
+  },
+  {
+    title: 'A proper handover',
+    description: 'You receive documentation and guidance, so your team can use, manage and extend the result.',
+  },
+];
+
 /** Ways to work with us, shown on the About page. */
 export const ENGAGEMENTS = [
   {
@@ -200,8 +99,8 @@ export const ENGAGEMENTS = [
     description: 'You have a system to build, move or replace. We agree the scope and deliver it in stages you can review.',
   },
   {
-    title: 'A product, configured for you',
-    description: 'One of our software products covers most of your needs. We set it up, load your data and adapt the rest.',
+    title: 'A step-by-step modernisation',
+    description: 'You run systems that are hard to change or support. We renew them part by part while your teams keep working.',
   },
   {
     title: 'Advice before a decision',
@@ -215,16 +114,24 @@ export const ENGAGEMENTS = [
 
 export const WHY_CHOOSE_ITEMS = [
   {
-    title: 'Information you can act on',
-    description: 'Each application, dashboard and AI model is judged by one question: does it help someone make a better decision?',
+    title: 'Business problem first',
+    description: 'We ask what should become faster, safer or easier before we discuss tools. The goal is written down, so everyone can check the result against it.',
   },
   {
-    title: 'Process and product experience',
-    description: 'We build our own products as well as custom systems, so we know what software needs after its first release.',
+    title: 'Information you can act on',
+    description: 'Each application, dashboard and AI model is judged by one question: does it help someone make a better decision or finish a task sooner?',
+  },
+  {
+    title: 'Support beyond the launch',
+    description: 'We maintain and improve what we deliver, so your systems keep pace as the business and its technology change.',
+  },
+  {
+    title: 'Clear scope and communication',
+    description: 'You receive a written scope, regular demonstrations and an early warning when something affects time or cost. No technical dictionary required.',
   },
   {
     title: 'One team across the stack',
-    description: 'Application, data, cloud and security work is planned together, with no gaps between separate suppliers.',
+    description: 'Application, data, cloud and security work is planned together. You have one point of contact, and no gaps between separate suppliers.',
   },
   {
     title: 'Grounded in your industry',

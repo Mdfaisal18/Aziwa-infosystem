@@ -1,19 +1,20 @@
 import { CSSProperties, FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BrainCircuit, Cloud, Code2, KeyRound, Link2, MonitorSmartphone, Pause, Play, ShieldCheck, Wrench } from 'lucide-react';
+import { BrainCircuit, Cloud, Code2, Compass, KeyRound, Link2, MonitorSmartphone, Pause, Play, ShieldCheck, Workflow, Wrench } from 'lucide-react';
 import { SERVICES } from '../../data/services';
-import { COMPANY, PRODUCTS } from '../../data/siteData';
+import { COMPANY } from '../../data/siteData';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { HeroStage } from './HeroStage';
 
 /** The closing words carry the lighter tint. */
 const HEADLINE: [string, boolean][] = [
-  ['AI,', false],
-  ['cloud', false],
-  ['and', false],
-  ['software', false],
+  ['IT', false],
+  ['services', false],
   ['that', false],
-  ['run', false],
+  ['build,', false],
+  ['secure', false],
+  ['and', false],
+  ['automate', false],
   ['your', true],
   ['business', true],
 ];
@@ -21,8 +22,10 @@ const HEADLINE: [string, boolean][] = [
 const TOOLS = [
   { label: 'AI', icon: BrainCircuit, to: '/services/artificial-intelligence' },
   { label: 'Cloud', icon: Cloud, to: '/services/cloud-computing' },
-  { label: 'Cybersecurity', icon: ShieldCheck, to: '/services/cybersecurity' },
+  { label: 'Security', icon: ShieldCheck, to: '/services/cybersecurity' },
   { label: 'Software', icon: Code2, to: '/services/software-development' },
+  { label: 'Automation', icon: Workflow, to: '/services/business-process-automation' },
+  { label: 'Consulting', icon: Compass, to: '/services/it-consulting-digital-transformation' },
 ];
 
 const STRENGTHS = [
@@ -60,9 +63,8 @@ export function Hero() {
               ))}
             </h1>
             <p className="type-lead rise mt-6 max-w-[48ch] text-white/90" style={delay(600)}>
-              <span translate="no">{COMPANY.brandName}</span> is an IT services company in Chennai. We
-              build, secure and support the systems a business depends on, from ERP and billing to
-              machine learning and cloud platforms.
+              <span translate="no">{COMPANY.brandName}</span> provides end-to-end IT services that
+              help businesses build, modernise, secure and automate their digital operations.
             </p>
 
             <form onSubmit={start} className="rise mt-8 max-w-[480px]" style={delay(740)}>
@@ -100,8 +102,8 @@ export function Hero() {
             <div className="hero-card flex h-full flex-col items-start bg-[#160c0e] p-6">
               <p className="text-[2.4rem] font-bold leading-none tracking-[-0.03em] tabular-nums">2011</p>
               <p className="mt-4 text-white/85">
-                The year we were incorporated in Chennai. Today we offer {PRODUCTS.length} software products and{' '}
-                {SERVICES.length} service areas.
+                The year we were incorporated in Chennai, India. Today our IT services cover {SERVICES.length} areas, from AI
+                to consulting.
               </p>
               <Link to="/services" className="mt-auto pt-5 font-semibold underline decoration-white/50 underline-offset-[6px] transition-colors hover:decoration-white">
                 Explore our services
@@ -110,14 +112,14 @@ export function Hero() {
           </div>
 
           <div className="rise" style={delay(1020)}>
-            <div className="hero-card flex h-full flex-col bg-[linear-gradient(215deg,#c90029,#a60022_35%,#4a0a16)] p-6">
+            <div className="hero-card flex h-full flex-col bg-[linear-gradient(215deg,#c90029,#a60022_35%,#4a0a16)] p-6 lg:max-xl:p-4">
               <h2 className="text-lg font-semibold">What we do</h2>
               <ul className="mt-4 grid flex-1 auto-rows-fr grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
                 {TOOLS.map(({ label, icon: Icon, to }) => (
                   <li key={label}>
                     <Link
                       to={to}
-                      className="flex h-full min-h-12 items-center gap-2.5 rounded-2xl bg-black/30 px-3.5 py-2 text-[15px] font-medium leading-tight transition-colors hover:bg-white hover:text-primary"
+                      className="flex h-full min-h-12 items-center gap-2.5 rounded-2xl bg-black/30 px-3.5 py-2 text-[15px] lg:max-xl:gap-2 lg:max-xl:px-2.5 font-medium leading-tight transition-colors hover:bg-white hover:text-primary"
                     >
                       <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} />
                       {label}

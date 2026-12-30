@@ -234,8 +234,250 @@
     transition: transform 200ms ease-out;
   }
   .nav-link:hover::after,
-  .nav-link[aria-current="page"]::after {
+  .nav-link[aria-current="page"]::after,
+  .mega-trigger:hover > .nav-link::after,
+  .mega-trigger[data-current="true"] > .nav-link::after,
+  .mega-trigger[aria-expanded="true"] > .nav-link::after {
     transform: scaleX(1);
+  }
+
+  /* Large menus: a full-width panel attached to the header, over a dimmed page */
+  .mega-trigger[data-current="true"],
+  .mega-trigger[aria-expanded="true"] {
+    color: var(--color-primary);
+  }
+  .mega-backdrop {
+    position: fixed;
+    inset: 76px 0 0;
+    background: rgb(35 31 32 / 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 260ms ease-out, visibility 0s 260ms;
+  }
+  .mega-backdrop[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .mega-panel {
+    position: fixed;
+    z-index: 10;
+    inset: 76px 0 auto;
+    max-height: calc(100dvh - 76px);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    box-shadow: 0 40px 60px -40px rgb(35 31 32 / 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 180ms ease-out, transform 220ms ease-out, visibility 0s 220ms;
+  }
+  .mega-panel[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 240ms ease-out, transform 380ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+  }
+  .mega-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 2.5rem;
+  }
+  /* The dark column runs to the left edge of the screen and ends in the slant of the logo's A. */
+  .mega-rail {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2.5rem 1.75rem 2.5rem 0;
+    color: #fff;
+  }
+  .mega-rail::before,
+  .mega-rail > .section-photo {
+    left: calc(-1 * max(2.5rem, (100vw - 1360px) / 2 + 2.5rem));
+  }
+  .mega-rail::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    z-index: -2;
+    background: var(--color-coal);
+  }
+  .mega-rail::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 150px;
+    height: 34px;
+    background: linear-gradient(113deg, transparent 15px, var(--color-primary) 15.5px 66%, var(--color-primary-deep) 66.2%);
+  }
+  .mega-overview {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 6px;
+    background: #fff;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    transition: background-color 200ms;
+  }
+  .mega-overview:hover {
+    background: var(--color-primary-soft);
+  }
+  .mega-overview > svg {
+    transition: transform 250ms;
+  }
+  .mega-overview:hover > svg {
+    transform: translateX(3px);
+  }
+  .mega-content {
+    position: relative;
+    padding: 2.5rem 0 1.25rem 2.25rem;
+  }
+  .mega-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 1.75rem;
+    padding-right: 2.5rem;
+  }
+  .mega-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .mega-link {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0;
+    line-height: 1.3;
+    color: var(--color-ink-muted);
+    transition: color 160ms, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mega-link::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 0.62rem;
+    width: 6px;
+    height: 1.05em;
+    background: var(--color-primary);
+    clip-path: polygon(45% 0, 100% 0, 55% 100%, 0 100%);
+    opacity: 0;
+    transition: opacity 160ms;
+  }
+  .mega-link:hover,
+  .mega-link:focus-visible,
+  .mega-link[aria-current="page"] {
+    color: var(--color-primary);
+  }
+  .mega-link:hover::before,
+  .mega-link:focus-visible::before,
+  .mega-link[aria-current="page"]::before {
+    opacity: 1;
+  }
+  .mega-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1rem;
+    padding-right: 2.5rem;
+    margin-left: -0.9rem;
+  }
+  .mega-card {
+    display: flex;
+    height: 100%;
+    gap: 1rem;
+    border-radius: 10px;
+    padding: 0.8rem 0.9rem;
+    transition: background-color 180ms, color 180ms;
+  }
+  .mega-card .icon-chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    transition: background-color 180ms, color 180ms;
+  }
+  .mega-card:hover,
+  .mega-card:focus-visible {
+    background: linear-gradient(113deg, var(--color-surface) 80%, var(--color-surface-alt) 80.2%);
+  }
+  .mega-card:hover,
+  .mega-card:focus-visible,
+  .mega-card[aria-current="page"] {
+    color: var(--color-primary);
+  }
+  .mega-card:hover .icon-chip,
+  .mega-card:focus-visible .icon-chip,
+  .mega-card[aria-current="page"] .icon-chip {
+    background: linear-gradient(113deg, var(--color-primary) 60%, var(--color-primary-deep) 60.4%);
+    color: #fff;
+  }
+  .mega-foot {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 0.85rem;
+    color: var(--color-ink-muted);
+  }
+  .mega-close {
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background-color 180ms, color 180ms;
+  }
+  .mega-close:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+  /* With three columns the sixth place is free: the closing line goes there. */
+  @media (max-width: 1279px) {
+    .mega-content:has(> .mega-columns) {
+      padding-block: 2.25rem 1.25rem;
+    }
+    .mega-columns + .mega-foot {
+      position: absolute;
+      right: 2.5rem;
+      bottom: 2rem;
+      width: calc((100% - 2.25rem - 2.5rem - 3.5rem) / 3);
+    }
+  }
+  @media (min-width: 1280px) {
+    .mega-inner {
+      grid-template-columns: 290px minmax(0, 1fr);
+    }
+    .mega-content {
+      padding-left: 2.75rem;
+    }
+    .mega-columns {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+    .mega-columns .mega-heading {
+      min-height: 3.9rem;
+    }
+    .mega-link {
+      font-size: 0.97rem;
+    }
+  }
+  .mobile-panel:not([hidden]) {
+    animation: rise 320ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .swap-in {
@@ -309,8 +551,8 @@
   .word {
     display: inline-block;
     overflow: hidden;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
+    padding: 0 0.06em 0.24em 0;
+    margin-bottom: -0.24em;
     vertical-align: top;
   }
   .word > span {
@@ -544,84 +786,506 @@
     text-underline-offset: 3px;
   }
 
-  /* Team profile cards */
-  .team-cards {
-    display: grid;
-    gap: 1.25rem;
+  /* Visual system: slanted planes at the angle of the logo's A (113deg), used as ground, frame and edge */
+  .ground {
+    background:
+      linear-gradient(113deg, transparent 72%, rgb(255 255 255 / 0.75) 72.05% 86%, transparent 86.05%),
+      linear-gradient(180deg, var(--color-surface), #f0eeee);
   }
-  @media (min-width: 560px) {
-    .team-cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .planes-soft {
+    background: linear-gradient(113deg, var(--color-surface) 70%, var(--color-surface-alt) 70.2%);
   }
-  /* Every second column sits lower, so the group reads as people and not as a table. */
+  .cta-planes {
+    background: var(--color-surface);
+  }
   @media (min-width: 1024px) {
-    .team-cards {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding-bottom: 2.5rem;
+    .cta-planes {
+      background: linear-gradient(
+        113deg,
+        var(--color-surface) 62%,
+        var(--color-surface-alt) 62.05% 68%,
+        var(--color-primary) 68.05% 89%,
+        var(--color-primary-deep) 89.05%
+      );
+    }
+    .cta-planes .cta-button {
+      background: #fff;
+      color: var(--color-primary);
+    }
+    .cta-planes .cta-button:hover {
+      background: var(--color-primary-soft);
+    }
+    .cta-planes .cta-button:focus-visible {
+      outline-color: #fff;
     }
   }
-  @media (min-width: 1024px) and (max-width: 1279.98px) {
-    .team-cards > li:nth-child(3n + 2) {
-      transform: translateY(2.5rem);
-    }
-  }
-  @media (min-width: 1280px) {
-    .team-cards {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .team-cards > li:nth-child(even) {
-      transform: translateY(2.5rem);
-    }
-  }
-  .team-card {
+  .framed {
     position: relative;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--color-surface-alt);
+    isolation: isolate;
   }
-  .team-card > img {
+  .framed::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 34% -16px -16px 22%;
+    border-radius: 12px;
+    background: linear-gradient(113deg, var(--color-primary) 66%, var(--color-primary-deep) 66.2%);
+  }
+  .framed > .photo {
+    box-shadow: 0 30px 50px -34px rgb(35 31 32 / 0.6);
+  }
+  @media (min-width: 1024px) {
+    .framed::before {
+      inset: 34% -22px -22px 22%;
+    }
+  }
+  /* A slanted red tab where a dark section begins */
+  .notch::before {
+    --h: clamp(18px, 2.6vw, 38px);
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 1px);
+    width: min(44vw, 620px);
+    height: var(--h);
+    background: linear-gradient(113deg, var(--color-primary) 66%, var(--color-primary-deep) 66.1%);
+    clip-path: polygon(calc(var(--h) * 0.424) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .section-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .section-photo > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 20%;
-    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms;
+    opacity: 0.8;
   }
-  .team-panel {
+  /* Keeps text on the left at full contrast while the photo shows on the right. */
+  .section-photo::after {
+    content: '';
     position: absolute;
-    inset: auto 0.75rem 0.75rem;
-    border-radius: 6px;
-    padding: 1rem 1.15rem;
-    background: #fff;
-    color: var(--color-ink);
-    transition: background-color 250ms, color 250ms;
+    inset: 0;
+    background: linear-gradient(100deg, rgb(35 32 33 / 0.93) 20%, rgb(35 32 33 / 0.7) 58%, rgb(35 32 33 / 0.5));
   }
-  .team-more {
+
+  /* 3D objects */
+  .object-3d {
+    height: auto;
+    filter: drop-shadow(0 14px 12px rgb(35 31 32 / 0.22));
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .zoom-parent:hover .object-3d {
+    transform: translateY(-6px) scale(1.03);
+  }
+  /* Opening photo of a service page, with the slanted planes behind it */
+  .hero-framed {
+    position: relative;
+    isolation: isolate;
+    padding: 0 44px 22px 0;
+  }
+  .hero-framed::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 26% 22px 0 24%;
+    border-radius: 12px;
+    background: linear-gradient(113deg, var(--color-primary) 70%, var(--color-primary-deep) 70.2%);
+  }
+  .hero-framed > .photo {
+    box-shadow: 0 34px 60px -38px rgb(35 31 32 / 0.7);
+  }
+  @media (min-width: 1024px) {
+    .hero-framed {
+      padding: 0 22px 22px;
+    }
+    .hero-framed::before {
+      right: 0;
+    }
+  }
+
+  /* Opening of an industry page: a second photo and a sample status list in front of the main photo */
+  .industry-inset {
+    display: none;
+  }
+  .industry-sample {
+    position: relative;
+    z-index: 1;
+    width: min(17rem, 88%);
+    margin: -3.25rem 0 0 auto;
+    border-radius: 10px;
+    background: #fff;
+    padding: 1.1rem 1.25rem 1.2rem;
+    font-size: 15px;
+    box-shadow: 0 28px 46px -26px rgb(35 31 32 / 0.65);
+  }
+  .industry-sample-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+  @media (min-width: 640px) {
+    .industry-stage {
+      padding-bottom: 5.5rem;
+    }
+    .industry-stage::before {
+      bottom: 3.5rem;
+    }
+    .industry-inset {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      border: 6px solid var(--color-surface);
+      border-radius: 14px;
+    }
+    .industry-inset > .photo {
+      border-radius: 8px;
+    }
+    .industry-sample {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+    }
+  }
+
+  /* One case from start to finish: a line joins the steps, downwards on phones and across on wide screens */
+  .journey > li {
+    position: relative;
     display: grid;
-    grid-template-rows: 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-bottom: 2.25rem;
+  }
+  .journey > li:last-child {
+    padding-bottom: 0;
+  }
+  .journey > li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 58px;
+    bottom: 8px;
+    left: 24px;
+    width: 2px;
+    background: var(--color-line);
+  }
+  @media (min-width: 1024px) {
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .journey > li {
+      display: block;
+      padding-bottom: 0;
+    }
+    .journey > li > div {
+      margin-top: 1.4rem;
+    }
+    .journey > li:not(:last-child)::before {
+      top: 24px;
+      bottom: auto;
+      left: 62px;
+      width: calc(100% - 46px);
+      height: 2px;
+    }
+  }
+
+  /* A service reached from the menu is marked, so visitors see where they landed */
+  .capability:target h3 {
+    color: var(--color-primary);
+  }
+
+  /* Cards and icons */
+  .card-lift {
+    position: relative;
+    overflow: hidden;
+    transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms;
+    box-shadow: 0 1px 2px rgb(35 31 32 / 0.05), 0 18px 34px -30px rgb(35 31 32 / 0.5);
+  }
+  .card-lift::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 92px;
+    height: 5px;
+    background: linear-gradient(113deg, transparent 6px, var(--color-primary) 6.5px 70%, var(--color-primary-deep) 70.5%);
+    transform: scaleX(0.42);
+    transform-origin: right;
+    transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-lift:hover,
+  .card-lift:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 2px rgb(35 31 32 / 0.05), 0 30px 44px -30px rgb(35 31 32 / 0.6);
+  }
+  .card-lift:hover::after,
+  .card-lift:focus-within::after {
+    transform: none;
+  }
+  .icon-chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(113deg, var(--color-primary-soft) 60%, #f3dde1 60.4%);
+    color: var(--color-primary);
+  }
+  .icon-chip-solid {
+    background: linear-gradient(113deg, var(--color-primary) 60%, var(--color-primary-deep) 60.4%);
+    color: #fff;
+  }
+
+  /* Hero artwork: planes behind the photo and a streak of light across it */
+  .hero-planes {
+    border-radius: 2.6em;
+    background: linear-gradient(113deg, transparent 52%, rgb(224 12 54 / 0.85) 52.1% 72%, rgb(255 179 190 / 0.22) 72.1% 80%, transparent 80.1%);
+  }
+  .hero-light {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: screen;
+    opacity: 0.65;
+    mask-image: linear-gradient(113deg, transparent 58%, #000 88%);
+  }
+
+  /* Project cards: genuine website screenshots in layers on the same slanted planes */
+  .project-card {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 40px 60px -50px rgb(35 31 32 / 0.55);
+  }
+  .project-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem) clamp(2.5rem, 6vw, 4rem);
+    background: linear-gradient(
+      113deg,
+      var(--color-surface-alt) 47%,
+      var(--color-primary) 47.1% 79%,
+      var(--color-primary-deep) 79.1%
+    );
+  }
+  .project-window {
+    width: 94%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 30px 50px -28px rgb(35 31 32 / 0.7);
+  }
+  .project-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding-inline: 12px;
+  }
+  .project-bar > i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c9c4c4;
+  }
+  .project-bar > i:first-child {
+    background: var(--color-primary);
+  }
+  .project-bar > b {
+    margin-left: 10px;
+    border-radius: 5px;
+    background: var(--color-surface);
+    padding: 1px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+  }
+  .project-desktop {
+    width: 100%;
+    height: auto;
+  }
+  .project-detail {
+    position: relative;
+    width: 74%;
+    height: auto;
+    margin-top: -2.25rem;
+    border-radius: 10px;
+    box-shadow: 0 0 0 4px #fff, 0 30px 50px -24px rgb(35 31 32 / 0.75);
+  }
+  .project-phone {
+    position: absolute;
+    right: clamp(1rem, 2.2vw, 1.9rem);
+    bottom: clamp(1rem, 2.6vw, 2.25rem);
+    width: 24%;
+    height: auto;
+    border: 5px solid var(--color-coal);
+    border-radius: 20px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35), 0 24px 40px -18px rgb(35 31 32 / 0.8);
+  }
+  .project-window,
+  .project-detail,
+  .project-phone {
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .project-card:hover .project-window {
+    transform: translateY(-4px);
+  }
+  .project-card:hover .project-detail {
+    transform: translate(6px, -2px);
+  }
+  .project-card:hover .project-phone {
+    transform: translateY(-10px);
+  }
+  .project-thumb {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    box-shadow: 0 26px 40px -30px rgb(35 31 32 / 0.6);
+  }
+  @media (min-width: 1024px) {
+    .project-card {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Team wall: cut-out portraits on one shared full-size backdrop */
+  .team-wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* The gap also sets the photo size: a wider gap makes smaller photos. */
+    --team-gap: 1.5rem;
+    gap: 1.75rem var(--team-gap);
+  }
+  .team-intro {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 1024px) {
+    .team-wall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      --team-gap: clamp(2.25rem, 3.9vw, 3.5rem);
+      row-gap: var(--team-gap);
+    }
+    .team-intro {
+      grid-column: span 2;
+      align-self: center;
+      padding-right: 3rem;
+    }
+  }
+  /* An odd number of people: the intro shares a row, or on phones the last person is centred. */
+  @media (max-width: 559.98px) {
+    .team-wall-odd .team-person:last-child {
+      grid-column: 1 / -1;
+      width: calc(50% - var(--team-gap) / 2);
+      margin-inline: auto;
+    }
+  }
+  @media (min-width: 560px) and (max-width: 1023.98px) {
+    .team-wall {
+      --team-gap: 3.5rem;
+      row-gap: 2.5rem;
+    }
+    .team-wall-odd .team-intro {
+      grid-column: span 1;
+      align-self: center;
+      padding-right: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .team-wall-narrow-intro .team-intro {
+      grid-column: span 1;
+      padding-right: 0;
+    }
+    .team-wall-narrow-intro .team-intro h1 {
+      font-size: clamp(1.9rem, 2.9vw, 2.65rem);
+    }
+  }
+  .team-photo {
+    position: relative;
+    border-radius: 10px;
+  }
+  /* Slightly shorter than the 4:5 photo: trims the empty space above the hair. */
+  .team-figure {
+    position: relative;
+    aspect-ratio: 48 / 49;
+    overflow: hidden;
+    border-radius: 10px;
+    /* One backdrop for everyone: a light panel cut by two red planes, at the slant of the logo's A. */
+    background: linear-gradient(
+      113deg,
+      var(--color-surface-alt) 47%,
+      var(--color-primary) 47.2% 79%,
+      var(--color-primary-deep) 79.2%
+    );
+  }
+  .team-figure > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+  /* The role sits under the photo on touch screens; with a pointer it rises over the photo. */
+  .team-role {
+    padding: 0.7rem 0.5rem 0 0;
+    font-weight: 600;
+    font-size: clamp(0.9375rem, 1.35vw, 1.1875rem);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
   }
   @media (hover: hover) {
-    .team-card > img {
-      filter: grayscale(1);
+    .team-figure > img {
+      transform-origin: 50% 100%;
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .team-more {
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 350ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .team-card:hover > img,
-    .team-card:focus-within > img {
-      filter: none;
-      transform: scale(1.04);
-    }
-    .team-card:hover > .team-panel,
-    .team-card:focus-within > .team-panel {
-      background: var(--color-primary);
+    .team-role {
+      position: absolute;
+      inset: auto 0 0;
+      overflow: hidden;
+      border-radius: 0 0 10px 10px;
+      padding: 2.5rem 1.1rem 0.9rem;
+      background: linear-gradient(to top, rgb(35 32 33 / 0.92) 45%, transparent);
       color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms;
     }
-    .team-card:hover .team-more,
-    .team-card:focus-within .team-more {
-      grid-template-rows: 1fr;
+    .team-role > span {
+      display: block;
+      transform: translateY(1.1rem);
+      transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .team-photo:hover > .team-figure > img,
+    .team-photo:focus-visible > .team-figure > img {
+      transform: scale(1.025);
+    }
+    .team-photo:hover > .team-role,
+    .team-photo:focus-visible > .team-role {
+      opacity: 1;
+    }
+    .team-photo:hover > .team-role > span,
+    .team-photo:focus-visible > .team-role > span {
+      transform: none;
     }
   }
 

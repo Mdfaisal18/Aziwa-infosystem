@@ -1,36 +1,22 @@
-interface BrandMarkProps {
-  inverted?: boolean;
-  showTagline?: boolean;
-}
-
-const LOGO_SRC = '/assets/aistudio/Aziwa_logo_cbd565af.png';
-
 /**
- * Official AZIWA INFOSYSTEMS logo lockup.
- * Crops excessive top/bottom whitespace from the 500x250 source PNG without altering the original file.
+ * Official AZIWA INFOSYSTEMS logo on a transparent background.
+ * Its dark lettering needs a light ground, so `inverted` adds a white plate for dark sections.
  */
-export function BrandMark({ inverted = false }: BrandMarkProps) {
-  const logoGraphic = (
-    <span className="relative block h-[52px] w-[168px] shrink-0 overflow-hidden bg-white">
-      <img
-        src={LOGO_SRC}
-        alt="AZIWA INFOSYSTEMS — delivering actionable information"
-        width={500}
-        height={250}
-        loading="eager"
-        decoding="async"
-        className="absolute -left-[4px] -top-[22px] h-[89px] w-[178px] max-w-none select-none"
-      />
-    </span>
+export function BrandMark({ inverted = false }: { inverted?: boolean }) {
+  const logo = (
+    <img
+      src="/images/aziwa-logo.webp"
+      alt="AZIWA INFOSYSTEMS, delivering actionable information"
+      width={800}
+      height={189}
+      decoding="async"
+      className="block h-[42px] w-auto max-w-none shrink-0 select-none sm:h-[46px]"
+    />
   );
 
   if (inverted) {
-    return (
-      <span className="inline-flex items-center rounded-[4px] bg-white px-3.5 py-2 shrink-0">
-        {logoGraphic}
-      </span>
-    );
+    return <span className="inline-flex shrink-0 items-center rounded-[6px] bg-white px-4 py-3">{logo}</span>;
   }
 
-  return logoGraphic;
+  return logo;
 }

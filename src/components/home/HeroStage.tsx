@@ -1,5 +1,5 @@
 import { CSSProperties, PointerEvent, useRef } from 'react';
-import { Check, Cloud, FileText, ShieldCheck } from 'lucide-react';
+import { Cloud, FileText } from 'lucide-react';
 import { PHOTOS } from '../../data/photos';
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -15,7 +15,7 @@ const CHART = 'M132 640C176 640 186 612 222 616S282 640 318 604S378 586 412 592S
 
 /**
  * Hero artwork: an engineer in a data centre, toned to the hero's red, with an operations
- * dashboard and three system messages in front. Figures are sample data.
+ * dashboard and two system messages in front. Figures are sample data.
  */
 export function HeroStage() {
   const { file } = PHOTOS.datacenterEngineer;
@@ -44,13 +44,15 @@ export function HeroStage() {
     <div
       ref={ref}
       role="img"
-      aria-label="Engineer with a laptop beside server cabinets, with a sample operations dashboard and notices about document capture, sign-in protection and cloud backup."
+      aria-label="Engineer with a laptop beside server cabinets, with a sample operations dashboard and notices about document capture and cloud backup."
       className="stage select-none"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
     >
       <div aria-hidden="true" className="stage-inner text-white">
         <div className="drift absolute inset-0">
+          {/* Slanted planes behind the photograph, at the angle of the logo */}
+          <div className="hero-planes rise absolute" style={{ ...at(60, 0, 740, 500), ...vars({ '--delay': '100ms' }) }} />
           <div className="rise absolute" style={{ ...at(96, 24, 690, 520), ...vars({ '--delay': '200ms' }) }}>
             <div className="relative h-full overflow-hidden rounded-[2.4em] shadow-[0_0_0_1px_rgb(255_255_255/0.14),0_3em_6em_-1em_rgb(0_0_0/0.6)]">
               <img
@@ -65,6 +67,7 @@ export function HeroStage() {
                 className="h-full w-full object-cover grayscale"
               />
               <div className="absolute inset-0 bg-[#c4002a] mix-blend-multiply opacity-70" />
+              <img src="/images/hero-light-800.webp" width={800} height={600} alt="" decoding="async" className="hero-light" />
               <div className="absolute inset-0 bg-[linear-gradient(20deg,rgb(28_12_15/0.75),transparent_65%)]" />
             </div>
           </div>
@@ -114,30 +117,6 @@ export function HeroStage() {
         </div>
 
         {/* Loose panels at different depths */}
-        <div className="layer absolute hidden sm:block" style={{ ...at(548, 486, 236), ...vars({ '--depth': 12 }) }}>
-          <div className="rise" style={vars({ '--delay': '1500ms' })}>
-            <div className="float" style={vars({ '--delay': '-2s' })}>
-              <div className="panel glass p-[2em]">
-                <p className="text-[1.6em] font-semibold">Sign-in protection</p>
-                {[
-                  ['Identity confirmed', 'Finance user'],
-                  ['Unknown device blocked', 'Security notice'],
-                ].map(([title, team]) => (
-                  <div key={title} className="mt-[1.4em] flex items-center gap-[1.2em]">
-                    <span className="flex h-[2.8em] w-[2.8em] shrink-0 items-center justify-center rounded-full bg-white text-primary">
-                      {title.startsWith('Identity') ? <Check className="h-[1.6em] w-[1.6em]" strokeWidth={3} /> : <ShieldCheck className="h-[1.6em] w-[1.6em]" strokeWidth={2.4} />}
-                    </span>
-                    <span className="min-w-0 leading-tight">
-                      <span className="block text-[1.5em] font-medium">{title}</span>
-                      <span className="block text-[1.35em] text-white/80">{team}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div className="layer absolute" style={{ ...at(64, 74, 226), ...vars({ '--depth': -9 }) }}>
           <div className="rise" style={vars({ '--delay': '1250ms' })}>
             <div className="float">

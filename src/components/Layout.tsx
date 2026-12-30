@@ -8,13 +8,43 @@ interface LayoutProps {
 }
 
 export function Layout({ children }: LayoutProps) {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  // Choosing the same section again should scroll to it again.
+  const jump = hash ? key : '';
 
   useEffect(() => {
     const anchor = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname, hash]);
+    if (!anchor) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    const align = () => anchor.scrollIntoView({ behavior: 'instant' });
+    align();
+
+    // On a first visit the web font arrives after this and moves the page, so align once more,
+    // unless the visitor has started to scroll.
+    const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    let active = true;
+    const stop = () => {
+      active = false;
+      inputs.forEach((name) => window.removeEventListener(name, stop));
+    };
+    inputs.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    const loaded =
+      document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => window.addEventListener('load', () => resolve(), { once: true }));
+    Promise.all([loaded, document.fonts.ready]).then(() =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (active) align();
+          stop();
+        }),
+      ),
+    );
+    return stop;
+  }, [pathname, hash, jump]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">

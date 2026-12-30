@@ -1,10 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { REDIRECTS } from './data/services';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { OldSolutionsRedirect, ServicesPage } from './pages/ServicesPage';
+import { IndustriesPage } from './pages/IndustriesPage';
+import { IndustryDetailPage } from './pages/IndustryDetailPage';
+import { OldPageRedirect, ServicesPage } from './pages/ServicesPage';
+import { SolutionsPage } from './pages/SolutionsPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { TeamPage } from './pages/TeamPage';
 import { ContactPage } from './pages/ContactPage';
@@ -19,11 +21,17 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/products/:slug" element={<ProductDetailPage />} />
+        <Route path="/products/*" element={<OldPageRedirect />} />
         <Route path="/services" element={<ServicesPage />} />
+        {Object.keys(REDIRECTS)
+          .filter((path) => path.startsWith('/services/'))
+          .map((path) => (
+            <Route key={path} path={path} element={<OldPageRedirect />} />
+          ))}
         <Route path="/services/:slug" element={<ServiceDetailPage />} />
-        <Route path="/solutions" element={<OldSolutionsRedirect />} />
+        <Route path="/solutions" element={<SolutionsPage />} />
+        <Route path="/industries" element={<IndustriesPage />} />
+        <Route path="/industries/:slug" element={<IndustryDetailPage />} />
         <Route path="/team" element={<TeamPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
