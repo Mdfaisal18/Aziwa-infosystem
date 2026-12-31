@@ -19,6 +19,13 @@ export const COMPANY = {
   contact: { email: 'support@aziwainfosys.com', phone: '', hours: '' },
 } as const;
 
+/**
+ * Access key of the contact form (https://web3forms.com), created for support@aziwainfosys.com.
+ * The key is public by design: it can only send mail to that address. It is not a password.
+ * While it is '', the form reports an error and offers the visitor a prepared email instead.
+ */
+export const WEB3FORMS_ACCESS_KEY: string = 'f8374dd6-8725-463d-a293-d940d30b8505';
+
 /** Main menu, repeated in the footer. The header shows Contact as its button. */
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },

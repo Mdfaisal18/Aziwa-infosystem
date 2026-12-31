@@ -6,16 +6,19 @@ import { PageMeta } from '../components/PageMeta';
 import { Photo } from '../components/Photo';
 import { TopicSections } from '../components/TopicSections';
 import { OLD_SOLUTION_ANCHORS } from '../data/services';
-import { SOLUTIONS } from '../data/solutions';
+import { RENAMED_SOLUTIONS, SOLUTIONS, solutionPath } from '../data/solutions';
 
 export function SolutionsPage() {
   const { hash } = useLocation();
   const navigate = useNavigate();
 
-  // Links to sections of the former Solutions page go to the matching service.
+  // Older links to sections of this page go to the matching service or solution.
   useEffect(() => {
-    const slug = OLD_SOLUTION_ANCHORS[hash.slice(1)];
-    if (slug) navigate(`/services/${slug}`, { replace: true });
+    const id = hash.slice(1);
+    const service = OLD_SOLUTION_ANCHORS[id];
+    const solution = RENAMED_SOLUTIONS[id];
+    if (service) navigate(`/services/${service}`, { replace: true });
+    else if (solution) navigate(solutionPath(solution), { replace: true });
   }, [hash, navigate]);
 
   return (
@@ -44,12 +47,12 @@ export function SolutionsPage() {
             </p>
             <p>
               Most needs involve more than one discipline. Each section below explains the problem, our approach and a
-              practical example, and links to the services involved. The examples are illustrations, not client references.
+              practical example, and leads to a page with more detail. The examples are illustrations, not client references.
             </p>
           </div>
         </div>
       </section>
-      <TopicSections topics={SOLUTIONS} label="Solutions on this page" pointsTitle="What the solution can include" />
+      <TopicSections topics={SOLUTIONS} label="Solutions on this page" pointsTitle="What the solution can include" pageLink={(topic) => ({ label: `More about ${topic.title}`, to: solutionPath(topic.id) })} />
       <ContactCTA title="Does one of these sound familiar?" description="Describe your situation in a few sentences. We will suggest a sensible first step." primaryLabel="Get a consultation" />
     </>
   );

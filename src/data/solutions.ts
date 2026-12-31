@@ -1,9 +1,12 @@
+import {
+  BrainCircuit, ChartNoAxesCombined, CloudCog, Layers3, type LucideIcon, Puzzle, ServerCog, Smartphone, Workflow,
+} from 'lucide-react';
 import type { Topic } from './topics';
 
 /** Business needs and how our services are combined to meet them. */
 export const SOLUTIONS: Topic[] = [
   {
-    id: 'ai-powered-business',
+    id: 'ai-powered-business-solutions',
     title: 'AI-Powered Business Solutions',
     menuText: 'Find answers in documents and data that nobody has time to read.',
     photo: 'analyticsScreen',
@@ -71,7 +74,7 @@ export const SOLUTIONS: Topic[] = [
     ],
   },
   {
-    id: 'process-automation',
+    id: 'business-process-automation',
     title: 'Business Process Automation',
     menuText: 'Stop re-typing, waiting for approvals and sending reminders.',
     photo: 'automationRobots',
@@ -88,7 +91,7 @@ export const SOLUTIONS: Topic[] = [
     ],
   },
   {
-    id: 'custom-applications',
+    id: 'custom-application-solutions',
     title: 'Custom Application Solutions',
     menuText: 'Get software that fits when standard packages leave a gap.',
     photo: 'phoneInUse',
@@ -105,7 +108,7 @@ export const SOLUTIONS: Topic[] = [
     ],
   },
   {
-    id: 'secure-infrastructure',
+    id: 'secure-digital-infrastructure',
     title: 'Secure Digital Infrastructure',
     menuText: 'Know who can reach your data, and recover if something fails.',
     photo: 'datacenterEngineer',
@@ -139,3 +142,25 @@ export const SOLUTIONS: Topic[] = [
     ],
   },
 ];
+
+export const SOLUTION_ICONS: Record<string, LucideIcon> = {
+  'ai-powered-business-solutions': BrainCircuit,
+  'cloud-transformation': CloudCog,
+  'enterprise-technology': Layers3,
+  'digital-transformation': ChartNoAxesCombined,
+  'business-process-automation': Workflow,
+  'custom-application-solutions': Smartphone,
+  'secure-digital-infrastructure': ServerCog,
+  'system-integration': Puzzle,
+};
+
+/** Address of the solution's own page. Its long content is in solutionDetails/, under the same id. */
+export const solutionPath = (id: string) => `/solutions/${id}`;
+
+/** Sections of /solutions that had another name before each solution received its own page. */
+export const RENAMED_SOLUTIONS: Record<string, string> = {
+  'ai-powered-business': 'ai-powered-business-solutions',
+  'process-automation': 'business-process-automation',
+  'custom-applications': 'custom-application-solutions',
+  'secure-infrastructure': 'secure-digital-infrastructure',
+};

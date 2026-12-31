@@ -13,6 +13,7 @@ export type BandPhoto = Extract<
   PhotoKey,
   | 'aiLightFibres' | 'cloudCityGrid' | 'cyberTerminal' | 'codeScreen' | 'mobileRobot' | 'glassTower' | 'serverRack' | 'officeAtrium'
   | 'healthTheatre' | 'eduLibrary' | 'transportMotorway' | 'manuSparks' | 'financeTowers' | 'retailAisle' | 'charityHands' | 'firmLibrary'
+  | 'solAiMesh' | 'solCloudSky' | 'solEnterpriseFacade' | 'solDigitalRoad' | 'solProcessGears' | 'solCustomPhone' | 'solSecureRack' | 'solIntegrationRails'
 >;
 
 export interface ServiceVisuals {

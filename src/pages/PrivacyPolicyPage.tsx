@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LegalPage, LegalSection } from '../components/LegalPage';
-import { LEGAL, LEGAL_UPDATED } from '../data/legalData';
+import { LEGAL } from '../data/legalData';
 import { COMPANY } from '../data/siteData';
 
 const privacyAddress = LEGAL.privacyEmail || COMPANY.contact.email;
@@ -28,13 +28,13 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           <strong>Details you send us.</strong> When you use the contact form we receive your name, email
-          address, subject and message. Your phone number and company name are optional. We also record
-          the date and time, and give your enquiry a reference number.
+          address, phone number, subject and message. Your company name is optional. The date and time of
+          your enquiry are recorded as well.
         </p>
         <p>
-          <strong>Technical data.</strong> Your browser sends your IP address with every request. We hold
-          it briefly in memory to limit repeated form submissions and stop spam. We do not save it with
-          your enquiry.
+          <strong>Technical data.</strong> Your browser sends your IP address with every request. When you
+          submit the form, our form service may store your IP address, browser details and the page you came
+          from, to deliver the message and stop spam.
         </p>
         <p>
           Please do not send sensitive information, such as health, financial or identity document
@@ -80,8 +80,12 @@ const SECTIONS: LegalSection[] = [
       <>
         <ul>
           <li>
-            <strong>Hosting.</strong> The website and enquiry records are hosted by{' '}
-            {LEGAL.hostingProvider}.
+            <strong>Hosting.</strong> The website is hosted by {LEGAL.hostingProvider}.
+          </li>
+          <li>
+            <strong>Web3Forms.</strong> This service (Web3Creative, India, with infrastructure in the United
+            States) receives what you enter in the contact form, stores it and sends it to our mailbox. See
+            its <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
           </li>
           <li>
             <strong>Google Fonts.</strong> Your browser loads our typeface from Google’s servers, which
@@ -150,8 +154,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <p>
         Contact {LEGAL.privacyContact ? `${LEGAL.privacyContact} at ` : 'us at '}
-        {privacyEmail}, or write to our registered office. Please include the reference number of your
-        enquiry if you have one.
+        {privacyEmail}, or write to our registered office.
       </p>
     ),
   },
@@ -184,7 +187,7 @@ export function PrivacyPolicyPage() {
       lead="What personal data this website collects, why we need it and the choices you have."
       description="How AZIWA INFOSYSTEMS collects, uses, stores and protects personal data on this website, and how to exercise your privacy rights."
       path="/privacy-policy"
-      updated={LEGAL_UPDATED}
+      updated="2026-12-31"
       sections={SECTIONS}
     />
   );

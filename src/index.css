@@ -1002,6 +1002,106 @@
     }
   }
 
+  /* Opening of a solution page: the change it makes, on a card in front of the photo */
+  .solution-change {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: min(30rem, 94%);
+    margin: -2.75rem 0 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 28px 46px -26px rgb(35 31 32 / 0.65);
+  }
+  .solution-change > div {
+    padding: 1.1rem 1.3rem 1.2rem;
+  }
+  .solution-change dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-ink-muted);
+  }
+  .solution-change dd {
+    margin-top: 0.4rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .solution-change .solution-change-after {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .solution-change-after dt {
+    color: #fff;
+  }
+  @media (min-width: 480px) {
+    .solution-change {
+      grid-template-columns: 1fr 1fr;
+    }
+    /* The dividing edge follows the slanted planes. */
+    .solution-change .solution-change-after {
+      padding-left: 2.6rem;
+      clip-path: polygon(2rem 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  /* The parts of a solution: today, our addition, the result. Arrows point down on phones and across on wide screens. */
+  .solution-map {
+    display: grid;
+    gap: 2.75rem;
+  }
+  .solution-map > li {
+    position: relative;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 12px;
+    background: rgb(35 32 33 / 0.78);
+    padding: 1.75rem;
+  }
+  .solution-map > .solution-map-core {
+    border-color: transparent;
+    background: linear-gradient(113deg, var(--color-primary) 72%, var(--color-primary-deep) 72.2%);
+  }
+  .solution-map-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.13);
+  }
+  .solution-map-arrow {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 1.375rem);
+    left: 50%;
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-primary);
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  @media (min-width: 1024px) {
+    .solution-map {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+    .solution-map > li {
+      padding: 2rem;
+    }
+    .solution-map-arrow {
+      top: 50%;
+      left: calc(100% + 1.25rem);
+      transform: translate(-50%, -50%);
+    }
+  }
+
   /* A service reached from the menu is marked, so visitors see where they landed */
   .capability:target h3 {
     color: var(--color-primary);

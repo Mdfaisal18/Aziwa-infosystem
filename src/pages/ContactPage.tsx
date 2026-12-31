@@ -1,10 +1,11 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Photo } from '../components/Photo';
 import { PageMeta } from '../components/PageMeta';
 import { SERVICES } from '../data/services';
 import { COMPANY } from '../data/siteData';
+import { type Enquiry, EnquiryError, enquiryMailto, sendEnquiry } from '../utils/sendEnquiry';
 
 const NEXT_STEPS = [
   'We read your message and check which of our services it concerns.',
@@ -26,13 +27,6 @@ interface FormState {
 
 type FieldErrors = Partial<Record<keyof FormState, string>>;
 
-interface SubmissionReceipt {
-  referenceId: string;
-  submittedAt: string;
-  deliveryMode: 'smtp-pending' | 'delivered' | 'email-app';
-  note: string;
-}
-
 const INITIAL_FORM: FormState = {
   name: '',
   email: '',
@@ -44,7 +38,13 @@ const INITIAL_FORM: FormState = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^[+\d\s\-()]{7,20}$/;
+const PHONE_RE = /^\+?[\d\s\-()./]+$/;
+
+/** 7 to 15 digits, the longest international number, with the usual separators. */
+const isPhone = (value: string) => {
+  const digits = value.replace(/\D/g, '').length;
+  return PHONE_RE.test(value) && digits >= 7 && digits <= 15;
+};
 
 function validateForm(values: FormState): FieldErrors {
   const errors: FieldErrors = {};
@@ -53,10 +53,10 @@ function validateForm(values: FormState): FieldErrors {
     errors.name = 'Please enter your full name (at least 2 characters).';
   }
   if (!values.email.trim() || !EMAIL_RE.test(values.email.trim())) {
-    errors.email = 'Please enter a valid business email address.';
+    errors.email = 'Please enter a valid email address, for example name@company.com.';
   }
-  if (values.phone.trim() && !PHONE_RE.test(values.phone.trim())) {
-    errors.phone = 'Please enter a valid phone number or leave this field blank.';
+  if (!isPhone(values.phone.trim())) {
+    errors.phone = 'Please enter a valid phone number (7 to 15 digits).';
   }
   if (!values.subject.trim() || values.subject.trim().length < 3) {
     errors.subject = 'Please choose what your enquiry is about.';
@@ -77,7 +77,18 @@ export function ContactPage() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [serverError, setServerError] = useState<string>('');
-  const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
+  /** The enquiry that could not be sent, offered as a prepared email. */
+  const [unsent, setUnsent] = useState<Enquiry | null>(null);
+  /** Blocks a second submission before the button is disabled. */
+  const sending = useRef(false);
+  const notice = useRef<HTMLDivElement>(null);
+
+  // The result appears above the button that was pressed: bring it into view and announce it.
+  useEffect(() => {
+    if (status !== 'success' && !serverError) return;
+    notice.current?.focus({ preventScroll: true });
+    notice.current?.scrollIntoView({ block: 'center' });
+  }, [status, serverError]);
 
   useEffect(() => {
     const presetSubject = searchParams.get('subject');
@@ -113,69 +124,37 @@ export function ContactPage() {
       return;
     }
 
-    // GitHub Pages has no server: open the visitor's email app with the enquiry filled in.
-    if (email) {
-      const body = [
-        `Name: ${form.name.trim()}`,
-        `Email: ${form.email.trim()}`,
-        ...(form.phone.trim() ? [`Phone: ${form.phone.trim()}`] : []),
-        ...(form.company.trim() ? [`Company: ${form.company.trim()}`] : []),
-        '',
-        form.message.trim(),
-      ].join('\n');
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
-      setReceipt({
-        referenceId: '',
-        submittedAt: new Date().toISOString(),
-        deliveryMode: 'email-app',
-        note: `Your email app should now be open with your message filled in. Press send there to reach us. If nothing opened, write to ${email}.`,
-      });
-      setStatus('success');
+    if (sending.current) return;
+    const enquiry: Enquiry = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      company: form.company.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    };
+
+    // Only programs fill in the hidden field. Nothing is sent, and nothing is claimed to be sent.
+    if (form.website) {
+      setUnsent(enquiry);
+      setServerError('Your message was not sent, because it was recognised as automated.');
+      setStatus('error');
       return;
     }
 
+    sending.current = true;
     setStatus('submitting');
-
     try {
-      const response = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-
-      const contentType = response.headers.get('content-type') || '';
-      const payload = contentType.includes('application/json')
-        ? await response.json()
-        : null;
-
-      if (!response.ok) {
-        if (payload?.fieldErrors) {
-          setErrors(payload.fieldErrors);
-        }
-        setServerError(
-          payload?.error ||
-            'Your message was not sent. Please try again in a few minutes.'
-        );
-        setStatus('error');
-        return;
-      }
-
-      setReceipt({
-        referenceId: payload?.referenceId || `AZ-${Date.now().toString(36).toUpperCase()}`,
-        submittedAt: payload?.submittedAt || new Date().toISOString(),
-        deliveryMode: payload?.deliveryMode || 'smtp-pending',
-        note:
-          payload?.note ||
-          'We have recorded your enquiry. Keep the reference above for any follow-up.',
-      });
-      setStatus('success');
+      await sendEnquiry(enquiry);
       setForm(INITIAL_FORM);
       setErrors({});
-    } catch {
-      setServerError(
-        'Your message was not sent because the server could not be reached. Check your connection and try again.'
-      );
+      setStatus('success');
+    } catch (error) {
+      setUnsent(enquiry);
+      setServerError(error instanceof EnquiryError ? error.message : 'Your message was not sent. Please try again in a few minutes.');
       setStatus('error');
+    } finally {
+      sending.current = false;
     }
   };
 
@@ -230,30 +209,19 @@ export function ContactPage() {
 
           <div className="lg:col-span-7">
               <div className="rounded-xl bg-white p-6 sm:p-10">
-                {status === 'success' && receipt ? (
-                  <div role="status" className="space-y-5 py-6">
+                {status === 'success' ? (
+                  <div ref={notice} tabIndex={-1} role="status" className="space-y-5 py-6 !outline-none">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-                      <div className="space-y-1">
-                        <h2 className="type-heading">
-                          {receipt.referenceId ? 'Enquiry recorded' : 'Finish in your email app'}
-                        </h2>
-                        {receipt.referenceId && (
-                          <p className="tabular-nums text-ink-muted">
-                            Reference: {receipt.referenceId}
-                          </p>
-                        )}
-                      </div>
+                      <CheckCircle2 aria-hidden="true" className="h-6 w-6 text-primary shrink-0 mt-0.5" />
+                      <h2 className="type-heading">Enquiry submitted</h2>
                     </div>
                     <p className="text-[15px] leading-relaxed text-ink-muted">
-                      {receipt.note}
+                      Thank you for contacting Aziwa Infosystems. Your enquiry has been submitted successfully. Our team
+                      will get back to you soon.
                     </p>
                     <button
                       type="button"
-                      onClick={() => {
-                        setStatus('idle');
-                        setReceipt(null);
-                      }}
+                      onClick={() => setStatus('idle')}
                       className="btn btn-outline"
                     >
                       Send another message
@@ -267,11 +235,24 @@ export function ContactPage() {
 
                     {serverError && (
                       <div
+                        ref={notice}
+                        tabIndex={-1}
                         role="alert"
-                        className="flex items-start gap-2.5 rounded-[4px] border border-primary/40 bg-primary-soft p-3.5 text-primary-deep"
+                        className="!outline-none flex items-start gap-2.5 rounded-[4px] border border-primary/40 bg-primary-soft p-3.5 text-primary-deep"
                       >
-                        <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
-                        <span>{serverError}</span>
+                        <AlertCircle aria-hidden="true" className="h-4.5 w-4.5 shrink-0 mt-0.5" />
+                        <span>
+                          {serverError}
+                          {unsent && (
+                            <>
+                              {' '}You can also{' '}
+                              <a href={enquiryMailto(unsent)} className="font-semibold underline underline-offset-4">
+                                send it from your email app
+                              </a>
+                              .
+                            </>
+                          )}
+                        </span>
                       </div>
                     )}
 
@@ -348,12 +329,13 @@ export function ContactPage() {
                           htmlFor="contact-phone"
                           className="field-label"
                         >
-                          Phone number
+                          Phone number <span className="text-primary">*</span>
                         </label>
                         <input
                           id="contact-phone"
                           name="phone"
                           type="tel"
+                          required
                           autoComplete="tel"
                           value={form.phone}
                           onChange={(e) => handleChange('phone', e.target.value)}
@@ -372,7 +354,7 @@ export function ContactPage() {
                           htmlFor="contact-company"
                           className="field-label"
                         >
-                          Company name
+                          Company name (optional)
                         </label>
                         <input
                           id="contact-company"

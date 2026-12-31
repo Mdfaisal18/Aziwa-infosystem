@@ -1,10 +1,7 @@
-import {
-  BrainCircuit, ChartNoAxesCombined, CloudCog, Layers3, type LucideIcon, Puzzle, ServerCog, ShieldCheck, Smartphone,
-  Workflow, Code2, Cloud,
-} from 'lucide-react';
+import { BrainCircuit, Cloud, Code2, type LucideIcon, ShieldCheck, Workflow } from 'lucide-react';
 import { INDUSTRIES, INDUSTRY_ICONS, industryPath } from './industries';
 import type { BandPhoto } from './serviceVisuals';
-import { SOLUTIONS } from './solutions';
+import { SOLUTION_ICONS, SOLUTIONS, solutionPath } from './solutions';
 
 export interface MenuLink {
   label: string;
@@ -32,8 +29,6 @@ const SECURITY = `${S}/cybersecurity`;
 const SOFTWARE = `${S}/software-development`;
 const AUTOMATION = `${S}/business-process-automation`;
 const CONSULTING = `${S}/it-consulting-digital-transformation`;
-
-const SOLUTION_ICONS = [BrainCircuit, CloudCog, Layers3, ChartNoAxesCombined, Workflow, Smartphone, ServerCog, Puzzle];
 
 /**
  * The three large menus of the header. Service links with a # open the matching
@@ -112,7 +107,7 @@ export const MEGA_MENUS: MegaMenu[] = [
     photo: 'glassTower',
     groups: [
       {
-        links: SOLUTIONS.map((topic, i) => ({ label: topic.title, to: `/solutions#${topic.id}`, text: topic.menuText, icon: SOLUTION_ICONS[i] })),
+        links: SOLUTIONS.map(({ id, title, menuText }) => ({ label: title, to: solutionPath(id), text: menuText, icon: SOLUTION_ICONS[id] })),
       },
     ],
   },
