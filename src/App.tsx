@@ -8,7 +8,7 @@ import { IndustryDetailPage } from './pages/IndustryDetailPage';
 import { OldPageRedirect, ServicesPage } from './pages/ServicesPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { TeamPage } from './pages/TeamPage';
+// import { TeamPage } from './pages/TeamPage'; // hidden for now, see NAV_LINKS in siteData.ts
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -32,7 +32,7 @@ export function AppRoutes() {
         <Route path="/solutions" element={<SolutionsPage />} />
         <Route path="/industries" element={<IndustriesPage />} />
         <Route path="/industries/:slug" element={<IndustryDetailPage />} />
-        <Route path="/team" element={<TeamPage />} />
+        {/* Hidden for now: <Route path="/team" element={<TeamPage />} /> */}
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-and-conditions" element={<TermsPage />} />

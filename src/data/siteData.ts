@@ -26,7 +26,8 @@ export const NAV_LINKS = [
   { label: 'Services', to: '/services' },
   { label: 'Solutions', to: '/solutions' },
   { label: 'Industries', to: '/industries' },
-  { label: 'Team', to: '/team' },
+  // Team page is hidden. To show it again, restore this line, its route in App.tsx and the button in AboutPage.tsx.
+  // { label: 'Team', to: '/team' },
   { label: 'Contact', to: '/contact' },
 ] as const;
 

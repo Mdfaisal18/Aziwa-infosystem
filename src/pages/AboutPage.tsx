@@ -69,9 +69,7 @@ export function AboutPage() {
               <Link to="/#experience" className="btn btn-primary">
                 See our project experience
               </Link>
-              <Link to="/team" className="btn btn-outline">
-                Meet the team
-              </Link>
+              {/* Hidden with the Team page: <Link to="/team" className="btn btn-outline">Meet the team</Link> */}
             </div>
           </div>
           <div className="lg:col-span-5">
