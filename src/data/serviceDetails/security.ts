@@ -18,7 +18,7 @@ export const security: ServiceDetail = {
     { title: 'Updates that are always postponed', text: 'Systems stay unpatched because an update might interrupt work, and the backlog grows every month.' },
     { title: 'Phishing and false payment requests', text: 'Convincing emails ask staff to share a password or change a supplier’s bank details.' },
     { title: 'Questions from customers and partners', text: 'A new contract depends on a security questionnaire, and the answers and documents are missing.' },
-    { title: 'No plan for an incident', text: 'If systems were encrypted tonight, nobody has decided who calls whom or what to switch off first.' },
+    { title: 'No plan for an incident', text: 'If systems were encrypted tonight, nobody would know who should call whom or what to switch off first.' },
   ],
   capabilitiesTitle: 'Cybersecurity services in detail',
   capabilities: [
@@ -49,7 +49,7 @@ export const security: ServiceDetail = {
     },
     {
       title: 'Security monitoring and risk management',
-      text: 'Logs are only useful if someone looks at them. We define which events matter, set up alerts and keep a risk register, so that open points are tracked and not forgotten.',
+      text: 'Logs are only useful if someone looks at them. We define which events matter, set up alerts and keep a risk register, so that open issues are tracked and not forgotten.',
       points: ['Central logs and meaningful alerts', 'Risk register with owners and dates', 'Regular review meetings'],
     },
     {
@@ -89,7 +89,7 @@ export const security: ServiceDetail = {
     { title: 'Easier conversations with customers', text: 'Questions about data protection and security can be answered with documents instead of assumptions.' },
     { title: 'Safer growth', text: 'New staff, branches and applications follow a standard that already exists.' },
   ],
-  useCasesTitle: 'When companies ask us for help',
+  useCasesTitle: 'Situations where we can help',
   useCases: [
     { title: 'Before a launch', text: 'A new customer portal is reviewed for weak sign-in, exposed data and insecure settings before it goes live.' },
     { title: 'After fast growth', text: 'Accounts and permissions from several years are listed, checked with department heads and reduced to what is needed.' },
@@ -100,7 +100,7 @@ export const security: ServiceDetail = {
   why: [
     { title: 'Plain language', text: 'Every finding explains what could happen, how likely it is and what to do next.' },
     { title: 'From advice to repair', text: 'We also develop software and manage cloud environments, so we can help carry out the recommendations.' },
-    { title: 'Proportionate measures', text: 'We suggest controls that suit your size and risk, and do not sell tools for their own sake.' },
+    { title: 'Proportionate measures', text: 'We suggest controls that suit your size and risk, and do not recommend tools for their own sake.' },
     { title: 'Careful handling of findings', text: 'Weaknesses are confidential. Reports are shared only with the people you name.' },
   ],
   faqs: [

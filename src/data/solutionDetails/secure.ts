@@ -42,7 +42,7 @@ export const secure: SolutionDetail = {
     get: [
       { icon: ListChecks, label: 'An overview you can show others' },
       { icon: ScanEye, label: 'Early warning of unusual activity' },
-      { icon: LifeBuoy, label: 'A recovery that has been practised' },
+      { icon: LifeBuoy, label: 'A tested plan for getting back to work' },
     ],
   },
   capabilitiesTitle: 'What a secure infrastructure includes',
@@ -58,7 +58,7 @@ export const secure: SolutionDetail = {
   featuresTitle: 'Features, and what they change',
   features: [
     { title: 'Findings ranked by risk', text: 'Each point states the possible damage and the effort to fix it.', benefit: 'You can decide on a budget without a technical background.' },
-    { title: 'Quick measures first', text: 'Unused accounts and missing sign-in protection come before large projects.', benefit: 'Your risk falls within the first weeks.' },
+    { title: 'Quick measures first', text: 'Unused accounts and missing sign-in protection come before large projects.', benefit: 'The most obvious gaps are closed early.' },
     { title: 'Joiners and leavers', text: 'Accounts are created and removed through one process.', benefit: 'Nobody keeps access because it was forgotten.' },
     { title: 'Clear alert routes', text: 'Every warning has a recipient and a deadline.', benefit: 'Important messages do not disappear among hundreds of others.' },
     { title: 'Emergency handbook', text: 'Contacts, decisions and order of recovery, also on paper.', benefit: 'People can act even when no computer works.' },
@@ -67,7 +67,7 @@ export const secure: SolutionDetail = {
   useCasesTitle: 'Where it helps in practice',
   useCases: [
     { industry: 'professional-services', title: 'Confidential files on the move', text: 'Advisers work from trains, homes and client offices. Devices are encrypted, files open only after a second confirmation, and a lost laptop is blocked with one call.' },
-    { industry: 'manufacturing', title: 'Protecting the machine network', text: 'Machines and office computers used to share one network. After separation, suppliers receive maintenance access to a single machine for a limited time.' },
+    { industry: 'manufacturing', title: 'Protecting the machine network', text: 'Machines and office computers often share one network. Once they are separated, suppliers receive maintenance access to a single machine for a limited time.' },
     { industry: 'healthcare', title: 'Working through an outage', text: 'A clinic practises the loss of its main system. The exercise shows which lists are needed on paper, how long a restore takes and which system has to return first.' },
   ],
   approachTitle: 'The most serious gaps first',
@@ -89,7 +89,7 @@ export const secure: SolutionDetail = {
   ],
   faqs: [
     { q: 'We are a small company. Are we really a target?', a: 'Many attacks are automatic and look for open doors, not for well-known names. Smaller companies are affected because basic measures are often missing. Fortunately, those measures are affordable.' },
-    { q: 'Where should we start?', a: 'With multi-factor sign-in, a list of accounts and a tested backup that cannot be deleted from your network. These three steps prevent or limit a large share of common incidents.' },
+    { q: 'Where should we start?', a: 'With multi-factor sign-in, a list of accounts and a tested backup that cannot be deleted from your network. These three steps protect against many common incidents.' },
     { q: 'Will security make daily work harder?', a: 'It should not. A single secure sign-in often replaces many passwords. We test measures with a small group and look for solutions that people do not feel tempted to avoid.' },
     { q: 'Can you help us meet legal or customer requirements?', a: 'We implement technical and organisational measures and prepare the documentation for them. Legal assessment and formal certification are the responsibility of qualified lawyers and auditors, with whom we are happy to work.' },
     { q: 'What do we do if an incident is happening now?', a: 'Disconnect affected devices from the network, but do not delete anything or switch off servers without advice. Inform your management and data protection contact, and call in specialist support immediately.' },

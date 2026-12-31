@@ -6,7 +6,7 @@ export const consulting: ServiceDetail = {
     'IT strategy, digital transformation planning, legacy modernisation, infrastructure consulting and ongoing technical support for growing businesses.',
   introTitle: 'A second opinion, a clear plan and help to carry it out',
   intro: [
-    'Technology decisions often last longer than the people who made them. A new core system, a hosting contract or a decision to rebuild an application can shape a company for ten years. Our IT consulting services give you an independent view before you decide, with options, costs and risks set out side by side.',
+    'Technology decisions often stay in place long after the people who made them have moved on. A new core system, a hosting contract or a decision to rebuild an application can shape a company for ten years. Our IT consulting services give you an independent view before you decide, with options, costs and risks set out side by side.',
     'Digital transformation is the longer journey: replacing paper, disconnected tools and ageing applications with systems that work together. We break it into phases that each deliver something useful, so the business keeps running and you can adjust the plan as you learn.',
   ],
   challengesTitle: 'Decisions and changes we support',
@@ -39,7 +39,7 @@ export const consulting: ServiceDetail = {
     },
     {
       title: 'IT infrastructure consulting',
-      text: 'Servers, networks, workplaces and backup form the base for everything else. We review their age, capacity and security, and plan renewal before failure forces it.',
+      text: 'Servers, networks, workstations and backup form the base for everything else. We review their age, capacity and security, and plan renewal before failure forces it.',
       points: ['Inventory and lifecycle plan', 'Office, cloud and hybrid options', 'Backup and business continuity'],
     },
     {
@@ -55,7 +55,7 @@ export const consulting: ServiceDetail = {
     {
       title: 'Ongoing technical support and maintenance',
       text: 'After a project, or independently of one, we can look after applications and infrastructure. Tasks, contacts and response arrangements are agreed in writing.',
-      points: ['Application and system maintenance', 'Monitoring, updates and user support', 'Regular review of open topics'],
+      points: ['Application and system maintenance', 'Monitoring, updates and user support', 'Regular review of open issues'],
     },
   ],
   approachTitle: 'How we guide a transformation',
@@ -73,21 +73,21 @@ export const consulting: ServiceDetail = {
     'Our recommendations are not linked to a particular vendor. We look at what you already have, what your team can manage and what will still be supported in a few years. Topics we consider:',
   technologies: [
     { area: 'Business systems', items: ['ERP and CRM systems', 'Document management', 'Collaboration tools', 'Reporting and dashboards'] },
-    { area: 'Infrastructure', items: ['Cloud and hybrid hosting', 'Networks and workplaces', 'Backup and recovery', 'Identity management'] },
+    { area: 'Infrastructure', items: ['Cloud and hybrid hosting', 'Networks and workstations', 'Backup and recovery', 'Identity management'] },
     { area: 'Integration', items: ['APIs', 'Data migration', 'Single sign-on', 'Master data'] },
     { area: 'Methods', items: ['Process mapping', 'Architecture reviews', 'Supplier evaluation', 'Phased roadmaps'] },
   ],
   benefitsTitle: 'What clear IT planning brings',
   benefits: [
     { title: 'Better investment decisions', text: 'Money goes to the systems with the greatest effect, supported by a comparison you can show to others.' },
-    { title: 'Lower running effort', text: 'Fewer tools, contracts and special solutions need to be maintained.' },
+    { title: 'Less to maintain', text: 'There are fewer tools, contracts and one-off solutions to look after.' },
     { title: 'Less risk from old technology', text: 'Unsupported systems are known, planned for and replaced in good time.' },
     { title: 'Teams that support the change', text: 'People are involved early, trained properly and see results in each phase.' },
   ],
-  useCasesTitle: 'Typical consulting assignments',
+  useCasesTitle: 'Examples of consulting work',
   useCases: [
     { title: 'Choosing a new core system', text: 'We gather requirements, prepare a shortlist, attend the demonstrations and document the reasons for the final choice.' },
-    { title: 'Moving a paper process online', text: 'Applications that used to arrive by post are submitted through a web form, checked and stored with the right access rights.' },
+    { title: 'Moving a paper process online', text: 'Application forms that used to arrive by post are submitted online, checked and stored with the right access rights.' },
     { title: 'Joining several branches', text: 'Locations with their own systems move to shared applications, one at a time, using the same tested plan.' },
     { title: 'Reviewing a project in difficulty', text: 'We compare the contract, scope and current state, and suggest realistic ways to complete or stop the project.' },
   ],

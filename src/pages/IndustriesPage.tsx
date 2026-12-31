@@ -10,7 +10,7 @@ export function IndustriesPage() {
     <>
       <PageMeta
         title="Industries We Can Support"
-        description="How AI, cloud, security, software and automation can support healthcare, education, finance, retail, manufacturing, non-profits, logistics and professional firms."
+        description="How AI, cloud, security and software can support healthcare, education, finance, retail, manufacturing, non-profits, logistics and professional firms."
         path="/industries"
       />
       <PageHero

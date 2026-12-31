@@ -19,7 +19,7 @@ export const professional: IndustryDetail = {
   introTitle: 'Your expertise is the product. Administration is the cost.',
   intro: [
     'Professional firms sell what their people know and the hours they spend applying it. Both slip away easily: in inboxes that only one person can search, in deadlines kept in private calendars and in hours that are written down on Friday from memory.',
-    'Aziwa Infosystems develops the applications that keep a firm organised without imposing a rigid system on it. Client files, tasks, documents, time and invoices are connected, and confidential matters stay visible only to those who work on them. Alongside development, we advise on IT strategy, cloud and security.',
+    'Aziwa Infosystems develops the applications that keep a firm organised without imposing a rigid system on it. Client files, tasks, documents, time and invoices are connected, and access to each file is limited to the team working on it. Alongside development, we advise on IT strategy, cloud and security.',
   ],
   glance: ['Custom business applications', 'CRM and workflow automation', 'Client management systems', 'Enterprise software development', 'Data management and analytics', 'IT consulting and cybersecurity'],
   challengesTitle: 'Where billable time disappears',
@@ -60,12 +60,12 @@ export const professional: IndustryDetail = {
   ],
   outlookTitle: 'AI, cloud and automation for knowledge work',
   outlook: {
-    ai: { text: 'Language models are a natural fit for text-based work, but client confidentiality comes first. We design solutions in which your documents are not used to train public models.', points: ['Questions to your own archive', 'First drafts from approved templates', 'Summaries of long documents'] },
+    ai: { text: 'Language models are a natural fit for text-based work, but client confidentiality comes first. We design solutions in which your documents are not used to train public models.', points: ['Answers from your own archive', 'First drafts from approved templates', 'Summaries of long documents'] },
     cloud: { text: 'Teams work together on site, at clients and from home. A managed cloud workplace gives them the same files and the same protection in each place.', points: ['Secure remote work', 'New offices connected quickly', 'Recovery of deleted or damaged files'] },
     automation: { text: 'Automation takes care of the frame around the expert work: opening the file, requesting documents, reminding and invoicing.', points: ['New client onboarding', 'Deadline chains with substitutes', 'Invoice drafts from time entries'] },
   },
   securityTitle: 'Confidentiality is part of the profession',
-  securityLead: 'Clients share contracts, tax records and plans that nobody else should see. Your systems must keep that promise, also towards colleagues who are not involved.',
+  securityLead: 'Clients share contracts, tax records and plans that nobody else should see. Your systems must keep that information confidential, including from colleagues who are not involved.',
   security: [
     { title: 'Walls between matters', text: 'Access is granted per client file. Sensitive engagements can be hidden from the rest of the firm.' },
     { title: 'A portal in place of attachments', text: 'Documents are exchanged in a protected area with expiry dates and a download history.' },

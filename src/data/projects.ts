@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     name: 'DonorFit',
     field: 'Fundraising technology and web development',
     overview:
-      'DonorFit is a donation and fundraising platform for nonprofit organisations. Our work includes redesigning its website, moving it from WordPress to custom code and developing the steps that take a supporter from a campaign to a completed donation. Each of these steps has to be simple for the donor and dependable for the organisation behind it.',
+      'DonorFit is a donation and fundraising platform for non-profit organisations. Our work includes redesigning its website, moving it from WordPress to custom code and developing the steps that take a supporter from a campaign to a completed donation. Each of these steps has to be simple for the donor and dependable for the organisation behind it.',
     relevance:
       'Comparable to your situation if you want to replace a website that has reached its limits, or need a clear online process that ends with a payment.',
     delivered: [

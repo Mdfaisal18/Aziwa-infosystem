@@ -47,12 +47,12 @@ export const FOOTER_SERVICES = [
   { label: 'IT Consulting & Digital Transformation', to: '/services/it-consulting-digital-transformation' },
 ] as const;
 
-/** Official profiles only. While a value is '' the footer shows that icon without a link. */
-export const SOCIAL_LINKS: Record<'linkedin' | 'instagram' | 'facebook' | 'youtube', string> = {
+/** Official profiles only. While a value is '' the footer leaves that icon out. */
+export const SOCIAL_LINKS: Record<'linkedin' | 'facebook' | 'instagram' | 'x', string> = {
   linkedin: 'https://www.linkedin.com/company/aziwa-infosystems-pvt-ltd',
-  instagram: '',
-  facebook: '',
-  youtube: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61579415404118',
+  instagram: 'https://www.instagram.com/aziwa_infosystems/',
+  x: 'https://x.com/AziwaInfosystem',
 };
 
 export const LEGAL_LINKS = [

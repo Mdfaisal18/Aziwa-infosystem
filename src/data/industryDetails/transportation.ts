@@ -4,7 +4,7 @@ import type { IndustryDetail } from './types';
 export const transportation: IndustryDetail = {
   metaTitle: 'Transportation & Logistics Software Solutions',
   metaDescription:
-    'Transport management, fleet software, real-time tracking, route optimisation, logistics automation, cloud platforms and analytics for carriers and logistics firms.',
+    'Transport management, fleet software, real-time tracking, route optimisation, logistics automation, cloud and analytics for carriers and logistics firms.',
   headline: 'Know where every shipment is, without making a call',
   lead: 'We develop transport management, fleet and tracking systems that connect dispatchers, drivers, warehouses and customers through one current status.',
   photos: { hero: 'transportHero', inset: 'transportParcels', side: 'transportDriver', band: 'transportMotorway', work: 'transportRacks' },
@@ -23,7 +23,7 @@ export const transportation: IndustryDetail = {
   ],
   glance: ['Transport management systems', 'Fleet management', 'Real-time tracking', 'Route optimisation', 'Logistics automation', 'Data analytics and integration'],
   challengesTitle: 'Pressure points between depot and doorstep',
-  challengesLead: 'Margins in transport are narrow, so small losses of time repeat themselves on every tour.',
+  challengesLead: 'Margins in transport are narrow, and small losses of time are repeated on every tour.',
   challenges: [
     { icon: PhoneCall, title: 'Status by telephone', text: 'Customers call the office, the office calls the driver, and the driver has to stop to answer.' },
     { icon: Route, title: 'Plans that expire at breakfast', text: 'A tour is planned the evening before. After the first cancellation or closed road, the driver improvises alone.' },
@@ -46,7 +46,7 @@ export const transportation: IndustryDetail = {
     { object: 'ai', slug: 'artificial-intelligence', capability: 'Machine learning and predictive analytics', title: 'Better forecasts', text: 'Arrival times, volumes and maintenance needs estimated from your own tour history.' },
     { object: 'cloud', slug: 'cloud-computing', capability: 'Cloud migration and deployment', title: 'A platform for every depot', text: 'One environment for all locations that is available around the clock, as your vehicles are.' },
     { object: 'security', slug: 'cybersecurity', capability: 'Network security', title: 'Secure sites and devices', text: 'Protected depots, handheld devices and partner connections, so one lost phone does not open the system.' },
-    { object: 'consulting', slug: 'it-consulting-digital-transformation', capability: 'Technology integration', title: 'Order in the system landscape', text: 'A plan that decides which of your transport, telematics and warehouse tools stays, and how they connect.' },
+    { object: 'consulting', slug: 'it-consulting-digital-transformation', capability: 'Technology integration', title: 'Order in the system landscape', text: 'A plan that decides which of your transport, telematics and warehouse tools stay, and how they connect.' },
   ],
   solutionsTitle: 'Logistics solutions we can develop',
   solutionsLead: 'We can create a complete platform or add the piece your existing transport software is missing.',
@@ -62,7 +62,7 @@ export const transportation: IndustryDetail = {
   outlook: {
     ai: { text: 'Transport companies own a valuable data source: their completed tours. Models trained on it can improve estimates that used to rely on instinct.', points: ['Arrival times based on real traffic patterns', 'Volume forecasts for staffing', 'Recognition of freight documents'] },
     cloud: { text: 'Drivers, depots and customers all connect from outside the office. A cloud platform is made for that, and it copes with seasonal peaks.', points: ['Available day and night', 'New depots connected quickly', 'Capacity for peak season'] },
-    automation: { text: 'Every scan and every signature can start the next step. The office deals with exceptions and no longer confirms the ordinary.', points: ['Notices for delays', 'Invoice after proof of delivery', 'Workshop bookings by mileage'] },
+    automation: { text: 'Every scan and every signature can start the next step. The office deals with exceptions and no longer has to confirm routine steps.', points: ['Notices for delays', 'Invoice after proof of delivery', 'Workshop bookings by mileage'] },
   },
   securityTitle: 'Security for a business that never stands still',
   securityLead: 'Logistics systems are connected to many partners and run on devices that travel. We protect the connections, the devices and the information about valuable goods.',
@@ -89,7 +89,7 @@ export const transportation: IndustryDetail = {
     { title: 'Roll out by depot', text: 'Locations join one after another, followed by optimisation and analytics.' },
   ],
   faqs: [
-    { q: 'Can you connect the telematics units already installed in our vehicles?', a: 'In most cases this depends on whether the supplier offers an interface. We check the documentation and your contract, then import positions and vehicle data into the new system.' },
+    { q: 'Can you connect the telematics units already installed in our vehicles?', a: 'Usually, provided the supplier offers an interface. We check the documentation and your contract, then import positions and vehicle data into the new system.' },
     { q: 'Does the driver app work without mobile reception?', a: 'Yes, we design it that way. Tours, signatures and photos are stored on the device and transferred when the connection returns.' },
     { q: 'How much can route optimisation save?', a: 'That depends on your stops, time windows and how well tours are planned today, so we do not promise a figure. We can compare calculated tours with a sample of your completed ones before you decide.' },
     { q: 'Do we have to replace our warehouse or accounting software?', a: 'Usually not. Transport software can exchange orders, stock movements and invoices with the systems you already use.' },

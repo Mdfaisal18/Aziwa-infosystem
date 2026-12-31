@@ -3,7 +3,7 @@ import type { ServiceDetail } from './types';
 export const automation: ServiceDetail = {
   metaTitle: 'Business Process Automation & RPA Services',
   metaDescription:
-    'Business process automation, workflow automation, RPA and system integration that cut re-typing, waiting and follow-up work across departments.',
+    'Business process automation, workflow automation, RPA and system integration that cut retyping, waiting and follow-up work across departments.',
   introTitle: 'Automation that follows the work, not the org chart',
   intro: [
     'Many delays in a company are not caused by the work itself but by the time between the steps. A form waits in an inbox, a figure is copied into a second system, a colleague is reminded for the third time. Business process automation removes these gaps, so that a request moves forward on its own until a person really needs to decide.',
@@ -15,7 +15,7 @@ export const automation: ServiceDetail = {
   challenges: [
     { title: 'Approvals by email', text: 'Requests get lost in inboxes, and nobody can say who has to act next.' },
     { title: 'Copying between systems', text: 'Staff spend hours each week moving the same data from one screen to another, with occasional errors.' },
-    { title: 'Reminders as a full-time job', text: 'Someone keeps a list of open points and spends the morning chasing answers.' },
+    { title: 'Reminders as a full-time job', text: 'Someone keeps a list of open items and spends the morning chasing answers.' },
     { title: 'Work that depends on one person', text: 'The steps exist only in one colleague’s head, and holidays become a risk.' },
     { title: 'No visibility', text: 'Customers ask about the status of a request, and the answer requires three phone calls.' },
     { title: 'Growth that means more paperwork', text: 'Every additional order adds the same amount of administration, so volume cannot grow without new staff.' },
@@ -44,7 +44,7 @@ export const automation: ServiceDetail = {
     },
     {
       title: 'System and application integration',
-      text: 'When two systems exchange data directly, there is nothing left to copy. We connect accounting, CRM, shop, payment and industry software through APIs or scheduled transfers.',
+      text: 'When two systems exchange data directly, there is nothing left to copy. We connect accounting, CRM, online shop, payment and industry-specific software through APIs or scheduled transfers.',
       points: ['API and webhook connections', 'One agreed source for each type of data', 'Error queues that can be corrected and repeated'],
     },
     {

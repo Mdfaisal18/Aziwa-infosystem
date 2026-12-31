@@ -5,6 +5,8 @@ interface PageMetaProps {
   title: string;
   description: string;
   path: string;
+  /** For pages that must stay out of search results, such as an unknown address. */
+  noindex?: boolean;
 }
 
 let renderedMeta: { title: string; description: string; url: string } | null = null;
@@ -19,7 +21,7 @@ export function takeRenderedMeta() {
 /**
  * Updates document title, meta description, canonical URL, OpenGraph, and Twitter tags per route.
  */
-export function PageMeta({ title, description, path }: PageMetaProps) {
+export function PageMeta({ title, description, path, noindex = false }: PageMetaProps) {
   const fullTitle = `${title} | ${COMPANY.brandName}`;
   const canonicalUrl = `${COMPANY.domain}${path === '/' ? '/' : path}`;
 
@@ -46,6 +48,7 @@ export function PageMeta({ title, description, path }: PageMetaProps) {
     };
 
     setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[name="robots"]', 'content', noindex ? 'noindex' : 'index, follow, max-image-preview:large');
     setMeta('meta[property="og:title"]', 'content', fullTitle);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[property="og:url"]', 'content', canonicalUrl);
@@ -59,7 +62,7 @@ export function PageMeta({ title, description, path }: PageMetaProps) {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
-  }, [fullTitle, description, canonicalUrl]);
+  }, [fullTitle, description, canonicalUrl, noindex]);
 
   return null;
 }

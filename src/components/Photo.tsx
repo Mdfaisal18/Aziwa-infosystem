@@ -2,6 +2,8 @@ import { CSSProperties } from 'react';
 import { PHOTOS, PhotoKey } from '../data/photos';
 import { useInView } from '../hooks/useInView';
 
+const PHOTO_WIDTHS = [480, 800, 1200, 1600];
+
 interface PhotoProps {
   name: PhotoKey;
   /** Rendered width hint so browsers pick the right file. */
@@ -26,7 +28,7 @@ export function Photo({ name, sizes = '(min-width: 1024px) 45vw, 92vw', delay = 
       <div className="photo-mask">
         <img
           src={`/images/${file}-800.webp`}
-          srcSet={`/images/${file}-800.webp 800w, /images/${file}-1600.webp 1600w`}
+          srcSet={PHOTO_WIDTHS.map((width) => `/images/${file}-${width}.webp ${width}w`).join(', ')}
           sizes={sizes}
           width={1600}
           height={Math.round((1600 * ratio[1]) / ratio[0])}

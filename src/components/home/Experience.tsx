@@ -12,7 +12,7 @@ export function Experience() {
         <Reveal className="grid gap-5 lg:grid-cols-12 lg:items-end">
           <h2 className="type-title lg:col-span-6">Our experience in live projects</h2>
           <p className="type-lead text-ink-muted lg:col-span-5 lg:col-start-8">
-            Two live platforms our team has worked on. They show how web development, design, integration and
+            Two live platforms whose websites our team has worked on. They show how web development, design, integration and
             search visibility come together in practice.
           </p>
         </Reveal>

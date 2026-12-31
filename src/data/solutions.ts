@@ -76,13 +76,13 @@ export const SOLUTIONS: Topic[] = [
   {
     id: 'business-process-automation',
     title: 'Business Process Automation',
-    menuText: 'Stop re-typing, waiting for approvals and sending reminders.',
+    menuText: 'Stop retyping, waiting for approvals and sending reminders.',
     photo: 'automationRobots',
     problem:
       'Requests wait in inboxes, data is typed from one system into another and someone spends the morning chasing answers. More orders simply mean more administration.',
     approach:
       'We map one process from start to finish, remove unnecessary steps and automate the rest. Unusual cases go to a named person with all the details attached.',
-    points: ['Digital forms and approval paths', 'Automatic reminders and substitutes', 'Software robots for systems without an interface', 'History of every step and decision'],
+    points: ['Digital forms and approval paths', 'Automatic reminders and substitutes', 'Software robots for systems without an API', 'History of every step and decision'],
     example:
       'A purchase request is checked against a spending limit. Small amounts are approved automatically, larger ones go to the manager, and the order is created as soon as the answer is given.',
     services: [

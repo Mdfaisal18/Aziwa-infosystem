@@ -70,7 +70,7 @@ export function IndustryDetailPage() {
   if (!industry || !detail) {
     return (
       <>
-        <PageMeta title="Industry not found" description="This industry page does not exist." path={industryPath(slug)} />
+        <PageMeta title="Industry not found" description="This industry page does not exist." path={industryPath(slug)} noindex />
         <section className="wrap py-28">
           <h1 className="type-title">We could not find that industry</h1>
           <p className="type-lead mt-4 text-ink-muted">The link may be out of date.</p>

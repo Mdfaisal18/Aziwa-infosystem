@@ -88,10 +88,6 @@ const SECTIONS: LegalSection[] = [
             its <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
           </li>
           <li>
-            <strong>Google Fonts.</strong> Your browser loads our typeface from Google’s servers, which
-            receive your IP address and browser details to deliver it.
-          </li>
-          <li>
             <strong>Google Maps.</strong> We link to Google Maps but do not embed it. Google receives data
             only if you follow the link.
           </li>

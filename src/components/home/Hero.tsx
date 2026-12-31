@@ -45,7 +45,8 @@ export function Hero() {
   const start = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const email = String(new FormData(e.currentTarget).get('email') ?? '').trim();
-    navigate(`/contact?email=${encodeURIComponent(email)}`);
+    // Passed in memory, not in the address, so it does not end up in histories and logs.
+    navigate('/contact', { state: { email } });
   };
 
   return (
@@ -142,9 +143,9 @@ export function Hero() {
                 </Link>
               </div>
             </div>
-            <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2">
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-3 px-1 py-2 md:grid-cols-4 lg:grid-cols-2">
               {STRENGTHS.map(({ label, icon: Icon }) => (
-                <li key={label} className="flex min-h-11 items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-[15px] leading-tight">
+                <li key={label} className="flex items-center gap-2.5 text-[15px] leading-tight text-white/90">
                   <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#ffb3be]" strokeWidth={1.8} />
                   {label}
                 </li>

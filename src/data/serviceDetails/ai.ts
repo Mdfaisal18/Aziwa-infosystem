@@ -93,7 +93,7 @@ export const ai: ServiceDetail = {
   ],
   whyTitle: 'Why work with Aziwa Infosystems on AI?',
   why: [
-    { title: 'We start with the process', text: 'You will hear from us about your workflow and your data before you hear about models.' },
+    { title: 'We start with the process', text: 'We discuss your workflow and your data with you before we talk about models.' },
     { title: 'A person stays in charge', text: 'Where a decision affects a customer, a payment or an employee, we design a review step into the solution.' },
     { title: 'AI, software and cloud together', text: 'The same company can build the application, prepare the data and run the environment around the model.' },
     { title: 'Honest about limits', text: 'We show you the cases a model gets wrong, so you can decide where it should and should not be used.' },
@@ -103,6 +103,6 @@ export const ai: ServiceDetail = {
     { q: 'Will our data be used to train public AI models?', a: 'That depends on the service and contract chosen, so we settle it before any data is shared. Many business services exclude customer data from training, and some models can run in an environment you control.' },
     { q: 'How accurate will the results be?', a: 'Accuracy depends on the task and on your data, so we do not promise a figure in advance. We measure it during the trial with your own examples and agree what level is acceptable for daily use.' },
     { q: 'Can AI work with our existing CRM or ERP system?', a: 'In most cases, yes, if the system offers an API, a database connection or a regular export. Where none of these exist, robotic process automation can sometimes bridge the gap.' },
-    { q: 'What does it cost to run an AI solution?', a: 'There is usually a one-time cost for setup and integration, then running costs that depend on usage. We estimate both during the trial, when real volumes are known.' },
+    { q: 'What does it cost to run an AI solution?', a: 'There is usually a one-off cost for setup and integration, then running costs that depend on usage. We estimate both during the trial, when real volumes are known.' },
   ],
 };

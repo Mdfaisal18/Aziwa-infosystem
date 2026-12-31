@@ -50,7 +50,7 @@ export const automation: SolutionDetail = {
   capabilities: [
     { icon: FileInput, title: 'Digital forms', text: 'Fields adapt to earlier answers, check entries at once and accept attachments from a phone.' },
     { icon: Waypoints, title: 'Workflow engine', text: 'Paths, limits, parallel approvals and substitutes are configured and can be changed without new development.' },
-    { icon: Bot, title: 'Robotic process automation', text: 'A software robot operates older programs through their screens when no interface is available.' },
+    { icon: Bot, title: 'Robotic process automation', text: 'A software robot operates older programs through their screens when no API is available.' },
     { icon: ScanLine, title: 'Document capture', text: 'Incoming invoices and forms are read, compared with the order and filed with the case.' },
     { icon: Forward, title: 'Notifications', text: 'People are informed by email or chat, and approve from the message without searching for the case.' },
     { icon: ChartNoAxesGantt, title: 'Process analysis', text: 'Waiting times and loops become visible, which shows the next useful improvement.' },
@@ -66,16 +66,16 @@ export const automation: SolutionDetail = {
   ],
   useCasesTitle: 'Where it helps in practice',
   useCases: [
-    { industry: 'financial-services', title: 'Checking new customers', text: 'Documents are requested automatically, checked for completeness and placed before a case handler. The four-eyes rule is part of the workflow, and the reasons for a decision are stored.' },
+    { industry: 'financial-services', title: 'Checking new customers', text: 'Documents are requested automatically, checked for completeness and placed before a case handler. The four-eyes principle is part of the workflow, and the reasons for a decision are stored.' },
     { industry: 'healthcare', title: 'Purchase requests in a clinic', text: 'A ward orders supplies through a form that knows its budget. Standard items are ordered directly, special equipment goes to the department head and then to purchasing.' },
     { industry: 'transportation-logistics', title: 'Delivery notes to invoices', text: 'A photo of the signed note arrives from the driver. The data is read, matched with the freight order and passed to invoicing. Only differences reach a member of staff.' },
   ],
   approachTitle: 'One process first, then the next',
-  approachLead: 'We start with something frequent and annoying. It pays back quickly, and people notice the difference.',
+  approachLead: 'We start with something frequent and annoying. The benefit is easy to measure, and people notice the difference.',
   approach: [
     { title: 'Select a process', text: 'We compare candidates by frequency, waiting time and number of exceptions.', result: 'Process chosen, present times measured' },
     { title: 'Draw it as it is', text: 'With those who do the work we record each step, including the unofficial ones.', result: 'Agreed map with the known exceptions' },
-    { title: 'Simplify and define rules', text: 'Superfluous steps are deleted, limits and responsibilities are written down.', result: 'New process, approved by its owner' },
+    { title: 'Simplify and define rules', text: 'Superfluous steps are deleted, and limits and responsibilities are written down.', result: 'New process, approved by its owner' },
     { title: 'Automate and test', text: 'Forms, rules and connections are built and tried with real cases from the past.', result: 'Tested workflow with a fallback' },
     { title: 'Start and measure', text: 'One department begins. After some weeks we compare the times and adjust the rules.', result: 'Comparison of before and after' },
   ],
@@ -89,7 +89,7 @@ export const automation: SolutionDetail = {
   ],
   faqs: [
     { q: 'Which processes are suitable for automation?', a: 'Those that occur often, follow rules and use digital information or could easily do so. A process that is different each time, or that happens twice a year, is usually better served by a good checklist.' },
-    { q: 'What is the difference between workflow automation and RPA?', a: 'A workflow guides a case from person to person and system to system. RPA imitates mouse and keyboard to operate a program without an interface. We prefer interfaces and use robots where there is no alternative.' },
+    { q: 'What is the difference between workflow automation and RPA?', a: 'A workflow guides a case from person to person and system to system. RPA imitates mouse and keyboard to operate a program that has no API. We prefer APIs and use robots where there is no alternative.' },
     { q: 'What happens with unusual cases?', a: 'They leave the automatic path and go to a named person, together with all the data collected so far. Afterwards we check whether the exception is common enough to deserve its own rule.' },
     { q: 'Can we change the rules ourselves?', a: 'Yes. Limits, responsible people, texts and deadlines can be edited by authorised staff. We take care of structural changes or train your administrators to make them.' },
     { q: 'Will automation replace jobs?', a: 'The usual aim is to relieve people of typing and chasing. What you do with the time gained is your decision. We recommend speaking about it openly before the project begins.' },

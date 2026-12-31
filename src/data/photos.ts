@@ -1,8 +1,8 @@
 /**
- * Site photography. Files live in /public/images as <file>-800.webp and <file>-1600.webp.
+ * Site photography. Files live in /public/images as <file>-<width>.webp in the widths 480, 800, 1200 and 1600.
  * All photos are from Unsplash (free commercial licence, https://unsplash.com/license);
  * `source` is the Unsplash image id, kept as a licence record.
- * People shown are models, not AZIWA INFOSYSTEMS staff. To use your own photo, replace both files.
+ * People shown are models, not AZIWA INFOSYSTEMS staff. To use your own photo, replace all four files.
  */
 export interface Photo {
   file: string;

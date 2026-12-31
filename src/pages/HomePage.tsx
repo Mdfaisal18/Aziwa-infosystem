@@ -14,15 +14,6 @@ import { CHALLENGES, EXPERTISE, FAQS, PROCESS } from '../data/homeData';
 import { SERVICES, serviceBySlug, type ServiceItem } from '../data/services';
 import { COMPANY, enquiryLink, WHY_CHOOSE_ITEMS } from '../data/siteData';
 
-const CAPABILITIES = [
-  { label: 'AI', icon: BrainCircuit, to: '/services/artificial-intelligence' },
-  { label: 'Cloud', icon: Cloud, to: '/services/cloud-computing' },
-  { label: 'Security', icon: ShieldCheck, to: '/services/cybersecurity' },
-  { label: 'Software', icon: Code2, to: '/services/software-development' },
-  { label: 'Automation', icon: Workflow, to: '/services/business-process-automation' },
-  { label: 'Consulting', icon: Compass, to: '/services/it-consulting-digital-transformation' },
-];
-
 const pick = (...slugs: string[]) => slugs.map((slug) => serviceBySlug(slug)).filter((s): s is ServiceItem => Boolean(s));
 /** The first three get large cards, the others follow as a list. */
 const LEAD_SERVICES = pick('artificial-intelligence', 'cloud-computing', 'cybersecurity');
@@ -30,23 +21,6 @@ const BUILD_SERVICES = pick('software-development', 'business-process-automation
 
 const CHALLENGE_ICONS = [Unplug, Hourglass, Layers, ShieldCheck, Lightbulb, TrendingUp];
 const WHY_ICONS = [Target, LayoutDashboard, LifeBuoy, MessagesSquare, Boxes, Users];
-
-function CapabilityBar() {
-  return (
-    <nav aria-label="Main services" className="border-b border-line bg-white">
-      <ul className="wrap grid grid-cols-2 gap-x-6 py-4 sm:grid-cols-3 lg:flex lg:justify-between lg:py-6">
-        {CAPABILITIES.map(({ label, icon: Icon, to }) => (
-          <li key={label}>
-            <Link to={to} className="group flex items-center gap-2.5 py-2.5 font-medium transition-colors hover:text-primary">
-              <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.7} />
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
 
 function Introduction() {
   return (
@@ -67,7 +41,7 @@ function Introduction() {
             <p>
               Our work starts with the process, not the technology. We learn how an order, a bill or a
               request moves through your company, then choose the tools that remove the
-              re-typing, the waiting and the guesswork.
+              retyping, the waiting and the guesswork.
             </p>
             <p>
               Our services cover the full life of a system: advice and planning, design and development,
@@ -155,8 +129,7 @@ function LeadServices() {
                     <ArrowUpRight aria-hidden="true" className="ml-1.5 inline h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 </h3>
-                <p className="mt-3 text-ink-muted">{service.summary}</p>
-                <p className="mb-5 mt-3 text-ink-muted">{service.context}</p>
+                <p className="mb-5 mt-3 text-ink-muted">{service.summary}</p>
                 <ul className="mt-auto grid gap-2 border-t border-line pt-5">
                   {service.highlights.map((item) => (
                     <li key={item} className="flex gap-3">
@@ -203,7 +176,6 @@ function Services() {
                     </Link>
                   </h3>
                   <p className="mt-2.5 text-ink-muted">{service.summary}</p>
-                  <p className="mt-2.5 text-ink-muted">{service.context}</p>
                   <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] font-medium">
                     {service.highlights.slice(0, 4).map((point) => (
                       <li key={point} className="flex items-center gap-2">
@@ -408,7 +380,6 @@ export function HomePage() {
       />
       <JsonLd data={{ '@context': 'https://schema.org', ...faqData(FAQS) }} />
       <Hero />
-      <CapabilityBar />
       <Introduction />
       <Challenges />
       <LeadServices />

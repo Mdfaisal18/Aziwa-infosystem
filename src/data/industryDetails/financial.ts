@@ -19,7 +19,7 @@ export const financial: IndustryDetail = {
   introTitle: 'Speed and control are not opposites',
   intro: [
     'Customers compare a financial company with the last app they used, and expect an answer the same day. Behind the scenes, the same request may need an identity check, a credit assessment, two approvals and an entry in a core system that is older than the people using it.',
-    'Aziwa Infosystems helps to close that distance. We develop financial applications, automate checks and approvals, connect older systems through APIs and build the secure cloud infrastructure they need. Each step is recorded, so speed does not come at the price of explanation.',
+    'Aziwa Infosystems helps to close that distance. We develop financial applications, automate checks and approvals, connect older systems through APIs and build the secure cloud infrastructure they need. Each step is recorded, so speed does not come at the expense of traceability.',
   ],
   glance: ['Financial application development', 'Workflow automation', 'AI-powered analytics', 'API and system integration', 'Secure data management', 'Cloud and cybersecurity'],
   challengesTitle: 'Where financial companies feel the strain',
@@ -53,9 +53,9 @@ export const financial: IndustryDetail = {
   solutions: [
     { title: 'Customer and adviser portals', text: 'Applications, contracts, documents and messages in a protected area, with a matching view for the adviser.', points: ['Applications that can be saved and resumed', 'Secure document exchange', 'Status visible to both sides'] },
     { title: 'Financial workflow automation', text: 'Onboarding, credit decisions, claims and payment releases follow defined paths with limits and deadlines.', points: ['Approval by amount and role', 'Two-person rule', 'Complete case history'] },
-    { title: 'Billing and reconciliation', text: 'Invoices, incoming payments and bank statements are matched automatically, and differences go to a work list.', points: ['Recurring billing', 'Matching with tolerance rules', 'Reminder levels'] },
+    { title: 'Billing and reconciliation', text: 'Invoices, incoming payments and bank statements are matched automatically, and differences go to a work list.', points: ['Recurring billing', 'Matching with tolerance rules', 'Staged payment reminders'] },
     { title: 'AI-powered analytics', text: 'Dashboards and models for portfolio, liquidity and unusual activity, built on data whose origin is known.', points: ['Alerts with a stated reason', 'Forecasts with ranges', 'Regular review of model quality'] },
-    { title: 'API and system integration', text: 'We connect core systems, payment providers, identity services and accounting through documented interfaces.', points: ['API layer for older systems', 'Payment and bank connections', 'Monitoring and repeat of failed messages'] },
+    { title: 'API and system integration', text: 'We connect core systems, payment providers, identity services and accounting through documented interfaces.', points: ['API layer for older systems', 'Payment and bank connections', 'Monitoring and resending of failed messages'] },
     { title: 'Secure data management', text: 'Central, well-described data with clear ownership, retention periods and controlled exports.', points: ['One customer view', 'Masked data for testing', 'Deletion and retention rules'] },
   ],
   outlookTitle: 'AI, cloud and automation in finance',
@@ -100,5 +100,5 @@ export const financial: IndustryDetail = {
     { q: 'Does AI make decisions about customers?', a: 'We recommend that it does not decide alone. A model can prepare information and point out unusual cases, while a qualified person makes and records the decision.' },
     { q: 'Do you process payments yourselves?', a: 'No. We integrate established payment providers. They process the payment, and our software handles the steps before and after it.' },
   ],
-  cta: { title: 'Choose one process an auditor would ask about', text: 'We will look at how it runs today and suggest how it could become quicker and easier to prove.' },
+  cta: { title: 'Choose one process an auditor would ask about', text: 'We will look at how it runs today and suggest how it could become quicker and easier to explain.' },
 };

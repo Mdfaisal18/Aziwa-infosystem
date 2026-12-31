@@ -2,7 +2,7 @@ import { BookOpenCheck, CircleHelp, FileCheck2, GraduationCap, Laptop, MessagesS
 import type { IndustryDetail } from './types';
 
 export const education: IndustryDetail = {
-  metaTitle: 'Education Technology & School Software Development',
+  metaTitle: 'Education Technology & School Software',
   metaDescription:
     'Learning management systems, student applications, school and college automation, digital learning platforms and secure cloud infrastructure for education.',
   headline: 'One digital campus for students, teachers and the office',
@@ -86,7 +86,7 @@ export const education: IndustryDetail = {
     { title: 'Fix the calendar', text: 'Deadlines such as admission, exams and holidays decide what is released and when.' },
     { title: 'Build in modules', text: 'We begin with the part that relieves most people, for example enrolment or attendance.' },
     { title: 'Test the peak', text: 'Before the busy period we simulate many users signing in at the same moment.' },
-    { title: 'Train and accompany', text: 'Short guides and sessions prepare staff, and support is close at hand in the first weeks of term.' },
+    { title: 'Train and support', text: 'Short guides and sessions prepare staff, and support is close at hand in the first weeks of term.' },
   ],
   faqs: [
     { q: 'Should we use an existing learning platform or build our own?', a: 'If your courses follow a common pattern, an established platform with good configuration is usually the better choice. Custom development makes sense when your teaching model, certification or administration does not fit. We are happy to compare both openly.' },

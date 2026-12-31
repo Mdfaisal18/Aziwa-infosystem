@@ -55,7 +55,7 @@ export const SERVICES: ServiceItem[] = [
     overview:
       'We plan, build and manage cloud environments for business applications. Some systems are worth rebuilding for the cloud and others should simply be moved, so we assess each one before recommending a route.',
     context:
-      'Ageing servers, slow systems at busy times and untested backups are business risks, not only technical ones. A planned cloud environment gives you capacity when you need it and a clear way to recover when something fails.',
+      'Ageing servers, slow systems at busy times and untested backups are business risks, not only technical ones. A planned cloud environment can grow at peak times and be restored quickly after a failure.',
     highlights: ['Cloud migration', 'Amazon Web Services', 'Microsoft Azure', 'Google Cloud', 'DevOps', 'Infrastructure management'],
     firstStep: 'List the systems you run today and where they are hosted. We will suggest which to move first and which to leave.',
     related: ['cybersecurity', 'it-consulting-digital-transformation', 'software-development'],
@@ -72,7 +72,7 @@ export const SERVICES: ServiceItem[] = [
     overview:
       'Security covers technology, people and process. We review how your systems are configured, who can reach which information and how an incident would be handled, then help you fix the highest risks first.',
     context:
-      'Most incidents begin with ordinary gaps: a reused password, a missed update, an old account that still works. Regular reviews find these gaps early and show which ones deserve your budget first.',
+      'Systems, staff and suppliers change all the time, and each change can leave a gap. Regular reviews find these gaps early and show which ones deserve your budget first.',
     highlights: ['Security assessments', 'Vulnerability management', 'Data protection', 'Network security', 'Access management', 'Security consulting'],
     firstStep: 'Tell us which systems hold your most sensitive data. We will propose the scope for a first security review.',
     related: ['cloud-computing', 'it-consulting-digital-transformation', 'software-development'],
@@ -89,7 +89,7 @@ export const SERVICES: ServiceItem[] = [
     overview:
       'We take software from requirements to live use and stay on to maintain it. You see working versions throughout, and receive documented code that another developer can understand.',
     context:
-      'When staff keep a spreadsheet beside the official system, the software no longer fits the work. We develop applications around your process and connect them to the tools you want to keep.',
+      'When people need workarounds to finish everyday tasks, the software no longer fits the work. We develop applications around your process and connect them to the tools you want to keep.',
     highlights: ['Custom software', 'Web applications', 'Mobile applications', 'Enterprise systems', 'API integrations', 'UI/UX design'],
     firstStep: 'Describe the process from start to finish, including the workarounds. We will outline what a first version should cover.',
     related: ['business-process-automation', 'cloud-computing', 'artificial-intelligence'],
@@ -100,9 +100,9 @@ export const SERVICES: ServiceItem[] = [
     name: 'Automation services',
     photo: 'automationRobots',
     heroPhoto: 'robotSorting',
-    headline: 'Take the chasing and re-typing out of routine work',
+    headline: 'Take the chasing and retyping out of routine work',
     summary:
-      'Turn approvals, handoffs and routine data entry into workflows that move on their own and stop only when a person must decide.',
+      'Turn approvals, handovers and routine data entry into workflows that move on their own and stop only when a person must decide.',
     overview:
       'We study how a request really travels through your company, simplify it and then automate it. Exceptions are planned for, so an unusual case reaches a person instead of getting stuck.',
     context:

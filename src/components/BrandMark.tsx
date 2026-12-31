@@ -5,10 +5,10 @@
 export function BrandMark({ inverted = false }: { inverted?: boolean }) {
   const logo = (
     <img
-      src="/images/aziwa-logo.webp"
+      src="/images/aziwa-logo-400.webp"
       alt="AZIWA INFOSYSTEMS, delivering actionable information"
-      width={800}
-      height={189}
+      width={400}
+      height={95}
       decoding="async"
       className="block h-[42px] w-auto max-w-none shrink-0 select-none sm:h-[46px]"
     />

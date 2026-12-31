@@ -14,11 +14,11 @@ export const ai: SolutionDetail = {
   change: { before: 'Someone searches three folders for the answer', after: 'The answer appears with a link to its source' },
   introTitle: 'Start with a task, not with a model',
   intro: [
-    'Most companies already own the information they need. It is stored in manuals, contracts, emails and years of transactions, but reading all of it takes longer than anyone has. This is where artificial intelligence is useful: it handles volume, while people handle judgement.',
+    'Most companies already own the information they need. It is stored in manuals, contracts, emails and years of transactions, but reading all of it takes more time than anyone has. This is where artificial intelligence is useful: it handles volume, while people handle judgement.',
     'Our AI solutions begin with one task that has a clear result, such as reading supplier invoices or answering product questions. We test on your own examples, measure how often the result is right and show you the cases where it is not. Only then does the solution become part of daily work.',
     'Some tasks do not need AI at all. If a simple rule or a better search does the job, we will recommend that, because it costs less and is easier to maintain.',
   ],
-  fits: ['People answer the same questions again and again', 'Documents are read only to copy data out of them', 'Planning relies on last year plus a feeling', 'You have tried AI tools but nothing reached daily use', 'Confidential data rules out public chat services'],
+  fits: ['People answer the same questions again and again', 'Documents are read only to copy data out of them', 'Planning relies on last year plus a gut feeling', 'You have tried AI tools but nothing reached daily use', 'Confidential data rules out public chat services'],
   challengesTitle: 'Problems this solution addresses',
   challenges: [
     { icon: FileQuestion, title: 'Answers exist, but nobody finds them', text: 'Knowledge is spread across drives, mailboxes and a few experienced colleagues who are asked all day.' },
@@ -77,7 +77,7 @@ export const ai: SolutionDetail = {
     { title: 'Check the data', text: 'Samples are reviewed for quality, gaps and personal information. Missing permissions are settled now.', result: 'Test set and data rules' },
     { title: 'Build a test version', text: 'The solution runs on real examples outside daily operations, and we discuss the mistakes openly.', result: 'Measured quality and a decision to continue or stop' },
     { title: 'Connect and pilot', text: 'It moves into your existing software and a small group uses it, with full human review.', result: 'Working pilot with feedback' },
-    { title: 'Extend and observe', text: 'Review is reduced where results are reliable. Quality and cost are watched permanently.', result: 'Solution in operation with monitoring' },
+    { title: 'Extend and observe', text: 'Review is reduced where results are reliable. Quality and cost are monitored continuously.', result: 'Solution in operation with monitoring' },
   ],
   servicesTitle: 'Services behind this solution',
   mainService: 'artificial-intelligence',

@@ -64,7 +64,7 @@ export function ServiceDetailPage() {
   if (!service || !detail || !visuals) {
     return (
       <>
-        <PageMeta title="Service not found" description="This service page does not exist." path={`/services/${slug || ''}`} />
+        <PageMeta title="Service not found" description="This service page does not exist." path={`/services/${slug || ''}`} noindex />
         <section className="wrap py-28">
           <h1 className="type-title">We could not find that service</h1>
           <p className="type-lead mt-4 text-ink-muted">The link may be out of date.</p>
@@ -77,6 +77,11 @@ export function ServiceDetailPage() {
   }
 
   const enquiry = enquiryLink(service.name);
+  const crumbs = [
+    { label: 'Home', to: '/' },
+    { label: 'Services', to: '/services' },
+    { label: service.label, to: `/services/${service.slug}` },
+  ];
   const isSoftware = service.slug === 'software-development';
 
   return (
@@ -93,6 +98,15 @@ export function ServiceDetailPage() {
               url: `${COMPANY.domain}/services/${service.slug}`,
               provider: { '@type': 'Organization', name: COMPANY.legalName, url: COMPANY.domain },
             },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: crumbs.map((crumb, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: crumb.label,
+                item: `${COMPANY.domain}${crumb.to}`,
+              })),
+            },
             faqData(detail.faqs),
           ],
         }}
@@ -101,7 +115,7 @@ export function ServiceDetailPage() {
           <div className="hero-framed">
             <Photo name={service.heroPhoto} eager />
           </div>
-        } back={{ label: 'All services', to: '/services' }}>
+        } crumbs={crumbs}>
         <Link to={enquiry} className="btn btn-primary">
           Get a consultation
         </Link>

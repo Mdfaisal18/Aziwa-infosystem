@@ -1,10 +1,10 @@
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { PageMeta } from '../components/PageMeta';
 import { ContactCTA } from '../components/ContactCTA';
 import { PageHero } from '../components/PageHero';
 import { Photo } from '../components/Photo';
 import { SERVICE_DETAILS } from '../data/serviceDetails';
-import { REDIRECTS, SERVICES } from '../data/services';
+import { SERVICES } from '../data/services';
 
 export function ServicesPage() {
   return (
@@ -97,10 +97,4 @@ export function ServicesPage() {
       <ContactCTA title="Not sure which of these you need?" description="Describe the problem in your own words. We will suggest where to start." />
     </>
   );
-}
-
-/** Sends visitors from a former product or service address to the page that covers it now. */
-export function OldPageRedirect() {
-  const { pathname } = useLocation();
-  return <Navigate to={REDIRECTS[pathname.replace(/\/$/, '')] ?? '/services'} replace />;
 }

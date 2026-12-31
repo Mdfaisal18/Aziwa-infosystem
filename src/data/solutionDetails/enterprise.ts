@@ -51,7 +51,7 @@ export const enterprise: SolutionDetail = {
     { icon: Handshake, title: 'Customer relationship management', text: 'Contacts, conversations, offers and open tasks in one customer file, visible to sales and service.' },
     { icon: ShoppingBasket, title: 'Orders and purchasing', text: 'From quotation to delivery, with purchase requests, supplier prices and expected dates.' },
     { icon: Warehouse, title: 'Stock and warehouse', text: 'Goods in, storage, picking and stocktaking with barcodes, across one or several locations.' },
-    { icon: Receipt, title: 'Billing', text: 'One-time and recurring invoices, credit notes and reminders, with transfer to your accounting.' },
+    { icon: Receipt, title: 'Billing', text: 'One-off and recurring invoices, credit notes and reminders, with transfer to your accounting.' },
     { icon: UsersRound, title: 'Staff and approvals', text: 'Absence, expenses and requests with clear responsibility, substitutes and limits.' },
     { icon: ChartColumn, title: 'Management reporting', text: 'Dashboards with agreed definitions, from the total down to the single order behind it.' },
   ],
@@ -74,7 +74,7 @@ export const enterprise: SolutionDetail = {
   approachLead: 'Large systems rarely fail because of technology. They fail when everything changes on one Monday. We avoid that Monday.',
   approach: [
     { title: 'Follow the orders', text: 'We trace real cases through all departments and record where data is created, changed and repeated.', result: 'Process map and list of shared records' },
-    { title: 'Design the foundation', text: 'Customers, products, orders, roles and definitions are agreed across departments.', result: 'Data model and role concept' },
+    { title: 'Design the foundation', text: 'Customers, products, orders, roles and definitions are agreed across departments.', result: 'Data model and role definitions' },
     { title: 'Build the first module', text: 'You see working screens at short intervals and correct them before they become expensive.', result: 'Tested module with your sample data' },
     { title: 'Transfer the data', text: 'Records are cleaned, moved in a trial run and checked by the people who know them.', result: 'Verified data and a date for the start' },
     { title: 'Introduce and extend', text: 'One department starts with our support. Further modules follow in the order that you decide.', result: 'Module in use, next one planned' },

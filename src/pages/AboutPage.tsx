@@ -26,7 +26,7 @@ export function AboutPage() {
     <>
       <PageMeta
         title="About Our IT Services Company"
-        description="AZIWA INFOSYSTEMS is an IT services and technology consulting company in Chennai, India, incorporated in 2011. Read about our mission, values and ways of working."
+        description="AZIWA INFOSYSTEMS is an IT services and technology consulting company in Chennai, India, incorporated in 2011. Read about our values and ways of working."
         path="/about"
       />
       <PageHero

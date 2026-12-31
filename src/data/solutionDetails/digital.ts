@@ -16,7 +16,7 @@ export const digital: SolutionDetail = {
   intro: [
     'Many companies have bought good software and still print forms. The tools were introduced one by one, each solving a local problem, and nobody had the task of connecting them. The result is digital in places, but the work has not become simpler.',
     'Digital transformation deals with the entire picture: which services you want to offer, which processes support them and which systems are really needed. We work this out together with the people who do the work, because they know why the workaround exists.',
-    'The outcome is not a thick concept. It is a short description of the target, a roadmap in phases with budget ranges and a first phase that starts soon enough to be remembered.',
+    'The outcome is not a long strategy paper. It is a short description of the target, a roadmap in phases with budget ranges and a first phase that starts while the plan is still fresh.',
   ],
   fits: ['Forms are still printed, signed and scanned', 'Several digital projects compete for the same people', 'An important application is no longer supported', 'Customers expect online services you cannot offer yet', 'Management wants a plan with costs and priorities'],
   challengesTitle: 'Why digital projects lose momentum',
@@ -61,7 +61,7 @@ export const digital: SolutionDetail = {
     { title: 'Decision points', text: 'After each phase you may continue, change direction or stop.', benefit: 'You commit to one phase at a time and not to a plan for five years.' },
     { title: 'Simplify before digitising', text: 'Unnecessary steps are removed first.', benefit: 'You do not pay to automate something nobody needs.' },
     { title: 'One project list', text: 'Current and planned work is visible in one place.', benefit: 'Overlaps are found before two teams buy two tools.' },
-    { title: 'Vendor-neutral selection', text: 'Existing licences and standard products are considered first.', benefit: 'Development money goes into what sets you apart.' },
+    { title: 'Existing tools first', text: 'Existing licences and standard products are considered first.', benefit: 'Development money goes into what sets you apart.' },
     { title: 'Knowledge transfer', text: 'Your staff take part in design, testing and training.', benefit: 'The organisation can continue without outside help.' },
   ],
   useCasesTitle: 'Where it helps in practice',

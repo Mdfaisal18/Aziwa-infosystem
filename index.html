@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,12 +8,13 @@
       name="description"
       content="Aziwa Infosystems provides end-to-end IT services: AI and machine learning, cloud, cybersecurity, software development, automation and IT consulting."
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://aziwainfosys.com/" />
     <meta name="theme-color" content="#ffffff" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="AZIWA INFOSYSTEMS" />
     <meta property="og:title" content="End-to-End IT Services and Technology Consulting | AZIWA INFOSYSTEMS" />
     <meta
@@ -21,6 +22,10 @@
       content="Aziwa Infosystems provides end-to-end IT services: AI and machine learning, cloud, cybersecurity, software development, automation and IT consulting."
     />
     <meta property="og:url" content="https://aziwainfosys.com/" />
+    <meta property="og:image" content="https://aziwainfosys.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AZIWA INFOSYSTEMS: IT services that build, secure and automate your business" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -29,38 +34,60 @@
       name="twitter:description"
       content="Aziwa Infosystems provides end-to-end IT services: AI and machine learning, cloud, cybersecurity, software development, automation and IT consulting."
     />
+    <meta name="twitter:image" content="https://aziwainfosys.com/og-image.jpg" />
 
     <!-- Favicon: the A of the logo -->
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
-    <!-- Font: Archivo variable (width axis used for headlines) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Font: Archivo variable (width axis used for headlines), served from this website. See @font-face in index.css. -->
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Without JavaScript the scroll effects never run, so show everything. -->
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important } .photo > .photo-mask::after { display: none }</style></noscript>
 
     <!-- Structured Data: Verified Public Corporate Record -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "AZIWA INFOSYSTEMS",
-        "legalName": "Aziwa Infosystems Private Limited",
-        "url": "https://aziwainfosys.com",
-        "slogan": "Delivering Actionable Information",
-        "foundingDate": "2011-01-27",
-        "description": "End-to-end IT services: AI and machine learning, cloud computing, cybersecurity, software development, automation, IT consulting and digital transformation.",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Flat No. G6, Sathya Apartment, No. 1, Dr. Thomas Road, 2nd Street, T. Nagar",
-          "addressLocality": "Chennai",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "600017",
-          "addressCountry": "IN"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "AZIWA INFOSYSTEMS",
+            "legalName": "Aziwa Infosystems Private Limited",
+            "url": "https://aziwainfosys.com",
+            "slogan": "Delivering Actionable Information",
+            "foundingDate": "2011-01-27",
+            "description": "End-to-end IT services: AI and machine learning, cloud computing, cybersecurity, software development, automation, IT consulting and digital transformation.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Flat No. G6, Sathya Apartment, No. 1, Dr. Thomas Road, 2nd Street, T. Nagar",
+              "addressLocality": "Chennai",
+              "addressRegion": "Tamil Nadu",
+              "postalCode": "600017",
+              "addressCountry": "IN"
+            },
+            "@id": "https://aziwainfosys.com/#organization",
+            "logo": "https://aziwainfosys.com/images/aziwa-logo.webp",
+            "email": "support@aziwainfosys.com",
+            "sameAs": [
+              "https://www.linkedin.com/company/aziwa-infosystems-pvt-ltd",
+              "https://www.facebook.com/profile.php?id=61579415404118",
+              "https://www.instagram.com/aziwa_infosystems/",
+              "https://x.com/AziwaInfosystem"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aziwainfosys.com/#website",
+            "url": "https://aziwainfosys.com/",
+            "name": "AZIWA INFOSYSTEMS",
+            "inLanguage": "en-GB",
+            "publisher": {
+              "@id": "https://aziwainfosys.com/#organization"
+            }
+          }
+        ]
       }
     </script>
   </head>

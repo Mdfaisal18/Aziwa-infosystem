@@ -39,7 +39,7 @@ export const software: ServiceDetail = {
     },
     {
       title: 'Enterprise application development',
-      text: 'Larger organisations need systems that serve several departments with different rights and rules. We develop ERP, CRM and billing functions to order and connect them to the software you keep.',
+      text: 'Larger organisations need systems that serve several departments with different rights and rules. We develop custom ERP, CRM and billing functions and connect them to the software you keep.',
       points: ['Modules for sales, stock, finance and service', 'Approvals and role-based access', 'Data migration from older systems'],
     },
     {
@@ -87,12 +87,12 @@ export const software: ServiceDetail = {
     { title: 'Work that flows', text: 'Information is entered once and is available to everyone who needs it.' },
     { title: 'Fewer workarounds', text: 'The system reflects how you really work, so side files and reminders disappear.' },
     { title: 'Room to grow', text: 'New users, locations and functions can be added without starting again.' },
-    { title: 'Independence', text: 'Documented code and common technology mean you are never dependent on one person.' },
+    { title: 'Independence', text: 'Documented code and common technology reduce your dependence on any one person.' },
   ],
   useCasesTitle: 'Examples of what we can build',
   useCases: [
     { title: 'Customer portal', text: 'Customers see their orders, documents and requests online and no longer need to call for an update.' },
-    { title: 'Field service app', text: 'Technicians receive their jobs on a phone, record photos and signatures, and the office sees the result immediately.' },
+    { title: 'Field service app', text: 'Technicians receive their jobs on a phone and add photos and signatures, and the office sees the result immediately.' },
     { title: 'Website redesign and migration', text: 'An existing site moves from a content system to a faster, custom-coded version while its important addresses are kept.' },
     { title: 'Order and billing system', text: 'Quotes, orders, deliveries and invoices are linked, and the accounting software receives the final figures.' },
   ],
@@ -100,11 +100,11 @@ export const software: ServiceDetail = {
   why: [
     { title: 'You see progress early', text: 'Working versions replace long status reports, so changes are made while they are still inexpensive.' },
     { title: 'Design and engineering together', text: 'Interface, data and code are planned together, so the screens and the system behind them match.' },
-    { title: 'Maintainable by others', text: 'We document the system and use common tools, so you keep the freedom to choose.' },
+    { title: 'Maintainable by others', text: 'We document the system and use common tools, so you stay free to choose who maintains it.' },
     { title: 'Support after launch', text: 'The people who built the software are available to look after it.' },
   ],
   experience:
-    'Our team has worked on two live platforms. For MyFundBox this includes website development, WordPress and Webflow work and UI/UX improvements. For DonorFit it includes a redesign, the move from WordPress to custom code, and the development of donation and checkout steps.',
+    'Our team has worked on the websites of two live platforms. For MyFundBox this includes website development, WordPress and Webflow work and UI/UX improvements. For DonorFit it includes a redesign, the move from WordPress to custom code, and the development of donation and checkout steps.',
   faqs: [
     { q: 'Should we buy standard software or have it developed?', a: 'If a standard product covers your needs well, buying is usually quicker and cheaper. Development is worth considering when the gaps affect customers, cause regular manual work or concern the part of the business that sets you apart.' },
     { q: 'How much does custom software cost?', a: 'It depends on the number of users, screens, integrations and the amount of data to be moved. After a first conversation and a short discovery phase, we give you a written scope and an estimate, often with a smaller first version as an option.' },

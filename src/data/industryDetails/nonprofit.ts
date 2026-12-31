@@ -2,7 +2,7 @@ import { BellRing, CreditCard, FileText, HandCoins, HandHeart, HeartHandshake, M
 import type { IndustryDetail } from './types';
 
 export const nonprofit: IndustryDetail = {
-  metaTitle: 'Non-Profit Websites, Fundraising & CRM Solutions',
+  metaTitle: 'Non-Profit Websites, Fundraising & CRM',
   metaDescription:
     'Non-profit website development, fundraising platforms, donor management, donation workflows, payment gateway integration, automation and cloud services.',
   headline: 'More time for the mission, less for the paperwork',
@@ -19,7 +19,7 @@ export const nonprofit: IndustryDetail = {
   introTitle: 'Every hour of administration comes from somewhere',
   intro: [
     'Non-profit organisations work with limited budgets, changing volunteers and supporters who want to know what their contribution achieves. Yet donations often arrive through several channels, receipts are written one at a time and the donor list exists in more than one version.',
-    'Aziwa Infosystems knows this field from practical work. We have developed donation workflows, a donation checkout and the website for DonorFit, a fundraising platform for nonprofit organisations. We bring that experience to associations, foundations and charities that need a better website, clearer donor management or a dependable way to accept payments.',
+    'Aziwa Infosystems knows this field from practical work. We have developed donation workflows, a donation checkout and the website for DonorFit, a fundraising platform for non-profit organisations. We bring that experience to associations, foundations and charities that need a better website, clearer donor management or a dependable way to accept payments.',
   ],
   glance: ['Non-profit website development', 'Fundraising platforms and CRM', 'Donation management workflows', 'Payment gateway integration', 'Donor management systems', 'Automation and reporting'],
   challengesTitle: 'What keeps teams away from their mission',
@@ -27,7 +27,7 @@ export const nonprofit: IndustryDetail = {
   challenges: [
     { icon: MousePointerClick, title: 'Donors who give up', text: 'The donation form is long, hard to use on a phone or leads to a page that looks unfamiliar.' },
     { icon: UsersRound, title: 'A donor list in five files', text: 'Newsletter, events, members and donations are kept apart, and one supporter receives the same letter twice.' },
-    { icon: ReceiptText, title: 'Receipts by hand', text: 'At the end of the year, bank statements are compared with addresses and certificates are written one by one.' },
+    { icon: ReceiptText, title: 'Receipts by hand', text: 'At the end of the year, bank statements are compared with addresses and receipts are written one by one.' },
     { icon: Unplug, title: 'Knowledge that leaves', text: 'A volunteer built the website and is no longer available. Nobody dares to update it.' },
   ],
   journeyTitle: 'From first interest to lasting support',
@@ -74,8 +74,8 @@ export const nonprofit: IndustryDetail = {
   ],
   useCasesTitle: 'Practical applications for non-profits',
   useCases: [
-    { title: 'A local association', before: 'Membership fees are checked against the bank statement every quarter.', after: 'Payments are assigned to members, and open fees receive a friendly reminder.' },
-    { title: 'An aid organisation', before: 'An urgent appeal needs a developer before it can go online.', after: 'The team copies a campaign page, changes text and goal and publishes it itself.' },
+    { title: 'A local association', before: 'Membership fees are checked against the bank statement every quarter.', after: 'Payments are assigned to members, and members with unpaid fees receive a friendly reminder.' },
+    { title: 'An aid organisation', before: 'An urgent appeal needs a developer before it can go online.', after: 'The team copies a campaign page, changes the text and goal, and publishes it without outside help.' },
     { title: 'A foundation', before: 'Grant applications arrive by email in many different formats.', after: 'Applicants use an online form, and reviewers assess complete files in one place.' },
     { title: 'A volunteer network', before: 'Helpers are contacted one by one when a shift is empty.', after: 'Volunteers choose shifts online and are reminded the day before.' },
   ],
@@ -96,7 +96,7 @@ export const nonprofit: IndustryDetail = {
   faqs: [
     { q: 'Can we keep our current website and only improve donations?', a: 'Yes. A new donation form or campaign page can often be added to an existing site. We check the technical basis first and tell you honestly if a new site would be the better investment.' },
     { q: 'Which payment provider do you recommend?', a: 'It depends on your country, the methods your donors use and the fees. We compare suitable providers with you and integrate the one you choose. The contract is made directly between you and the provider.' },
-    { q: 'What happens to existing recurring donations when we change systems?', a: 'They need special care, because authorisations are often held by the current payment provider. We clarify what can be transferred before the change, so that donors are not asked again without need.' },
+    { q: 'What happens to existing recurring donations when we change systems?', a: 'They need special care, because authorisations are often held by the current payment provider. We clarify what can be transferred before the change, so that donors are not asked again unnecessarily.' },
     { q: 'Can the system create donation receipts?', a: 'It can create and send receipts and annual statements from your donation data. Wording and format must follow the rules of your country, which you or your tax adviser confirm.' },
     { q: 'We are a very small organisation. Is this for us?', a: 'Sometimes a standard tool with a good setup is enough, and we will say so. Custom development is worthwhile when your process is unusual or several tools have to work together.' },
   ],

@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Photo } from '../components/Photo';
 import { PageMeta } from '../components/PageMeta';
@@ -73,6 +73,8 @@ function validateForm(values: FormState): FieldErrors {
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
+  /** Address typed in the form on the homepage. */
+  const typedEmail = (useLocation().state as { email?: string } | null)?.email;
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -92,13 +94,13 @@ export function ContactPage() {
 
   useEffect(() => {
     const presetSubject = searchParams.get('subject');
-    const presetEmail = searchParams.get('email');
+    const presetEmail = typedEmail ?? searchParams.get('email');
     setForm((prev) => ({
       ...prev,
       ...(presetSubject ? { subject: presetSubject.slice(0, 160) } : {}),
       ...(presetEmail ? { email: presetEmail.slice(0, 160) } : {}),
     }));
-  }, [searchParams]);
+  }, [searchParams, typedEmail]);
 
   // A link may carry a subject that is not in the list; keep it selectable.
   const extraTopic = form.subject && !KNOWN_TOPICS.includes(form.subject) ? form.subject : '';
@@ -171,8 +173,9 @@ export function ContactPage() {
       />
 
       <section className="bg-surface">
-        <div className="wrap grid items-start gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20">
-          <div className="lg:sticky lg:top-32 lg:col-span-5">
+        {/* On phones the form follows the opening text; the steps and the address come after it. */}
+        <div className="wrap grid items-start gap-x-12 gap-y-10 py-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:py-20">
+          <div className="lg:col-span-5">
             <h1 className="type-hero !text-[clamp(2.4rem,4.4vw,4.1rem)]">Let’s talk about your project</h1>
             <p className="type-lead mt-6 max-w-[42ch] text-ink-muted">
               Tell us about the system, service or process you have in mind. The more detail you
@@ -181,7 +184,10 @@ export function ContactPage() {
 
             <Photo name="contactMeeting" className="mt-8 hidden !aspect-[16/9] lg:block" />
 
-            <h2 className="mt-10 text-lg font-semibold">What happens next</h2>
+          </div>
+
+          <div className="order-3 lg:col-span-5 lg:col-start-1 lg:row-start-2">
+            <h2 className="text-lg font-semibold">What happens next</h2>
             <ol className="mt-3 space-y-3 text-ink-muted">
               {NEXT_STEPS.map((step, i) => (
                 <li key={step} className="flex gap-3">
@@ -207,7 +213,7 @@ export function ContactPage() {
             )}
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="order-2 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
               <div className="rounded-xl bg-white p-6 sm:p-10">
                 {status === 'success' ? (
                   <div ref={notice} tabIndex={-1} role="status" className="space-y-5 py-6 !outline-none">
@@ -280,6 +286,7 @@ export function ContactPage() {
                         </label>
                         <input
                           id="contact-name"
+                          maxLength={120}
                           name="name"
                           type="text"
                           required
@@ -305,6 +312,7 @@ export function ContactPage() {
                         </label>
                         <input
                           id="contact-email"
+                          maxLength={160}
                           name="email"
                           type="email"
                           required
@@ -333,6 +341,7 @@ export function ContactPage() {
                         </label>
                         <input
                           id="contact-phone"
+                          maxLength={40}
                           name="phone"
                           type="tel"
                           required
@@ -358,6 +367,7 @@ export function ContactPage() {
                         </label>
                         <input
                           id="contact-company"
+                          maxLength={140}
                           name="company"
                           type="text"
                           autoComplete="organization"

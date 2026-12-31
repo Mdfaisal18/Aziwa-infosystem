@@ -16,7 +16,7 @@ export const cloud: SolutionDetail = {
   intro: [
     'Copying a server to a data centre is quickly done. If nothing else changes, you own the same problems at a new address and receive a monthly invoice for them. A cloud transformation asks a better question: how should each application run from now on?',
     'For some systems the answer is a simple move. Others are worth adapting, replacing with a ready-made service or switching off. We make this choice for every application together with you, based on its value, its condition and its connections.',
-    'What we set up around the applications matters just as much. Access rights, backups, monitoring and cost limits form the foundation, and they are in place before the first productive system arrives.',
+    'What we set up around the applications matters just as much. Access rights, backups, monitoring and cost limits form the foundation, and they are in place before the first live system arrives.',
   ],
   fits: ['Server hardware or licences are due for renewal', 'Applications slow down when demand is high', 'Backups run, but a restore has never been tried', 'Releases happen at night because they are risky', 'Cloud services are in use, but costs keep rising'],
   challengesTitle: 'What usually holds companies back',
@@ -59,7 +59,7 @@ export const cloud: SolutionDetail = {
   features: [
     { title: 'Move in groups', text: 'Systems that depend on each other move together.', benefit: 'Daily work continues, because connections are not cut in the middle.' },
     { title: 'Rehearsal before the date', text: 'Each migration is practised with a copy of the data.', benefit: 'You know how long the switch takes before you announce it.' },
-    { title: 'Written way back', text: 'Conditions and steps for a return are agreed in advance.', benefit: 'A problem on the evening leads to a decision and not to panic.' },
+    { title: 'Written way back', text: 'Conditions and steps for a return are agreed in advance.', benefit: 'If something goes wrong during the move, there is a plan to follow.' },
     { title: 'Budgets and labels', text: 'Every resource belongs to a system and an owner.', benefit: 'You can see which application causes which cost.' },
     { title: 'Automatic scaling', text: 'Capacity is added under load and removed afterwards.', benefit: 'Busy days no longer define what you pay all year.' },
     { title: 'Orderly shutdown', text: 'Old servers are archived, wiped and removed from contracts.', benefit: 'You do not pay for two environments longer than necessary.' },
@@ -77,7 +77,7 @@ export const cloud: SolutionDetail = {
     { title: 'Prepare the foundation', text: 'Accounts, networks, permissions, backup, monitoring and budgets are set up and tested.', result: 'Secure cloud environment, still empty' },
     { title: 'Move a first group', text: 'A less critical system is rehearsed, moved and observed for an agreed period.', result: 'First system live, plan refined' },
     { title: 'Continue in waves', text: 'Further groups follow in the agreed order. Some applications are adapted on the way.', result: 'Completed wave with a short review' },
-    { title: 'Switch off and optimise', text: 'Old hardware is retired, sizes are corrected and your administrators take over with documentation.', result: 'Closed old environment and handover' },
+    { title: 'Switch off and optimise', text: 'Old hardware is retired, sizes are corrected and your administrators take over with documentation.', result: 'Old environment closed, handover complete' },
   ],
   servicesTitle: 'Services behind this solution',
   mainService: 'cloud-computing',
@@ -88,9 +88,9 @@ export const cloud: SolutionDetail = {
     { object: 'ai', slug: 'artificial-intelligence', capability: 'Machine learning and predictive analytics', text: 'Use of the data that is finally available in one place after the move.' },
   ],
   faqs: [
-    { q: 'How long does a cloud migration take?', a: 'It depends on the number of applications and how closely they are connected. A single website or file share can move within weeks, while a complete landscape is moved in waves over several months. You receive a schedule after the inventory.' },
+    { q: 'How long does a cloud migration take?', a: 'It depends on the number of applications and how closely they are connected. A single website or file share can move within weeks, while a full set of connected applications is moved in waves over several months. You receive a schedule after the inventory.' },
     { q: 'Will our applications be unavailable during the move?', a: 'Usually there is a short, announced interruption for the final switch. The rehearsal tells us how long it takes, and we choose a time when few people are affected.' },
-    { q: 'Is the cloud cheaper than our own servers?', a: 'Not automatically. It pays off when capacity varies, when hardware is due for replacement or when administration takes much time. We compare both options with your figures before you decide.' },
+    { q: 'Is the cloud cheaper than our own servers?', a: 'Not automatically. It pays off when capacity varies, when hardware is due for replacement or when administration takes a lot of time. We compare both options with your figures before you decide.' },
     { q: 'Can some systems remain in our building?', a: 'Yes. Machine control, very large local files or special licences can be reasons to keep a system on site. We then connect both environments securely.' },
     { q: 'Do we become dependent on one provider?', a: 'Some dependence is normal, and it should be a deliberate choice. Containers, open databases and infrastructure described in code make a later change easier.' },
   ],

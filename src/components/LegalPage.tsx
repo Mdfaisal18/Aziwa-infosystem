@@ -25,7 +25,7 @@ export function LegalPage({ title, lead, description, path, updated, sections }:
         <li key={section.id}>
           <a
             href={`#${section.id}`}
-            className="inline-block py-1.5 text-ink underline-offset-4 hover:text-primary hover:underline"
+            className="inline-block py-1.5 text-ink pointer-coarse:py-2.5 underline-offset-4 hover:text-primary hover:underline"
           >
             {section.title}
           </a>

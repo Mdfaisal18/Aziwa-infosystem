@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -11,6 +11,10 @@ export function Layout({ children }: LayoutProps) {
   const { pathname, hash, key } = useLocation();
   // Choosing the same section again should scroll to it again.
   const jump = hash ? key : '';
+  // The first page is already in the HTML: fading it in would only delay it.
+  const firstPath = useRef(pathname);
+  const moved = useRef(false);
+  if (pathname !== firstPath.current) moved.current = true;
 
   useEffect(() => {
     const anchor = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -56,7 +60,7 @@ export function Layout({ children }: LayoutProps) {
       </a>
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        <div key={pathname} className="page-in">
+        <div key={pathname} className={moved.current ? 'page-in' : undefined}>
           {children}
         </div>
       </main>

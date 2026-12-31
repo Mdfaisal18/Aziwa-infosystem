@@ -28,6 +28,9 @@ export default defineConfig(() => {
         },
       },
     ],
+    define: {__BUILD_YEAR__: new Date().getFullYear()},
+    // Lets scripts/prerender.mjs find the script file of each page.
+    build: {manifest: true},
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

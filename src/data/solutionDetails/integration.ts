@@ -16,7 +16,7 @@ export const integration: SolutionDetail = {
   intro: [
     'Your shop sells, your accounting calculates and your customer database remembers. Each program may be the right one for its job. The trouble lies between them, where people export files, correct columns and type numbers a second time.',
     'Integration removes this manual work without replacing the systems. First we decide which program is responsible for each type of data: the CRM for addresses, for example, and the ERP for prices. Then we build the connections that carry changes to everyone who needs them.',
-    'The difference between a quick connection and a dependable one shows on a bad day. When a system is offline or a value is missing, ours keep the message, report the problem and try again.',
+    'The difference between a quick connection and a dependable one shows on a bad day. When a system is offline or a value is missing, our connections keep the message, report the problem and try again.',
   ],
   fits: ['Files are exported, edited and imported by hand', 'Customers receive messages with outdated data', 'Your online shop does not know the real stock', 'Every new tool needs another special solution', 'A connection fails and nobody notices for days'],
   challengesTitle: 'What happens between the systems',
@@ -46,7 +46,7 @@ export const integration: SolutionDetail = {
     ],
   },
   capabilitiesTitle: 'Ways to connect systems',
-  capabilitiesLead: 'Modern cloud services offer clean interfaces, older programs sometimes only a file. We have a suitable method for both.',
+  capabilitiesLead: 'Modern cloud services offer clean interfaces, while older programs sometimes offer only a file. We have a suitable method for both.',
   capabilities: [
     { icon: Plug, title: 'API development', text: 'Documented interfaces for your own systems, with versions, so later changes do not surprise anyone.' },
     { icon: Webhook, title: 'Event-based exchange', text: 'A system announces that something has happened, and the others react within moments.' },
@@ -75,8 +75,8 @@ export const integration: SolutionDetail = {
   approach: [
     { title: 'Draw the landscape', text: 'We record systems, transfers, files and the manual work between them.', result: 'Map of all data flows' },
     { title: 'Assign responsibility', text: 'For every type of data we decide on the source, the recipients and the rules for conflicts.', result: 'Agreed data responsibilities' },
-    { title: 'Connect one flow', text: 'We start with a transfer that causes much manual work and test normal and faulty cases.', result: 'First automatic transfer in parallel operation' },
-    { title: 'Compare and switch', text: 'For a time, automatic and manual results are compared. When they agree, the manual step ends.', result: 'Released connection with monitoring' },
+    { title: 'Connect one flow', text: 'We start with a transfer that causes a lot of manual work and test normal and faulty cases.', result: 'First automatic transfer in parallel operation' },
+    { title: 'Compare and switch', text: 'For a time, automatic and manual results are compared. When they agree, the manual step ends.', result: 'Live connection with monitoring' },
     { title: 'Add further systems', text: 'More flows follow on the same foundation, and old direct links are removed.', result: 'Extended and documented integration' },
   ],
   servicesTitle: 'Services behind this solution',

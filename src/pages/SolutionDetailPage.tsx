@@ -30,7 +30,7 @@ export function SolutionDetailPage() {
   if (!solution || !detail) {
     return (
       <>
-        <PageMeta title="Solution not found" description="This solution page does not exist." path={solutionPath(slug)} />
+        <PageMeta title="Solution not found" description="This solution page does not exist." path={solutionPath(slug)} noindex />
         <section className="wrap py-28">
           <h1 className="type-title">We could not find that solution</h1>
           <p className="type-lead mt-4 text-ink-muted">The link may be out of date.</p>

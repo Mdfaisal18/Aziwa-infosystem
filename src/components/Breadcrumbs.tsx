@@ -15,17 +15,15 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           const last = i === items.length - 1;
           return (
             <li key={item.to} className="flex items-center gap-2">
+              {i > 0 && <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" />}
               {last ? (
                 <span aria-current="page" className="py-2 font-medium text-ink">
                   {item.label}
                 </span>
               ) : (
-                <>
-                  <Link to={item.to} className="py-2 underline decoration-line underline-offset-4 transition-colors hover:text-primary hover:decoration-current">
-                    {item.label}
-                  </Link>
-                  <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </>
+                <Link to={item.to} className="py-2.5 underline decoration-line underline-offset-4 transition-colors hover:text-primary hover:decoration-current">
+                  {item.label}
+                </Link>
               )}
             </li>
           );

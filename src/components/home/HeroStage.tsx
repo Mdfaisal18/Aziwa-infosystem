@@ -1,6 +1,5 @@
 import { CSSProperties, PointerEvent, useRef } from 'react';
 import { Cloud, FileText } from 'lucide-react';
-import { PHOTOS } from '../../data/photos';
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 /** Position in stage units (800 x 740). */
@@ -18,7 +17,6 @@ const CHART = 'M132 640C176 640 186 612 222 616S282 640 318 604S378 586 412 592S
  * dashboard and two system messages in front. Figures are sample data.
  */
 export function HeroStage() {
-  const { file } = PHOTOS.datacenterEngineer;
   const ref = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
 
@@ -56,15 +54,15 @@ export function HeroStage() {
           <div className="rise absolute" style={{ ...at(96, 24, 690, 520), ...vars({ '--delay': '200ms' }) }}>
             <div className="relative h-full overflow-hidden rounded-[2.4em] shadow-[0_0_0_1px_rgb(255_255_255/0.14),0_3em_6em_-1em_rgb(0_0_0/0.6)]">
               <img
-                src={`/images/${file}-800.webp`}
-                srcSet={`/images/${file}-800.webp 800w, /images/${file}-1600.webp 1600w`}
-                sizes="(min-width: 1024px) 580px, 120vw"
+                src="/images/hero-engineer-960.webp"
+                srcSet="/images/hero-engineer-640.webp 640w, /images/hero-engineer-960.webp 960w, /images/hero-engineer-1400.webp 1400w"
+                sizes="(min-width: 640px) 570px, 90vw"
                 width={1600}
                 height={1200}
                 alt=""
                 fetchPriority="high"
                 decoding="async"
-                className="h-full w-full object-cover grayscale"
+                className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-[#c4002a] mix-blend-multiply opacity-70" />
               <img src="/images/hero-light-800.webp" width={800} height={600} alt="" decoding="async" className="hero-light" />
@@ -80,7 +78,7 @@ export function HeroStage() {
                   <p className="text-[1.5em] leading-tight text-white/75">Requests completed this month</p>
                   <p className="mt-[0.1em] text-[3em] font-semibold leading-tight tracking-[-0.03em] tabular-nums">6,214</p>
                 </div>
-                <p className="rounded-full bg-primary px-[0.9em] py-[0.35em] text-[1.4em] font-semibold text-white">All teams</p>
+                <p className="rounded-full bg-primary px-[0.9em] py-[0.35em] text-[1.4em] font-semibold text-white">Example</p>
               </div>
               <div className="mt-auto flex justify-between text-[1.3em] tabular-nums text-white/70">
                 {['Week 1', 'Week 2', 'Week 3', 'Week 4'].map((week) => (

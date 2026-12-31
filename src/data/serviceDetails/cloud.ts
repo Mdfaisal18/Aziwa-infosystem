@@ -13,7 +13,7 @@ export const cloud: ServiceDetail = {
   challengesLead:
     'Most cloud projects begin with one of these situations. Each needs a slightly different answer, which is why we assess before we recommend.',
   challenges: [
-    { title: 'Ageing servers', text: 'Hardware is near the end of its life, spare parts are hard to find and replacing it means a large one-time purchase.' },
+    { title: 'Ageing servers', text: 'Hardware is near the end of its life, spare parts are hard to find and replacing it means a large one-off purchase.' },
     { title: 'Slow systems at busy times', text: 'Applications work well on a normal day but struggle during a campaign, a month end or a seasonal peak.' },
     { title: 'Backups nobody has tested', text: 'Copies are made every night, but no one has recently tried to restore a full system from them.' },
     { title: 'Cloud bills that keep rising', text: 'Test systems run around the clock, resources are larger than needed and costs cannot be linked to a team or project.' },
@@ -84,12 +84,12 @@ export const cloud: ServiceDetail = {
   ],
   benefitsTitle: 'What changes for your business',
   benefits: [
-    { title: 'Costs that follow usage', text: 'You pay for the capacity you run and can see which system causes which cost.' },
+    { title: 'Costs that follow usage', text: 'You pay for the capacity you run and can see what each system costs.' },
     { title: 'Faster recovery', text: 'Tested backups and documented steps shorten the time it takes to get back to work after a failure.' },
     { title: 'Safer, more frequent updates', text: 'Automated releases replace long evenings and reduce the chance of a forgotten step.' },
     { title: 'Access from any location', text: 'Branches, home offices and partners reach the same systems under the same security rules.' },
   ],
-  useCasesTitle: 'Typical cloud projects',
+  useCasesTitle: 'Examples of cloud projects',
   useCases: [
     { title: 'Leaving an office server room', text: 'File storage, a line-of-business application and its database move to the cloud in three steps, and the old server is retired after a period of parallel running.' },
     { title: 'A website with sharp peaks', text: 'A site that slows down during campaigns gets automatic scaling and content delivery, and returns to a smaller size afterwards.' },
@@ -99,7 +99,7 @@ export const cloud: ServiceDetail = {
   whyTitle: 'Why choose Aziwa Infosystems for cloud services?',
   why: [
     { title: 'Advice before migration', text: 'We are ready to recommend that a system stays where it is when moving it would cost more than it returns.' },
-    { title: 'We understand the application too', text: 'Because we also develop software, we can fix the cause of a problem and not only add a larger server.' },
+    { title: 'We understand the application too', text: 'Because we also develop software, we can fix the cause of a problem instead of just adding a larger server.' },
     { title: 'Your accounts remain yours', text: 'Environments are set up in your name and documented, so you can change supplier or take over yourself.' },
     { title: 'Security is part of the setup', text: 'Access, encryption and backup belong to the first phase and are not sold as an extra at the end.' },
   ],

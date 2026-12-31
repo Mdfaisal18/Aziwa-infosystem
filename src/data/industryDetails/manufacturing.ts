@@ -2,9 +2,9 @@ import { Boxes, ClipboardList, Cog, Factory, FileSpreadsheet, PackageCheck, Pack
 import type { IndustryDetail } from './types';
 
 export const manufacturing: IndustryDetail = {
-  metaTitle: 'Manufacturing Software & Industrial Automation',
+  metaTitle: 'Manufacturing Software & Automation',
   metaDescription:
-    'Production management, process automation, inventory and supply chain software, predictive maintenance, industrial analytics, cloud and security for manufacturers.',
+    'Production management, process automation, inventory and supply chain software, predictive maintenance, analytics, cloud and security for manufacturers.',
   headline: 'Connect the shop floor with the rest of the company',
   lead: 'We develop production, inventory and maintenance systems that show what is running, what is waiting and what needs attention before it stops the line.',
   photos: { hero: 'manuHero', inset: 'manuTouchscreen', side: 'manuEngineer', band: 'manuSparks', work: 'manuPipework' },
@@ -23,7 +23,7 @@ export const manufacturing: IndustryDetail = {
   ],
   glance: ['Production management systems', 'Manufacturing process automation', 'Inventory and supply chain', 'Predictive maintenance with AI', 'Industrial data analytics', 'Cloud and cybersecurity'],
   challengesTitle: 'What stands between plan and output',
-  challengesLead: 'Production problems are often information problems first. These four are worth checking first.',
+  challengesLead: 'Production problems are often information problems first. These four are a good place to start.',
   challenges: [
     { icon: FileSpreadsheet, title: 'Planning in spreadsheets', text: 'One rush order changes everything, and only the person who made the file can update it.' },
     { icon: TriangleAlert, title: 'Unplanned stoppages', text: 'Maintenance reacts when a machine fails. The signs were there, but nobody was looking at the data.' },

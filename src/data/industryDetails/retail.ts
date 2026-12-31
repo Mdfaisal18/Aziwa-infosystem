@@ -33,7 +33,7 @@ export const retail: IndustryDetail = {
   journeyTitle: 'The purchase, seen by the customer and by your team',
   journeyLead: 'Behind each customer step, several systems need the same facts at the same moment. That connection is our main task.',
   journey: [
-    { icon: Search, title: 'Discover', text: 'Search, filters and product pages are quick and show real availability, also for the nearest store.' },
+    { icon: Search, title: 'Discover', text: 'Search, filters and product pages are quick and show real availability, including at the nearest store.' },
     { icon: MousePointerClick, title: 'Order', text: 'The checkout asks only for what is needed and states delivery costs early.' },
     { icon: CreditCard, title: 'Pay', text: 'A payment provider processes the payment, and the order is released once it is confirmed.' },
     { icon: PackageCheck, title: 'Receive', text: 'Warehouse or store picks the item, and the customer can follow delivery or pickup.' },
@@ -41,7 +41,7 @@ export const retail: IndustryDetail = {
   ],
   servicesTitle: 'IT services for retail and e-commerce',
   services: [
-    { object: 'software', slug: 'software-development', capability: 'Web application development', title: 'Shops and store systems', text: 'Online shops, tills and back-office tools with fast pages and short paths to the goal.' },
+    { object: 'software', slug: 'software-development', capability: 'Web application development', title: 'Shops and store systems', text: 'Online shops, tills and back-office tools with fast pages and as few steps as possible.' },
     { object: 'automation', slug: 'business-process-automation', capability: 'System and application integration', title: 'Connected order processing', text: 'Shop, marketplace, till, stock, delivery and accounting exchange orders without manual exports.' },
     { object: 'ai', slug: 'artificial-intelligence', capability: 'Machine learning and predictive analytics', title: 'Demand forecasting', text: 'Order proposals that take season, promotions and past sales into account.' },
     { object: 'cloud', slug: 'cloud-computing', capability: 'Scalability, performance and cost optimisation', title: 'Ready for campaign days', text: 'Capacity that rises with a campaign and falls afterwards, tested before the date.' },
@@ -51,7 +51,7 @@ export const retail: IndustryDetail = {
   solutionsTitle: 'Retail solutions we can develop',
   solutionsLead: 'Whether you have one store with a new web shop or many branches with an old till system, we begin with the link that is missing.',
   solutions: [
-    { title: 'E-commerce applications', text: 'Online shops that load quickly, work on small screens and can be extended with your own functions.', points: ['Search, filters and variants', 'Short checkout, also for guests', 'Several languages and currencies'] },
+    { title: 'E-commerce applications', text: 'Online shops that load quickly, work on small screens and can be extended with your own functions.', points: ['Search, filters and variants', 'Short checkout, including for guests', 'Several languages and currencies'] },
     { title: 'Retail management systems', text: 'Purchasing, prices, branches, staff and sales in one application, including a till that works offline.', points: ['Central prices and promotions', 'Branch transfers', 'Daily closing and handover to accounting'] },
     { title: 'Inventory automation', text: 'Each sale, return and delivery changes the stock in all channels, and orders are proposed at the right time.', points: ['One stock figure for all channels', 'Barcode and mobile counting', 'Supplier orders from minimum levels'] },
     { title: 'Customer experience solutions', text: 'Customer accounts, loyalty, pickup and service that recognise the customer in the store and online.', points: ['Click and collect', 'Loyalty points and vouchers', 'Self-service returns'] },
